@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" width="200" height="120">
+  <defs>
+    <!-- Soft Contact Shadow -->
+    <radialGradient id="coneShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.35"/>
+      <stop offset="60%" stop-color="#000000" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Cone Body 3D Gradient -->
+    <linearGradient id="orangeBody" x1="15%" y1="20%" x2="85%" y2="80%">
+      <stop offset="0%" stop-color="#FFA07A"/>
+      <stop offset="25%" stop-color="#FF5722"/>
+      <stop offset="65%" stop-color="#E64A19"/>
+      <stop offset="100%" stop-color="#BF360C"/>
+    </linearGradient>
+
+    <!-- Cone Rim Highlights -->
+    <linearGradient id="rimHighlight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#BF360C" stop-opacity="0.8"/>
+      <stop offset="30%" stop-color="#FFAB91"/>
+      <stop offset="70%" stop-color="#FF5722"/>
+      <stop offset="100%" stop-color="#870000"/>
+    </linearGradient>
+
+    <!-- Top Opening Inner Shadow -->
+    <radialGradient id="topHole" cx="40%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#3E1508"/>
+      <stop offset="70%" stop-color="#6E260E"/>
+      <stop offset="100%" stop-color="#BF360C"/>
+    </radialGradient>
+
+    <!-- Specular Sheen -->
+    <linearGradient id="specular" x1="30%" y1="0%" x2="40%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="40%" stop-color="#FFFFFF" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Drop Shadow -->
+  <ellipse cx="100" cy="98" rx="85" ry="16" fill="url(#coneShadow)"/>
+
+  <!-- Outer Base Rim -->
+  <ellipse cx="100" cy="86" rx="82" ry="22" fill="url(#rimHighlight)"/>
+  <ellipse cx="100" cy="84" rx="80" ry="20" fill="#D84315"/>
+
+  <!-- Conical Body -->
+  <path d="M 20 84 Q 45 42, 76 34 L 124 34 Q 155 42, 180 84 Q 100 102, 20 84 Z" fill="url(#orangeBody)"/>
+
+  <!-- Specular 3D Highlight curve -->
+  <path d="M 50 78 Q 72 45, 84 35 L 98 35 Q 86 48, 70 81 Z" fill="url(#specular)"/>
+
+  <!-- Top Flat Rim -->
+  <ellipse cx="100" cy="34" rx="24" ry="7" fill="#FF7043"/>
+  <ellipse cx="100" cy="34" rx="22" ry="6" fill="#F4511E"/>
+
+  <!-- Top Center Hole -->
+  <ellipse cx="100" cy="34" rx="13" ry="3.8" fill="url(#topHole)"/>
+</svg>

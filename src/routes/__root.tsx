@@ -77,21 +77,66 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Little Spartans · Kids Sports Academy Chennai" },
+      {
+        name: "description",
+        content:
+          "Chennai's premier sports & physical development academy for children aged 1.5–10.",
+      },
+      { name: "author", content: "Little Spartans" },
+      { property: "og:title", content: "Little Spartans · Kids Sports Academy" },
+      {
+        property: "og:description",
+        content: "Holistic child development through structured sports and games across Chennai.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:site", content: "@LittleSpartans" },
+      { name: "twitter:title", content: "Little Spartans · Kids Sports Academy Chennai" },
+      {
+        name: "twitter:description",
+        content:
+          "Chennai's premier sports & physical development academy for children aged 1.5–10.",
+      },
     ],
     links: [
+      { rel: "canonical", href: "https://littlespartans.co.in/" },
       { rel: "stylesheet", href: appCss },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "shortcut icon", href: "/favicon.png", type: "image/png" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap",
+      },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "SportsClub",
+          name: "Little Spartans Sports Academy",
+          image: "https://littlespartans.co.in/favicon.png",
+          telephone: "+919176902919",
+          email: "hello@littlespartans.co.in",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "KK Nagar",
+            addressLocality: "Chennai",
+            addressRegion: "Tamil Nadu",
+            postalCode: "600078",
+            addressCountry: "IN",
+          },
+          priceRange: "₹₹",
+          description:
+            "Chennai's premier sports and physical development academy for children aged 1.5–10.",
+          url: "https://littlespartans.co.in",
+        }),
+      },
     ],
   }),
   shellComponent: RootShell,

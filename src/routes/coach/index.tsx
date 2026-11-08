@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
+import logoImg from "@/assets/logo.png";
 import {
   Settings,
   Bell,
@@ -32,7 +33,7 @@ export const Route = createFileRoute("/coach/")({
   }),
 });
 
-export function CoachDashboard() {
+function CoachDashboard() {
   const [activeTab, setActiveTab] = useState("Dashboard");
   const [devicesOpen, setDevicesOpen] = useState(true);
   const [pensionOpen, setPensionOpen] = useState(false);
@@ -56,18 +57,16 @@ export function CoachDashboard() {
     <div className="min-h-screen w-full bg-[#ECE9FA] p-2 sm:p-4 lg:p-8 font-sans text-slate-800 antialiased selection:bg-indigo-500 selection:text-white">
       {/* MAIN CONTAINER matching img1 rounded card frame */}
       <div className="max-w-[1550px] mx-auto bg-white rounded-2xl sm:rounded-[32px] shadow-xl shadow-indigo-900/10 border border-purple-100/60 p-4 sm:p-6 lg:p-10 space-y-6 sm:space-y-8 animate-fade-in">
-        
         {/* TOP HEADER NAV (Fully Responsive Mobile & Desktop) */}
         <header className="flex flex-col lg:flex-row items-center justify-between gap-4 border-b border-slate-100 pb-5">
           {/* Logo & Utility Buttons Row on Mobile */}
           <div className="flex items-center justify-between w-full lg:w-auto">
-            <Link to="/" className="flex items-center gap-2.5 group">
-              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-indigo-600 flex items-center justify-center text-white font-black text-lg sm:text-xl shadow-lg shadow-indigo-500/30 group-hover:scale-105 transition-transform">
-                C
-              </div>
-              <span className="text-xl sm:text-2xl font-bold text-[#2A2368] tracking-tight font-display">
-                Craftive Labs
-              </span>
+            <Link to="/" className="flex items-center group py-0.5">
+              <img
+                src={logoImg}
+                alt="Little Spartans"
+                className="h-8 sm:h-9 w-auto object-contain hover:scale-105 transition-transform"
+              />
             </Link>
 
             {/* Utility Icons for Mobile View */}
@@ -102,7 +101,9 @@ export function CoachDashboard() {
                       : "text-slate-600 hover:text-indigo-600 hover:bg-white/60"
                   }`}
                 >
-                  {activeTab === tab && <span className="w-2 h-2 rounded-full bg-white animate-pulse" />}
+                  {activeTab === tab && (
+                    <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
+                  )}
                   {tab}
                 </button>
               ))}
@@ -164,7 +165,9 @@ export function CoachDashboard() {
                   <Users className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-[10px] sm:text-[11px] font-semibold text-slate-500">Employe</div>
+                  <div className="text-[10px] sm:text-[11px] font-semibold text-slate-500">
+                    Employe
+                  </div>
                   <div className="text-base sm:text-xl font-black text-[#1E1B4B]">68</div>
                 </div>
               </div>
@@ -175,7 +178,9 @@ export function CoachDashboard() {
                   <UserCheck className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-[10px] sm:text-[11px] font-semibold text-slate-500">Hirings</div>
+                  <div className="text-[10px] sm:text-[11px] font-semibold text-slate-500">
+                    Hirings
+                  </div>
                   <div className="text-base sm:text-xl font-black text-[#1E1B4B]">53</div>
                 </div>
               </div>
@@ -186,7 +191,9 @@ export function CoachDashboard() {
                   <FolderKanban className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-[10px] sm:text-[11px] font-semibold text-slate-500">Projects</div>
+                  <div className="text-[10px] sm:text-[11px] font-semibold text-slate-500">
+                    Projects
+                  </div>
                   <div className="text-base sm:text-xl font-black text-[#1E1B4B]">68</div>
                 </div>
               </div>
@@ -196,7 +203,6 @@ export function CoachDashboard() {
 
         {/* MAIN 3-COLUMN DASHBOARD CONTENT (Responsive Stacking) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-
           {/* COLUMN 1: LEFT PROFILE & ACCORDIONS (3 Cols) */}
           <div className="lg:col-span-3 space-y-4 sm:space-y-5">
             {/* Profile Image Card */}
@@ -212,9 +218,7 @@ export function CoachDashboard() {
                     <h3 className="text-lg sm:text-xl font-bold text-white leading-snug">
                       Lara Piarson
                     </h3>
-                    <p className="text-xs font-medium text-slate-300">
-                      UI/UX Designer
-                    </p>
+                    <p className="text-xs font-medium text-slate-300">UI/UX Designer</p>
                   </div>
                   <span className="bg-white/20 backdrop-blur-md border border-white/30 text-white px-3 py-1 rounded-full text-xs font-bold shadow-sm">
                     $1,500
@@ -232,7 +236,11 @@ export function CoachDashboard() {
                   className="w-full flex items-center justify-between text-xs font-bold text-[#1E1B4B] cursor-pointer"
                 >
                   <span>Pension contributions</span>
-                  {pensionOpen ? <ChevronUp className="w-4 h-4 text-slate-500" /> : <ChevronDown className="w-4 h-4 text-slate-500" />}
+                  {pensionOpen ? (
+                    <ChevronUp className="w-4 h-4 text-slate-500" />
+                  ) : (
+                    <ChevronDown className="w-4 h-4 text-slate-500" />
+                  )}
                 </button>
               </div>
 
@@ -243,7 +251,11 @@ export function CoachDashboard() {
                   className="w-full flex items-center justify-between text-xs font-bold text-[#1E1B4B] cursor-pointer"
                 >
                   <span>Devices</span>
-                  {devicesOpen ? <ChevronUp className="w-4 h-4 text-slate-500" /> : <ChevronDown className="w-4 h-4 text-slate-500" />}
+                  {devicesOpen ? (
+                    <ChevronUp className="w-4 h-4 text-slate-500" />
+                  ) : (
+                    <ChevronDown className="w-4 h-4 text-slate-500" />
+                  )}
                 </button>
 
                 {devicesOpen && (
@@ -270,7 +282,11 @@ export function CoachDashboard() {
                   className="w-full flex items-center justify-between text-xs font-bold text-[#1E1B4B] cursor-pointer"
                 >
                   <span>Compensation Summary</span>
-                  {compensationOpen ? <ChevronUp className="w-4 h-4 text-slate-500" /> : <ChevronDown className="w-4 h-4 text-slate-500" />}
+                  {compensationOpen ? (
+                    <ChevronUp className="w-4 h-4 text-slate-500" />
+                  ) : (
+                    <ChevronDown className="w-4 h-4 text-slate-500" />
+                  )}
                 </button>
               </div>
 
@@ -281,7 +297,11 @@ export function CoachDashboard() {
                   className="w-full flex items-center justify-between text-xs font-bold text-[#1E1B4B] cursor-pointer"
                 >
                   <span>Employee Benefits</span>
-                  {benefitsOpen ? <ChevronUp className="w-4 h-4 text-slate-500" /> : <ChevronDown className="w-4 h-4 text-slate-500" />}
+                  {benefitsOpen ? (
+                    <ChevronUp className="w-4 h-4 text-slate-500" />
+                  ) : (
+                    <ChevronDown className="w-4 h-4 text-slate-500" />
+                  )}
                 </button>
               </div>
             </div>
@@ -291,7 +311,6 @@ export function CoachDashboard() {
           <div className="lg:col-span-6 space-y-4 sm:space-y-5">
             {/* Top 2 Side-by-Side Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-              
               {/* Card 1: Progress Chart */}
               <div className="bg-[#F8F7FF] border border-purple-100/80 rounded-2xl sm:rounded-[24px] p-4 sm:p-5 space-y-4 relative">
                 <div className="flex items-start justify-between">
@@ -299,7 +318,9 @@ export function CoachDashboard() {
                     <h3 className="text-xs sm:text-sm font-bold text-[#1E1B4B]">Progress</h3>
                     <div className="flex items-baseline gap-2 mt-1">
                       <span className="text-xl sm:text-2xl font-black text-[#1E1B4B]">5.1 h</span>
-                      <span className="text-[10px] sm:text-[11px] font-semibold text-slate-500">Work Time This Week</span>
+                      <span className="text-[10px] sm:text-[11px] font-semibold text-slate-500">
+                        Work Time This Week
+                      </span>
                     </div>
                   </div>
                   <button className="w-8 h-8 rounded-full bg-[#5046E5] text-white flex items-center justify-center shadow-md shadow-indigo-500/25 hover:scale-105 transition-transform cursor-pointer shrink-0">
@@ -318,7 +339,10 @@ export function CoachDashboard() {
                     { day: "F", h: "85%", active: true, label: "5h 25m" },
                     { day: "S", h: "25%" },
                   ].map((item, idx) => (
-                    <div key={idx} className="flex-1 flex flex-col items-center gap-2 group relative">
+                    <div
+                      key={idx}
+                      className="flex-1 flex flex-col items-center gap-2 group relative"
+                    >
                       {item.active && (
                         <div className="absolute -top-7 bg-[#5046E5] text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-md animate-bounce whitespace-nowrap">
                           {item.label}
@@ -327,12 +351,16 @@ export function CoachDashboard() {
                       <div className="w-full bg-slate-200/60 rounded-t-lg h-[80px] flex items-end overflow-hidden">
                         <div
                           className={`w-full rounded-t-lg transition-all duration-500 ${
-                            item.active ? "bg-[#5046E5] shadow-lg shadow-indigo-500/30" : "bg-purple-200/70 group-hover:bg-purple-300"
+                            item.active
+                              ? "bg-[#5046E5] shadow-lg shadow-indigo-500/30"
+                              : "bg-purple-200/70 group-hover:bg-purple-300"
                           }`}
                           style={{ height: item.h }}
                         />
                       </div>
-                      <span className={`text-[10px] sm:text-[11px] font-bold ${item.active ? "text-[#5046E5]" : "text-slate-400"}`}>
+                      <span
+                        className={`text-[10px] sm:text-[11px] font-bold ${item.active ? "text-[#5046E5]" : "text-slate-400"}`}
+                      >
                         {item.day}
                       </span>
                     </div>
@@ -347,7 +375,9 @@ export function CoachDashboard() {
                     <h3 className="text-xs sm:text-sm font-bold text-[#1E1B4B]">Time tracker</h3>
                     <div className="flex items-baseline gap-2 mt-1">
                       <span className="text-xl sm:text-2xl font-black text-[#1E1B4B]">02:35</span>
-                      <span className="text-[10px] sm:text-[11px] font-semibold text-slate-500">Work Time</span>
+                      <span className="text-[10px] sm:text-[11px] font-semibold text-slate-500">
+                        Work Time
+                      </span>
                     </div>
                   </div>
                   <button className="w-8 h-8 rounded-full bg-[#5046E5] text-white flex items-center justify-center shadow-md shadow-indigo-500/25 hover:scale-105 transition-transform cursor-pointer shrink-0">
@@ -386,7 +416,11 @@ export function CoachDashboard() {
                     onClick={() => setIsPlaying(!isPlaying)}
                     className="w-8 h-8 rounded-full bg-[#5046E5] text-white flex items-center justify-center shadow-md shadow-indigo-500/20 hover:scale-105 transition-transform cursor-pointer"
                   >
-                    {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 fill-white ml-0.5" />}
+                    {isPlaying ? (
+                      <Pause className="w-3.5 h-3.5" />
+                    ) : (
+                      <Play className="w-3.5 h-3.5 fill-white ml-0.5" />
+                    )}
                   </button>
                   <button className="w-8 h-8 rounded-full bg-slate-200/80 text-slate-700 flex items-center justify-center hover:bg-slate-300 transition-colors cursor-pointer">
                     <Pause className="w-3.5 h-3.5" />
@@ -405,7 +439,9 @@ export function CoachDashboard() {
                 <button className="flex items-center gap-1 text-[11px] sm:text-xs font-bold text-slate-500 hover:text-indigo-600 transition-colors cursor-pointer">
                   <ChevronLeft className="w-4 h-4" /> August
                 </button>
-                <h3 className="text-sm sm:text-base font-extrabold text-[#1E1B4B]">September 2025</h3>
+                <h3 className="text-sm sm:text-base font-extrabold text-[#1E1B4B]">
+                  September 2025
+                </h3>
                 <button className="bg-[#5046E5] text-white px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold shadow-md shadow-indigo-500/20 flex items-center gap-1 cursor-pointer">
                   October <ChevronRight className="w-4 h-4" />
                 </button>
@@ -424,11 +460,15 @@ export function CoachDashboard() {
                   <div
                     key={idx}
                     className={`p-1.5 sm:p-2 rounded-xl flex flex-col items-center gap-0.5 sm:gap-1 ${
-                      item.active ? "bg-white shadow-sm font-bold border border-purple-200" : "text-slate-500 font-medium"
+                      item.active
+                        ? "bg-white shadow-sm font-bold border border-purple-200"
+                        : "text-slate-500 font-medium"
                     }`}
                   >
                     <span className="text-[10px] sm:text-[11px] text-slate-400">{item.day}</span>
-                    <span className={`text-xs ${item.active ? "text-[#5046E5] font-extrabold" : "text-slate-700"}`}>
+                    <span
+                      className={`text-xs ${item.active ? "text-[#5046E5] font-extrabold" : "text-slate-700"}`}
+                    >
                       {item.date}
                     </span>
                   </div>
@@ -439,7 +479,9 @@ export function CoachDashboard() {
               <div className="space-y-3 pt-2 text-xs">
                 {/* 8:00 am */}
                 <div className="flex items-start gap-2.5 sm:gap-4">
-                  <span className="text-slate-400 font-medium w-14 sm:w-16 pt-2 shrink-0 text-[11px] sm:text-xs">8:00 am</span>
+                  <span className="text-slate-400 font-medium w-14 sm:w-16 pt-2 shrink-0 text-[11px] sm:text-xs">
+                    8:00 am
+                  </span>
                   <div className="flex-1 bg-[#5046E5] text-white p-2.5 sm:p-3 rounded-xl sm:rounded-2xl shadow-md shadow-indigo-500/20 flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <div className="flex -space-x-2 shrink-0">
@@ -454,27 +496,37 @@ export function CoachDashboard() {
                           className="w-5 h-5 sm:w-6 sm:h-6 rounded-full ring-2 ring-white"
                         />
                       </div>
-                      <span className="bg-white/20 px-1 py-0.5 rounded text-[10px] font-bold">2+</span>
-                      <span className="font-bold text-[11px] sm:text-xs truncate">Vendor Risk Assessment</span>
+                      <span className="bg-white/20 px-1 py-0.5 rounded text-[10px] font-bold">
+                        2+
+                      </span>
+                      <span className="font-bold text-[11px] sm:text-xs truncate">
+                        Vendor Risk Assessment
+                      </span>
                     </div>
                   </div>
                 </div>
 
                 {/* 9:00 am */}
                 <div className="flex items-center gap-2.5 sm:gap-4">
-                  <span className="text-slate-400 font-medium w-14 sm:w-16 shrink-0 text-[11px] sm:text-xs">9:00 am</span>
+                  <span className="text-slate-400 font-medium w-14 sm:w-16 shrink-0 text-[11px] sm:text-xs">
+                    9:00 am
+                  </span>
                   <div className="flex-1 border-b border-dashed border-slate-200" />
                 </div>
 
                 {/* 10:00 am */}
                 <div className="flex items-center gap-2.5 sm:gap-4">
-                  <span className="text-slate-400 font-medium w-14 sm:w-16 shrink-0 text-[11px] sm:text-xs">10:00 am</span>
+                  <span className="text-slate-400 font-medium w-14 sm:w-16 shrink-0 text-[11px] sm:text-xs">
+                    10:00 am
+                  </span>
                   <div className="flex-1 border-b border-dashed border-slate-200" />
                 </div>
 
                 {/* 11:00 am */}
                 <div className="flex items-start gap-2.5 sm:gap-4">
-                  <span className="text-slate-400 font-medium w-14 sm:w-16 pt-2 shrink-0 text-[11px] sm:text-xs">11:00 am</span>
+                  <span className="text-slate-400 font-medium w-14 sm:w-16 pt-2 shrink-0 text-[11px] sm:text-xs">
+                    11:00 am
+                  </span>
                   <div className="flex-1 bg-purple-200/60 border border-purple-300/80 text-purple-900 p-2.5 sm:p-3 rounded-xl sm:rounded-2xl flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <div className="flex -space-x-2 shrink-0">
@@ -489,8 +541,12 @@ export function CoachDashboard() {
                           className="w-5 h-5 sm:w-6 sm:h-6 rounded-full ring-2 ring-white"
                         />
                       </div>
-                      <span className="bg-purple-300/60 text-purple-950 px-1 py-0.5 rounded text-[10px] font-bold">2+</span>
-                      <span className="font-bold text-[11px] sm:text-xs truncate">Discuss Q3 Goals</span>
+                      <span className="bg-purple-300/60 text-purple-950 px-1 py-0.5 rounded text-[10px] font-bold">
+                        2+
+                      </span>
+                      <span className="font-bold text-[11px] sm:text-xs truncate">
+                        Discuss Q3 Goals
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -528,9 +584,7 @@ export function CoachDashboard() {
                 <h3 className="text-base sm:text-lg font-bold text-white tracking-tight">
                   Onboarding Task
                 </h3>
-                <span className="text-xs sm:text-sm font-black text-indigo-200">
-                  2/5
-                </span>
+                <span className="text-xs sm:text-sm font-black text-indigo-200">2/5</span>
               </div>
 
               {/* Checklist Items */}
@@ -538,9 +592,24 @@ export function CoachDashboard() {
                 {[
                   { title: "Interview", date: "Sep 13, 08:30", completed: true, icon: Briefcase },
                   { title: "Team Meeting", date: "Sep 13, 08:30", completed: true, icon: Users },
-                  { title: "Project Update", date: "Sep 13, 08:30", completed: false, icon: Target },
-                  { title: "Discuss Q3 Goals", date: "Sep 13, 08:30", completed: false, icon: Award },
-                  { title: "HR Policy Riview", date: "Sep 13, 08:30", completed: false, icon: FileText },
+                  {
+                    title: "Project Update",
+                    date: "Sep 13, 08:30",
+                    completed: false,
+                    icon: Target,
+                  },
+                  {
+                    title: "Discuss Q3 Goals",
+                    date: "Sep 13, 08:30",
+                    completed: false,
+                    icon: Award,
+                  },
+                  {
+                    title: "HR Policy Riview",
+                    date: "Sep 13, 08:30",
+                    completed: false,
+                    icon: FileText,
+                  },
                 ].map((task, idx) => {
                   const IconComp = task.icon;
                   return (
@@ -558,7 +627,9 @@ export function CoachDashboard() {
                         </div>
                         <div>
                           <div className="text-xs font-bold leading-snug">{task.title}</div>
-                          <div className="text-[10px] font-medium text-indigo-200/80">{task.date}</div>
+                          <div className="text-[10px] font-medium text-indigo-200/80">
+                            {task.date}
+                          </div>
                         </div>
                       </div>
 
@@ -573,9 +644,7 @@ export function CoachDashboard() {
               </div>
             </div>
           </div>
-
         </div>
-
       </div>
     </div>
   );

@@ -15,15 +15,31 @@ export function Centres() {
   const [visible, setVisible] = useState(false);
   useEffect(() => {
     const observer = new IntersectionObserver(
-      ([e]) => { if (e.isIntersecting) setVisible(true); },
-      { threshold: 0.1 }
+      ([e]) => {
+        if (e.isIntersecting) setVisible(true);
+      },
+      { threshold: 0.1 },
     );
     if (ref.current) observer.observe(ref.current);
     return () => observer.disconnect();
   }, []);
 
+  const handleScrollToBooking = (e: React.MouseEvent) => {
+    e.preventDefault();
+    const contactEl = document.getElementById("contact");
+    if (contactEl) {
+      contactEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    window.history.pushState(null, "", "#contact");
+  };
+
   return (
-    <section id="gallery" className="relative overflow-hidden mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 py-16 md:py-24">
+    <section
+      id="gallery"
+      className="relative overflow-hidden mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 py-16 md:py-24"
+    >
+      {/* Anchor alias for #centres */}
+      <span id="centres" className="absolute -top-20" aria-hidden="true" />
       {/* Decorative background map circle */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full border-2 border-dashed border-primary/10 pointer-events-none" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] rounded-full border border-primary/8 pointer-events-none" />
@@ -41,8 +57,7 @@ export function Centres() {
         <div>
           <span className="chip">Our Centres</span>
           <h2 className="mt-4 text-4xl sm:text-5xl md:text-6xl font-extrabold text-navy leading-[1.02]">
-            Six places to <span className="gradient-text italic">play</span>{" "}
-            across Chennai.
+            Six places to <span className="gradient-text italic">play</span> across Chennai.
           </h2>
         </div>
         <p className="max-w-sm text-muted-foreground">
@@ -104,12 +119,22 @@ export function Centres() {
           transition: "opacity 0.7s ease 500ms",
         }}
       >
-        <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: "radial-gradient(circle, white 1px, transparent 1px)", backgroundSize: "24px 24px" }} />
+        <div
+          className="absolute inset-0 opacity-[0.04]"
+          style={{
+            backgroundImage: "radial-gradient(circle, white 1px, transparent 1px)",
+            backgroundSize: "24px 24px",
+          }}
+        />
         <div>
           <p className="font-bold text-xl">Ready to visit your nearest centre?</p>
           <p className="text-white/70 text-sm mt-1">Drop in for a free demo — no booking needed.</p>
         </div>
-        <a href="#contact" className="btn-primary whitespace-nowrap">
+        <a
+          href="#contact"
+          onClick={handleScrollToBooking}
+          className="btn-primary whitespace-nowrap cursor-pointer hover:scale-105 active:scale-95 transition-all"
+        >
           Book a Demo <ArrowRight className="w-4 h-4" />
         </a>
       </div>

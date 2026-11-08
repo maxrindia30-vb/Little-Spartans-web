@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { Eye, EyeOff, Star, Shield, Users } from "lucide-react";
 import kidsImg from "@/assets/hero-kids.jpg";
+import logoImg from "@/assets/logo.png";
 
 export const Route = createFileRoute("/login")({
   component: LoginPage,
@@ -13,7 +14,7 @@ export const Route = createFileRoute("/login")({
   }),
 });
 
-export function LoginPage() {
+function LoginPage() {
   const navigate = useNavigate();
   const [role, setRole] = useState<"coach" | "parent" | "admin">("coach");
   const [showPassword, setShowPassword] = useState(false);
@@ -42,10 +43,9 @@ export function LoginPage() {
     setTimeout(() => {
       if (role === "coach") {
         navigate({ to: "/coach" });
-      } else if (role === "parent") {
-        navigate({ to: "/parent" });
-      } else if (role === "admin") {
-        navigate({ to: "/admin" });
+      } else {
+        // Fallback to coach portal for preview
+        navigate({ to: "/coach" });
       }
     }, 600);
   };
@@ -56,38 +56,30 @@ export function LoginPage() {
       <div className="w-full lg:w-[42%] xl:w-[38%] min-h-screen p-6 sm:p-8 lg:p-10 flex flex-col justify-between z-10 bg-white shrink-0">
         <div className="w-full max-w-[380px] mx-auto my-auto">
           {/* LOGO: Top Left (Compact) */}
-          <Link to="/" className="inline-flex items-center gap-2.5 group mb-6 transition-transform duration-300 hover:scale-105">
-            <div className="relative w-10 h-10 flex items-center justify-center shrink-0">
-              <svg viewBox="0 0 64 64" fill="none" className="w-10 h-10 drop-shadow-sm">
-                <path
-                  d="M32 4C20 4 10 14 8 26C14 20 22 18 32 18C42 18 50 20 56 26C54 14 44 4 32 4Z"
-                  fill="#F05023"
-                />
-                <path
-                  d="M12 28C12 42 20 54 32 60C44 54 52 42 52 28C42 24 32 24 12 28Z"
-                  fill="#0F172A"
-                />
-                <path d="M18 34H46V38H34V50H30V38H18V34Z" fill="#F05023" />
-              </svg>
-            </div>
-            <div className="flex flex-col justify-center -space-y-1">
-              <span className="text-[14px] font-semibold text-[#F05023] lowercase leading-none font-sans">
-                little
-              </span>
-              <span className="text-xl font-black text-[#F05023] uppercase tracking-tight leading-none font-sans">
-                SPARTANS
-              </span>
-            </div>
+          <Link
+            to="/"
+            className="inline-flex items-center group mb-6 transition-transform duration-300 hover:scale-105"
+          >
+            <img
+              src={logoImg}
+              alt="Little Spartans"
+              className="h-10 sm:h-11 w-auto object-contain"
+            />
           </Link>
 
           {/* HEADINGS (Compact) */}
-          <div className="mt-1 mb-5">
+          <div className="mt-1 mb-4">
             <h1 className="text-2xl sm:text-3xl font-extrabold text-[#13254C] tracking-tight leading-tight">
               Welcome Back!
             </h1>
             <p className="text-[#68778D] text-xs sm:text-sm font-medium mt-0.5">
               Login to your account
             </p>
+          </div>
+
+          {/* Prototype Preview Notice */}
+          <div className="mb-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200/80 text-amber-800 text-[11px] font-semibold">
+            <span>⚡ Prototype Preview Mode: Select any role below to explore.</span>
           </div>
 
           {/* LOGIN TYPE CARDS (Compact) */}
@@ -108,14 +100,20 @@ export function LoginPage() {
                 }`}
               >
                 <div className="w-7 h-7 rounded-full flex items-center justify-center text-[#0B63F6]">
-                  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg
+                    className="w-5 h-5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
                     <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
                     <circle cx="12" cy="7" r="4" />
                   </svg>
                 </div>
-                <span className="font-bold text-xs sm:text-sm text-[#0B63F6]">
-                  Coach
-                </span>
+                <span className="font-bold text-xs sm:text-sm text-[#0B63F6]">Coach</span>
               </button>
 
               {/* Parent Card */}
@@ -129,7 +127,15 @@ export function LoginPage() {
                 }`}
               >
                 <div className="w-7 h-7 rounded-full flex items-center justify-center text-[#16A34A]">
-                  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg
+                    className="w-5 h-5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
                     <path d="M17 21v-2a4 4 0 0 0-3-3.87" />
                     <path d="M9 21v-2a4 4 0 0 0-4-4H3a4 4 0 0 0-4 4v2" />
                     <circle cx="9" cy="7" r="4" />
@@ -137,9 +143,7 @@ export function LoginPage() {
                     <circle cx="19" cy="11" r="3" />
                   </svg>
                 </div>
-                <span className="font-bold text-xs sm:text-sm text-[#16A34A]">
-                  Parent
-                </span>
+                <span className="font-bold text-xs sm:text-sm text-[#16A34A]">Parent</span>
               </button>
 
               {/* Admin Card */}
@@ -153,15 +157,21 @@ export function LoginPage() {
                 }`}
               >
                 <div className="w-7 h-7 rounded-full flex items-center justify-center text-[#F97316]">
-                  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg
+                    className="w-5 h-5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
                     <circle cx="12" cy="12" r="9" />
                     <path d="M12 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
                     <path d="M6.168 18.849A4 4 0 0 1 10 16h4a4 4 0 0 1 3.832 2.849" />
                   </svg>
                 </div>
-                <span className="font-bold text-xs sm:text-sm text-[#F97316]">
-                  Admin
-                </span>
+                <span className="font-bold text-xs sm:text-sm text-[#F97316]">Admin</span>
               </button>
             </div>
           </div>
@@ -254,10 +264,7 @@ export function LoginPage() {
         {/* Smooth SVG Curved Divider on Left Edge */}
         <div className="absolute top-0 bottom-0 left-0 w-24 xl:w-28 pointer-events-none z-20">
           <svg className="w-full h-full" viewBox="0 0 100 1000" preserveAspectRatio="none">
-            <path
-              d="M0,0 L0,1000 C45,800 95,620 55,420 C25,220 65,60 100,0 Z"
-              fill="#FFFFFF"
-            />
+            <path d="M0,0 L0,1000 C45,800 95,620 55,420 C25,220 65,60 100,0 Z" fill="#FFFFFF" />
           </svg>
         </div>
 
@@ -276,11 +283,13 @@ export function LoginPage() {
             Building <br />
             <span className="text-[#FFC107] font-black underline decoration-[#FFC107]/40">
               Stronger Kids
-            </span> <br />
+            </span>{" "}
+            <br />
             for a Better Tomorrow
           </h2>
           <p className="text-blue-100 text-sm lg:text-base font-medium max-w-sm drop-shadow-sm">
-            Multi-sports, fitness & character building programs empowering 2,000+ kids across Chennai.
+            Multi-sports, fitness & character building programs empowering 2,000+ kids across
+            Chennai.
           </p>
         </div>
 
@@ -289,7 +298,13 @@ export function LoginPage() {
           {/* ⚽ Sports */}
           <div className="flex flex-col items-center justify-center gap-1.5 group cursor-pointer transition-transform duration-200 hover:-translate-y-1">
             <div className="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center group-hover:bg-white/35 transition-all shadow-md border border-white/20">
-              <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+              <svg
+                className="w-5 h-5 text-white"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+              >
                 <circle cx="12" cy="12" r="10" />
                 <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
                 <path d="M2 12h20" />

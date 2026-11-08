@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Blob } from "./Blob";
-import { ArrowRight, Star, ChevronDown } from "lucide-react";
+import { ArrowRight, MessageCircle, Star } from "lucide-react";
+import propBasketball from "@/assets/prop-basketball.webp";
+import propCone from "@/assets/prop-cone.webp";
+import propSaucerOrange from "@/assets/prop-saucer-orange.svg";
+import heroPoster from "@/assets/hero-kids.jpg";
 
 const HERO_VIDEO =
   "https://video.wixstatic.com/video/7fd8c8_6966ab8b8444442d928b2875d886ab45/720p/mp4/file.mp4";
@@ -23,6 +27,7 @@ export function Hero() {
         <video
           className="absolute inset-0 w-full h-full object-cover"
           src={HERO_VIDEO}
+          poster={heroPoster}
           autoPlay
           muted
           loop
@@ -32,12 +37,24 @@ export function Hero() {
         />
 
         {/* Overlays */}
-        <div className="absolute inset-0 bg-gradient-to-br from-navy/85 via-primary/55 to-navy/40" aria-hidden="true" />
-        <div className="absolute inset-0 bg-gradient-to-r from-navy/70 via-transparent to-transparent" aria-hidden="true" />
+        <div
+          className="absolute inset-0 bg-gradient-to-br from-navy/85 via-primary/55 to-navy/40"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-navy/70 via-transparent to-transparent"
+          aria-hidden="true"
+        />
 
         {/* Decorative blobs */}
-        <Blob className="absolute -top-16 -left-16 w-72 opacity-25 z-[1]" color="var(--color-sun)" />
-        <Blob className="absolute -bottom-16 -right-16 w-96 opacity-15 z-[1]" color="oklch(1 0 0)" />
+        <Blob
+          className="absolute -top-16 -left-16 w-72 opacity-25 z-[1]"
+          color="var(--color-sun)"
+        />
+        <Blob
+          className="absolute -bottom-16 -right-16 w-96 opacity-15 z-[1]"
+          color="oklch(1 0 0)"
+        />
 
         {/* Animated ring decoration */}
         <div className="absolute top-1/2 right-0 -translate-y-1/2 translate-x-1/3 w-[600px] h-[600px] rounded-full border border-white/5 hidden lg:block" />
@@ -60,7 +77,7 @@ export function Hero() {
             </span>
 
             {/* Headline */}
-            <h1 className="mt-5 text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-extrabold drop-shadow-[0_4px_20px_rgba(0,0,0,0.4)] leading-[0.95] tracking-tight space-y-1">
+            <h1 className="mt-5 text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-extrabold drop-shadow-[0_4px_20px_rgba(0,0,0,0.4)] leading-[0.98] tracking-tight space-y-1">
               <div
                 style={{
                   opacity: visible ? 1 : 0,
@@ -89,8 +106,8 @@ export function Hero() {
                 transition: "all 0.6s ease 0.7s",
               }}
             >
-              Holistic child development through sports and games for kids aged 1.5–10.
-              We take education outside the classroom and onto the playing field.
+              Holistic child development through sports and games for kids aged 1.5–10. We take
+              education outside the classroom and onto the playing field.
             </p>
 
             {/* CTA buttons */}
@@ -105,46 +122,41 @@ export function Hero() {
               <a href="#contact" className="btn-primary">
                 Book a Free Demo <ArrowRight className="w-4 h-4" />
               </a>
-              <a href="#programs" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/15 backdrop-blur-sm font-semibold hover:bg-white/25 border border-white/20 transition">
-                Explore Programs
+              <a
+                href="https://wa.me/919176902919"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#EBF7F0] hover:bg-[#DEF2E6] text-[#008751] font-bold text-sm tracking-wider uppercase border-2 border-[#008751] shadow-md hover:scale-105 active:scale-95 transition-all duration-200"
+              >
+                <MessageCircle className="w-5 h-5 text-[#008751] stroke-[2.4]" />
+                TALK TO US
               </a>
             </div>
-
-            {/* Social proof */}
-            <div
-              className="mt-6 flex items-center gap-3"
-              style={{
-                opacity: visible ? 1 : 0,
-                transform: visible ? "none" : "translateY(16px)",
-                transition: "all 0.6s ease 1.05s",
-              }}
-            >
-              {/* Overlapping avatar circles */}
-              <div className="flex items-center -space-x-2">
-                <div className="w-9 h-9 rounded-full border-2 border-white/30 bg-[oklch(0.86_0.16_90)]" />
-                <div className="w-9 h-9 rounded-full border-2 border-white/30 bg-[oklch(0.72_0.16_155)]" />
-                <div className="w-9 h-9 rounded-full border-2 border-white/30 bg-[oklch(0.7_0.19_45)]" />
-              </div>
-              {/* Stars + label */}
-              <div className="flex flex-col gap-0.5">
-                <div className="flex items-center gap-0.5">
-                  {[...Array(5)].map((_, i) => (
-                    <svg key={i} className="w-4 h-4 fill-[color:var(--color-sun)] text-[color:var(--color-sun)]" viewBox="0 0 20 20">
-                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                    </svg>
-                  ))}
-                </div>
-                <span className="text-sm text-white/85 font-medium">Loved by 2,000+ Chennai families</span>
-              </div>
-            </div>
-
           </div>
         </div>
+        {/* Floating 3D Sports Props */}
+        <div className="absolute -bottom-6 -right-6 sm:bottom-4 sm:right-8 md:right-14 z-20 pointer-events-none select-none">
+          <img
+            src={propBasketball}
+            alt="3D Basketball"
+            className="w-24 sm:w-32 md:w-40 h-auto drop-shadow-2xl animate-[float_6s_ease-in-out_infinite]"
+          />
+        </div>
 
+        <div className="absolute top-16 right-8 sm:top-20 sm:right-24 hidden lg:block z-20 pointer-events-none select-none">
+          <img
+            src={propCone}
+            alt="3D Training Cone"
+            className="w-16 sm:w-20 h-auto drop-shadow-2xl rotate-12 animate-[float-reverse_8s_ease-in-out_infinite]"
+          />
+        </div>
 
-        {/* Scroll indicator */}
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-white/60 animate-bounce-slow hidden md:flex">
-          <ChevronDown className="w-5 h-5" />
+        <div className="absolute bottom-5 left-10 hidden xl:block z-20 pointer-events-none select-none opacity-90">
+          <img
+            src={propSaucerOrange}
+            alt="3D Saucer Cone"
+            className="w-16 h-auto drop-shadow-xl animate-[float-slow_5s_ease-in-out_infinite]"
+          />
         </div>
       </div>
     </section>

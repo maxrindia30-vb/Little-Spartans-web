@@ -30,15 +30,20 @@ export function Testimonials() {
   const [visible, setVisible] = useState(false);
   useEffect(() => {
     const observer = new IntersectionObserver(
-      ([e]) => { if (e.isIntersecting) setVisible(true); },
-      { threshold: 0.1 }
+      ([e]) => {
+        if (e.isIntersecting) setVisible(true);
+      },
+      { threshold: 0.1 },
     );
     if (ref.current) observer.observe(ref.current);
     return () => observer.disconnect();
   }, []);
 
   return (
-    <section className="relative overflow-hidden py-16 md:py-28 bg-gradient-to-b from-transparent via-[color:var(--color-cream)] to-transparent">
+    <section
+      id="testimonials"
+      className="relative overflow-hidden py-16 md:py-28 bg-gradient-to-b from-transparent via-[color:var(--color-cream)] to-transparent"
+    >
       {/* Decorative background */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-primary/5 rounded-full blur-3xl" />
 
@@ -77,17 +82,12 @@ export function Testimonials() {
               {/* Stars */}
               <div className="flex gap-0.5 mb-4">
                 {[...Array(5)].map((_, si) => (
-                  <Star
-                    key={si}
-                    className="w-4 h-4 fill-current text-[color:var(--color-sun)]"
-                  />
+                  <Star key={si} className="w-4 h-4 fill-current text-[color:var(--color-sun)]" />
                 ))}
               </div>
 
               {/* Review text */}
-              <p className="text-navy leading-relaxed font-medium text-[0.95rem]">
-                "{r.text}"
-              </p>
+              <p className="text-navy leading-relaxed font-medium text-[0.95rem]">"{r.text}"</p>
 
               {/* Author */}
               <div className="mt-6 flex items-center gap-3 pt-5 border-t border-border">
@@ -120,8 +120,15 @@ export function Testimonials() {
         >
           <div className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-card border border-border shadow-sm">
             <div className="flex -space-x-2">
-              {["from-orange-400 to-red-500", "from-emerald-400 to-green-600", "from-violet-400 to-indigo-600"].map((g, i) => (
-                <div key={i} className={`w-8 h-8 rounded-full bg-gradient-to-br ${g} border-2 border-white`} />
+              {[
+                "from-orange-400 to-red-500",
+                "from-emerald-400 to-green-600",
+                "from-violet-400 to-indigo-600",
+              ].map((g, i) => (
+                <div
+                  key={i}
+                  className={`w-8 h-8 rounded-full bg-gradient-to-br ${g} border-2 border-white`}
+                />
               ))}
             </div>
             <p className="text-sm text-navy font-semibold">

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" width="200" height="120">
+  <defs>
+    <radialGradient id="coneShadowY" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.32"/>
+      <stop offset="60%" stop-color="#000000" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="yellowBody" x1="15%" y1="20%" x2="85%" y2="80%">
+      <stop offset="0%" stop-color="#FFF9C4"/>
+      <stop offset="25%" stop-color="#FFEB3B"/>
+      <stop offset="65%" stop-color="#FBC02D"/>
+      <stop offset="100%" stop-color="#F57F17"/>
+    </linearGradient>
+
+    <linearGradient id="rimHighlightY" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F57F17" stop-opacity="0.8"/>
+      <stop offset="30%" stop-color="#FFF59D"/>
+      <stop offset="70%" stop-color="#FBC02D"/>
+      <stop offset="100%" stop-color="#E65100"/>
+    </linearGradient>
+
+    <radialGradient id="topHoleY" cx="40%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#5D4037"/>
+      <stop offset="70%" stop-color="#8D6E63"/>
+      <stop offset="100%" stop-color="#F57F17"/>
+    </radialGradient>
+
+    <linearGradient id="specularY" x1="30%" y1="0%" x2="40%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.65"/>
+      <stop offset="40%" stop-color="#FFFFFF" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="100" cy="98" rx="85" ry="16" fill="url(#coneShadowY)"/>
+  <ellipse cx="100" cy="86" rx="82" ry="22" fill="url(#rimHighlightY)"/>
+  <ellipse cx="100" cy="84" rx="80" ry="20" fill="#F9A825"/>
+
+  <path d="M 20 84 Q 45 42, 76 34 L 124 34 Q 155 42, 180 84 Q 100 102, 20 84 Z" fill="url(#yellowBody)"/>
+  <path d="M 50 78 Q 72 45, 84 35 L 98 35 Q 86 48, 70 81 Z" fill="url(#specularY)"/>
+
+  <ellipse cx="100" cy="34" rx="24" ry="7" fill="#FFEE58"/>
+  <ellipse cx="100" cy="34" rx="22" ry="6" fill="#FDD835"/>
+  <ellipse cx="100" cy="34" rx="13" ry="3.8" fill="url(#topHoleY)"/>
+</svg>

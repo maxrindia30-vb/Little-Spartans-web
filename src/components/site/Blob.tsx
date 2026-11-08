@@ -1,4 +1,10 @@
-export function Blob({ className = "", color = "var(--color-sun)" }: { className?: string; color?: string }) {
+export function Blob({
+  className = "",
+  color = "var(--color-sun)",
+}: {
+  className?: string;
+  color?: string;
+}) {
   return (
     <svg
       viewBox="0 0 200 200"
@@ -15,7 +21,13 @@ export function Blob({ className = "", color = "var(--color-sun)" }: { className
   );
 }
 
-export function Burst({ className = "", color = "var(--color-sun)" }: { className?: string; color?: string }) {
+export function Burst({
+  className = "",
+  color = "var(--color-sun)",
+}: {
+  className?: string;
+  color?: string;
+}) {
   return (
     <svg viewBox="0 0 100 100" className={className} aria-hidden="true">
       <path
