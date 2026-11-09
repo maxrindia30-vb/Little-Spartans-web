@@ -11,6 +11,11 @@ import {
   Sun,
   Snowflake,
   Trophy,
+  Home,
+  Info,
+  MoreHorizontal,
+  Phone,
+  Building2,
 } from "lucide-react";
 import logoImg from "@/assets/logo.png";
 import { WhatsAppIcon } from "./WhatsAppIcon";
@@ -76,6 +81,9 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("#home");
 
+  // Mobile Bottom Nav "More" Sheet State
+  const [moreSheetOpen, setMoreSheetOpen] = useState(false);
+
   // Live Announcement Roller State
   const [currentAnnouncementIndex, setCurrentAnnouncementIndex] = useState(0);
   const [isRollerPaused, setIsRollerPaused] = useState(false);
@@ -140,6 +148,7 @@ export function Header() {
     setPartnerModalType(type);
     setPartnerModalOpen(true);
     setPartnerDropdownOpen(false);
+    setMoreSheetOpen(false);
     setOpen(false);
   };
 
@@ -348,99 +357,275 @@ export function Header() {
             <a
               href="#contact"
               onClick={handleScrollToBooking}
-              className="hidden sm:inline-flex btn-primary text-sm py-2.5 px-5 shadow-lg shadow-primary/25 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+              className="inline-flex btn-primary text-xs sm:text-sm py-2 px-3 sm:py-2.5 sm:px-5 shadow-lg shadow-primary/25 hover:scale-[1.02] active:scale-[0.98] cursor-pointer shrink-0"
             >
               Book a Free Demo
             </a>
 
             <button
               aria-label="Toggle menu"
-              className="lg:hidden grid place-items-center w-10 h-10 rounded-xl bg-navy text-navy-foreground hover:scale-105 transition shadow-sm"
-              onClick={() => setOpen(!open)}
+              className="lg:hidden grid place-items-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-navy text-navy-foreground hover:scale-105 transition shadow-sm"
+              onClick={() => setMoreSheetOpen(!moreSheetOpen)}
             >
-              {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              <Menu className="w-5 h-5" />
             </button>
           </div>
         </div>
+      </header>
 
-        {/* Mobile drawer */}
-        <div
-          className={`lg:hidden overflow-hidden transition-all duration-300 ease-in-out ${
-            open ? "max-h-[600px] opacity-100" : "max-h-0 opacity-0"
-          }`}
-        >
-          <div className="border-t border-border/60 bg-[color:var(--color-cream)]/95 backdrop-blur-xl px-4 py-4 flex flex-col gap-1">
-            {navItemsBefore.map((n, i) => (
-              <a
-                key={n.href}
-                href={n.href}
-                onClick={() => setOpen(false)}
-                className="flex items-center gap-3 px-4 py-3 rounded-2xl text-navy font-semibold hover:bg-primary/10 hover:text-primary transition"
-                style={{ animationDelay: `${i * 50}ms` }}
+      {/* Mobile App-Style Bottom Navigation Dock (Fixed at bottom on mobile) */}
+      <nav
+        aria-label="Mobile Navigation Dock"
+        className="fixed bottom-0 inset-x-0 z-50 lg:hidden bg-white/95 backdrop-blur-xl border-t border-slate-200/90 shadow-[0_-4px_25px_rgba(0,0,0,0.08)] select-none"
+        style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
+      >
+        <div className="grid grid-cols-5 h-16 items-center px-1 max-w-lg mx-auto">
+          {/* 1. Home */}
+          <a
+            href="#home"
+            onClick={() => {
+              setActive("#home");
+              const el = document.getElementById("home");
+              if (el) el.scrollIntoView({ behavior: "smooth" });
+            }}
+            className={`flex flex-col items-center justify-center py-1 transition-all duration-200 ${
+              active === "#home" ? "text-[#F05023]" : "text-slate-500 hover:text-slate-900"
+            }`}
+          >
+            <div
+              className={`p-1 rounded-full transition-all ${
+                active === "#home" ? "bg-orange-50 scale-110" : ""
+              }`}
+            >
+              <Home className="w-5 h-5 stroke-[2.2]" />
+            </div>
+            <span className="text-[10px] font-bold tracking-tight mt-0.5">Home</span>
+          </a>
+
+          {/* 2. About */}
+          <a
+            href="#about"
+            onClick={() => {
+              setActive("#about");
+              const el = document.getElementById("about");
+              if (el) el.scrollIntoView({ behavior: "smooth" });
+            }}
+            className={`flex flex-col items-center justify-center py-1 transition-all duration-200 ${
+              active === "#about" ? "text-[#F05023]" : "text-slate-500 hover:text-slate-900"
+            }`}
+          >
+            <div
+              className={`p-1 rounded-full transition-all ${
+                active === "#about" ? "bg-orange-50 scale-110" : ""
+              }`}
+            >
+              <Info className="w-5 h-5 stroke-[2.2]" />
+            </div>
+            <span className="text-[10px] font-bold tracking-tight mt-0.5">About</span>
+          </a>
+
+          {/* 3. Programs */}
+          <a
+            href="#programs"
+            onClick={() => {
+              setActive("#programs");
+              const el = document.getElementById("programs");
+              if (el) el.scrollIntoView({ behavior: "smooth" });
+            }}
+            className={`flex flex-col items-center justify-center py-1 transition-all duration-200 ${
+              active === "#programs" ? "text-[#F05023]" : "text-slate-500 hover:text-slate-900"
+            }`}
+          >
+            <div
+              className={`p-1 rounded-full transition-all ${
+                active === "#programs" ? "bg-orange-50 scale-110" : ""
+              }`}
+            >
+              <Sparkles className="w-5 h-5 stroke-[2.2]" />
+            </div>
+            <span className="text-[10px] font-bold tracking-tight mt-0.5">Programs</span>
+          </a>
+
+          {/* 4. Events */}
+          <a
+            href="#events"
+            onClick={() => {
+              setActive("#events");
+              const el = document.getElementById("events");
+              if (el) el.scrollIntoView({ behavior: "smooth" });
+            }}
+            className={`flex flex-col items-center justify-center py-1 transition-all duration-200 ${
+              active === "#events" ? "text-[#F05023]" : "text-slate-500 hover:text-slate-900"
+            }`}
+          >
+            <div
+              className={`p-1 rounded-full transition-all ${
+                active === "#events" ? "bg-orange-50 scale-110" : ""
+              }`}
+            >
+              <Calendar className="w-5 h-5 stroke-[2.2]" />
+            </div>
+            <span className="text-[10px] font-bold tracking-tight mt-0.5">Events</span>
+          </a>
+
+          {/* 5. More (Fifth tab) */}
+          <button
+            type="button"
+            onClick={() => setMoreSheetOpen(!moreSheetOpen)}
+            className={`flex flex-col items-center justify-center py-1 transition-all duration-200 cursor-pointer ${
+              moreSheetOpen ? "text-[#F05023]" : "text-slate-500 hover:text-slate-900"
+            }`}
+          >
+            <div
+              className={`p-1 rounded-full transition-all ${
+                moreSheetOpen ? "bg-orange-50 scale-110" : ""
+              }`}
+            >
+              <MoreHorizontal className="w-5 h-5 stroke-[2.2]" />
+            </div>
+            <span className="text-[10px] font-bold tracking-tight mt-0.5">More</span>
+          </button>
+        </div>
+      </nav>
+
+      {/* Slide-Up Bottom Sheet for 'More' in Mobile View */}
+      {moreSheetOpen && (
+        <div className="fixed inset-0 z-[60] lg:hidden animate-in fade-in duration-200">
+          {/* Backdrop */}
+          <div
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            onClick={() => setMoreSheetOpen(false)}
+          />
+
+          {/* Sheet Panel */}
+          <div
+            className="absolute bottom-0 inset-x-0 bg-white rounded-t-[2.2rem] shadow-2xl border-t border-slate-100 p-5 max-h-[85vh] overflow-y-auto animate-in slide-in-from-bottom duration-300"
+            style={{ paddingBottom: "calc(env(safe-area-inset-bottom, 1rem) + 4.5rem)" }}
+          >
+            {/* Grab Handle */}
+            <div className="w-12 h-1.5 rounded-full bg-slate-300 mx-auto mb-4" />
+
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+              <div className="flex items-center gap-2">
+                <img src={logoImg} alt="Little Spartans" className="h-7 w-auto object-contain" />
+                <span className="text-xs font-bold text-navy uppercase tracking-wider">
+                  More Options & Partners
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setMoreSheetOpen(false)}
+                className="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center hover:bg-slate-200 transition"
+                aria-label="Close menu"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
-                {n.label}
-              </a>
-            ))}
-
-            {/* Mobile Partner With Us Submenu */}
-            <div className="my-1.5 p-2 rounded-2xl bg-white/70 border border-slate-200/60">
-              <div className="px-3 py-1.5 text-xs font-bold text-navy/70 uppercase tracking-wider flex items-center gap-1.5">
-                <Sparkles className="w-3 h-3 text-[#F05023]" /> Partner With Us
-              </div>
-              <div className="grid grid-cols-1 gap-1 mt-1">
-                <button
-                  type="button"
-                  onClick={() => openPartnerModal("franchise")}
-                  className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-sm font-bold text-navy hover:bg-orange-50 hover:text-primary transition"
-                >
-                  <Handshake className="w-4 h-4 text-[#F05023]" />
-                  <span>Franchise Enquiry</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => openPartnerModal("space")}
-                  className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-sm font-bold text-navy hover:bg-orange-50 hover:text-primary transition"
-                >
-                  <MapPin className="w-4 h-4 text-[#F05023]" />
-                  <span>Offer Your Space</span>
-                </button>
-              </div>
+                <X className="w-4 h-4" />
+              </button>
             </div>
 
-            <a
-              href="#contact"
-              onClick={() => setOpen(false)}
-              className="flex items-center gap-3 px-4 py-3 rounded-2xl text-navy font-semibold hover:bg-primary/10 hover:text-primary transition"
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
-              Contact
-            </a>
+            {/* Menu Items inside 'More' */}
+            <div className="grid grid-cols-1 gap-2.5 mt-4">
+              {/* Centres */}
+              <a
+                href="#gallery"
+                onClick={() => {
+                  setMoreSheetOpen(false);
+                  const el =
+                    document.getElementById("gallery") || document.getElementById("centres");
+                  if (el) el.scrollIntoView({ behavior: "smooth" });
+                }}
+                className="flex items-center gap-3.5 p-3 rounded-2xl bg-slate-50 hover:bg-orange-50/70 border border-slate-100 transition text-[#13254C] hover:text-[#F05023]"
+              >
+                <span className="w-10 h-10 rounded-xl bg-orange-100/70 text-[#F05023] flex items-center justify-center shrink-0">
+                  <MapPin className="w-5 h-5 stroke-[2.2]" />
+                </span>
+                <div>
+                  <div className="text-sm font-bold">Our Centres</div>
+                  <div className="text-[11px] text-slate-500">
+                    KK Nagar, Anna Nagar, Adyar & more
+                  </div>
+                </div>
+              </a>
 
-            <div className="flex items-center gap-2 mt-3 sm:hidden">
+              {/* Franchise Enquiry */}
+              <button
+                type="button"
+                onClick={() => openPartnerModal("franchise")}
+                className="flex items-center gap-3.5 p-3 rounded-2xl bg-slate-50 hover:bg-orange-50/70 border border-slate-100 transition text-[#13254C] hover:text-[#F05023] text-left cursor-pointer"
+              >
+                <span className="w-10 h-10 rounded-xl bg-orange-100/70 text-[#F05023] flex items-center justify-center shrink-0">
+                  <Handshake className="w-5 h-5 stroke-[2.2]" />
+                </span>
+                <div>
+                  <div className="text-sm font-bold">Franchise Enquiry</div>
+                  <div className="text-[11px] text-slate-500">
+                    Partner & start a Little Spartans academy
+                  </div>
+                </div>
+              </button>
+
+              {/* Offer Your Space */}
+              <button
+                type="button"
+                onClick={() => openPartnerModal("space")}
+                className="flex items-center gap-3.5 p-3 rounded-2xl bg-slate-50 hover:bg-orange-50/70 border border-slate-100 transition text-[#13254C] hover:text-[#F05023] text-left cursor-pointer"
+              >
+                <span className="w-10 h-10 rounded-xl bg-orange-100/70 text-[#F05023] flex items-center justify-center shrink-0">
+                  <Building2 className="w-5 h-5 stroke-[2.2]" />
+                </span>
+                <div>
+                  <div className="text-sm font-bold">Offer Your Space</div>
+                  <div className="text-[11px] text-slate-500">
+                    Monetize your turf, court or school ground
+                  </div>
+                </div>
+              </button>
+
+              {/* Contact */}
+              <a
+                href="#contact"
+                onClick={(e) => {
+                  setMoreSheetOpen(false);
+                  handleScrollToBooking(e);
+                }}
+                className="flex items-center gap-3.5 p-3 rounded-2xl bg-slate-50 hover:bg-orange-50/70 border border-slate-100 transition text-[#13254C] hover:text-[#F05023]"
+              >
+                <span className="w-10 h-10 rounded-xl bg-orange-100/70 text-[#F05023] flex items-center justify-center shrink-0">
+                  <Phone className="w-5 h-5 stroke-[2.2]" />
+                </span>
+                <div>
+                  <div className="text-sm font-bold">Contact & Support</div>
+                  <div className="text-[11px] text-slate-500">
+                    Get in touch with our coaches & team
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            {/* Quick Actions at bottom of drawer */}
+            <div className="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-slate-100">
               <a
                 href="https://wa.me/919176902919"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="WhatsApp"
-                className="w-11 h-11 rounded-2xl bg-[#E5F7EE] border border-[#1EAA5D]/30 text-[#1EAA5D] flex items-center justify-center shrink-0 shadow-sm"
+                className="inline-flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-[#E5F7EE] text-[#1EAA5D] font-bold text-xs uppercase tracking-wider border border-[#1EAA5D]/30"
               >
-                <WhatsAppIcon className="w-5 h-5 fill-[#1EAA5D]" />
+                <WhatsAppIcon className="w-4 h-4 fill-[#1EAA5D]" />
+                WhatsApp
               </a>
               <a
                 href="#contact"
                 onClick={(e) => {
-                  setOpen(false);
+                  setMoreSheetOpen(false);
                   handleScrollToBooking(e);
                 }}
-                className="btn-primary flex-1 text-center py-2.5"
+                className="inline-flex items-center justify-center gap-1.5 py-3 px-4 rounded-full bg-[#F05023] text-white font-bold text-xs uppercase tracking-wider shadow-md"
               >
-                Book a Free Demo
+                Book Demo
               </a>
             </div>
           </div>
         </div>
-      </header>
+      )}
 
       {/* Partner Modal for Franchise & Space proposals */}
       <PartnerModal

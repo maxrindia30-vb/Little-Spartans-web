@@ -14,7 +14,7 @@ export function FloatingWhatsAppWidget() {
   return (
     <aside
       aria-label="Contact and booking actions"
-      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex items-center gap-2 select-none"
+      className="fixed bottom-20 right-3 sm:bottom-6 sm:right-6 z-40 flex items-center gap-2 select-none"
     >
       {/* Authentic WhatsApp Icon Circle Button */}
       <a

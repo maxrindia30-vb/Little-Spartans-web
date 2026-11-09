@@ -22,10 +22,10 @@ export function Hero() {
 
   return (
     <section id="home" ref={ref} className="relative overflow-hidden">
-      <div className="relative bg-primary text-primary-foreground rounded-b-[2.5rem] md:mx-4 md:mt-3 md:rounded-[2.5rem] overflow-hidden min-h-[78vh] md:min-h-[82vh] flex flex-col justify-start">
-        {/* Background video */}
+      <div className="relative bg-primary text-primary-foreground rounded-b-[2rem] sm:rounded-b-[2.5rem] md:mx-4 md:mt-3 md:rounded-[2.5rem] overflow-hidden min-h-[70vh] sm:min-h-[78vh] md:min-h-[82vh] flex flex-col justify-start">
+        {/* Background video - adjusted for mobile view */}
         <video
-          className="absolute inset-0 w-full h-full object-cover"
+          className="absolute inset-0 w-full h-full object-cover object-[center_20%] sm:object-center"
           src={HERO_VIDEO}
           poster={heroPoster}
           autoPlay
@@ -36,13 +36,13 @@ export function Hero() {
           aria-hidden="true"
         />
 
-        {/* Overlays */}
+        {/* Overlays - tuned so kids sports action is clearly visible on mobile */}
         <div
-          className="absolute inset-0 bg-gradient-to-br from-navy/85 via-primary/55 to-navy/40"
+          className="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/55 to-navy/35 sm:bg-gradient-to-br sm:from-navy/85 sm:via-primary/55 sm:to-navy/40"
           aria-hidden="true"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-r from-navy/70 via-transparent to-transparent"
+          className="absolute inset-0 bg-gradient-to-r from-navy/70 via-transparent to-transparent hidden sm:block"
           aria-hidden="true"
         />
 
@@ -60,7 +60,7 @@ export function Hero() {
         <div className="absolute top-1/2 right-0 -translate-y-1/2 translate-x-1/3 w-[600px] h-[600px] rounded-full border border-white/5 hidden lg:block" />
         <div className="absolute top-1/2 right-0 -translate-y-1/2 translate-x-1/4 w-[480px] h-[480px] rounded-full border border-white/8 hidden lg:block" />
 
-        <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 pt-16 pb-8 md:pt-24 md:pb-10 grid lg:grid-cols-12 gap-10 items-center w-full">
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-8 lg:px-12 pt-12 pb-10 sm:pt-16 sm:pb-8 md:pt-24 md:pb-10 grid lg:grid-cols-12 gap-8 md:gap-10 items-center w-full">
           {/* Left content */}
           <div className="lg:col-span-7 relative z-10">
             {/* Badge */}
@@ -77,7 +77,7 @@ export function Hero() {
             </span>
 
             {/* Headline */}
-            <h1 className="mt-5 text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-extrabold drop-shadow-[0_4px_20px_rgba(0,0,0,0.4)] leading-[0.98] tracking-tight space-y-1">
+            <h1 className="mt-4 sm:mt-5 text-[2.4rem] sm:text-6xl md:text-7xl lg:text-[5.5rem] font-extrabold drop-shadow-[0_4px_20px_rgba(0,0,0,0.4)] leading-[1.02] sm:leading-[0.98] tracking-tight space-y-1">
               <div
                 style={{
                   opacity: visible ? 1 : 0,

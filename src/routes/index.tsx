@@ -35,7 +35,7 @@ function Index() {
   return (
     <div className="min-h-dvh bg-[color:var(--color-cream)]">
       <Header />
-      <main>
+      <main className="pb-20 lg:pb-0">
         <Hero />
         <Why />
         <Programs />
