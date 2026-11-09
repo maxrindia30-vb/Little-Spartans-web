@@ -160,14 +160,8 @@ export function Header() {
           onMouseLeave={() => setIsRollerPaused(false)}
         >
           <div className="mx-auto max-w-7xl flex flex-wrap items-center justify-center sm:justify-between gap-2.5 text-center sm:text-left">
-            {/* Left: Live Pulse Tag + Rolling Announcement Content */}
+            {/* Left: Rolling Announcement Content */}
             <div className="flex items-center gap-2 sm:gap-3 overflow-hidden min-h-[26px]">
-              {/* Live Badge */}
-              <span className="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[10px] font-black uppercase tracking-wider shrink-0">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                Live
-              </span>
-
               {/* Animated Roller Message */}
               <div
                 key={currentAnnouncement.id}
