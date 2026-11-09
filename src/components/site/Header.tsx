@@ -1,9 +1,67 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
-import { Menu, X, Sparkles, Calendar, ChevronDown, Handshake, MapPin } from "lucide-react";
+import {
+  Menu,
+  X,
+  Sparkles,
+  Calendar,
+  ChevronDown,
+  Handshake,
+  MapPin,
+  Sun,
+  Snowflake,
+  Trophy,
+} from "lucide-react";
 import logoImg from "@/assets/logo.png";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { PartnerModal, type PartnerModalType } from "./PartnerModal";
+
+const announcements = [
+  {
+    id: "regular",
+    tag: "Classes",
+    icon: Sparkles,
+    iconBg: "bg-[#FFB800] text-[#13254C]",
+    prefix: "Regular Classes Active!",
+    text: "Book a free demo for",
+    highlight: "Saturday or Sunday",
+    ctaText: "Claim a Free Slot",
+    ctaHref: "#contact",
+  },
+  {
+    id: "summer",
+    tag: "Summer Camp",
+    icon: Sun,
+    iconBg: "bg-amber-400 text-amber-950",
+    prefix: "☀️ Summer Sports Camp:",
+    text: "Multi-Sport, Agility & Athletic Games for Kids (Ages 3–10) –",
+    highlight: "Early Bird Enrolment Open!",
+    ctaText: "Join Summer Camp",
+    ctaHref: "#contact",
+  },
+  {
+    id: "winter",
+    tag: "Winter Camp",
+    icon: Snowflake,
+    iconBg: "bg-cyan-300 text-cyan-950",
+    prefix: "❄️ Winter Sports Bootcamp:",
+    text: "Fun holiday fitness, ball skills & obstacle challenges for little champions –",
+    highlight: "Limited Batch Seats",
+    ctaText: "Register for Camp",
+    ctaHref: "#contact",
+  },
+  {
+    id: "weekend",
+    tag: "Centres",
+    icon: Trophy,
+    iconBg: "bg-emerald-400 text-emerald-950",
+    prefix: "🏆 Chennai Centres:",
+    text: "KK Nagar, Anna Nagar, Adyar & more – small coach-to-student batches –",
+    highlight: "Book Free Trial",
+    ctaText: "View Centres",
+    ctaHref: "#centres",
+  },
+];
 
 const navItemsBefore = [
   { label: "Home", href: "#home" },
@@ -18,11 +76,24 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("#home");
 
+  // Live Announcement Roller State
+  const [currentAnnouncementIndex, setCurrentAnnouncementIndex] = useState(0);
+  const [isRollerPaused, setIsRollerPaused] = useState(false);
+
   // Partner Dropdown & Modal State
   const [partnerDropdownOpen, setPartnerDropdownOpen] = useState(false);
   const [partnerModalOpen, setPartnerModalOpen] = useState(false);
   const [partnerModalType, setPartnerModalType] = useState<PartnerModalType>("franchise");
   const dropdownRef = useRef<HTMLDivElement>(null);
+
+  // Auto-cycle announcements every 3.8s
+  useEffect(() => {
+    if (isRollerPaused) return;
+    const timer = setInterval(() => {
+      setCurrentAnnouncementIndex((prev) => (prev + 1) % announcements.length);
+    }, 3800);
+    return () => clearInterval(timer);
+  }, [isRollerPaused]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -72,6 +143,9 @@ export function Header() {
     setOpen(false);
   };
 
+  const currentAnnouncement = announcements[currentAnnouncementIndex];
+  const CurrentIcon = currentAnnouncement.icon;
+
   return (
     <>
       <header
@@ -79,25 +153,71 @@ export function Header() {
           scrolled ? "bg-transparent backdrop-blur-md" : "bg-transparent"
         }`}
       >
-        {/* Top Announcement Bar - Little Spartans Color Theme */}
-        <div className="bg-[#13254C] text-white py-2 px-3 sm:px-6 border-b border-white/10 shadow-sm relative z-50">
+        {/* Top Live Roller Announcement Bar */}
+        <div
+          className="bg-[#13254C] text-white py-2 px-3 sm:px-6 border-b border-white/10 shadow-sm relative z-50 select-none"
+          onMouseEnter={() => setIsRollerPaused(true)}
+          onMouseLeave={() => setIsRollerPaused(false)}
+        >
           <div className="mx-auto max-w-7xl flex flex-wrap items-center justify-center sm:justify-between gap-2.5 text-center sm:text-left">
-            <div className="flex items-center gap-2 sm:gap-2.5">
-              <span className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#FFB800] text-[#13254C] flex items-center justify-center shrink-0 shadow-sm">
-                <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-[#13254C]" />
+            {/* Left: Live Pulse Tag + Rolling Announcement Content */}
+            <div className="flex items-center gap-2 sm:gap-3 overflow-hidden min-h-[26px]">
+              {/* Live Badge */}
+              <span className="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[10px] font-black uppercase tracking-wider shrink-0">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                Live
               </span>
-              <p className="text-xs sm:text-sm font-medium text-white/95 tracking-tight">
-                Regular Classes Active! Book a free demo for{" "}
-                <span className="font-bold text-[#FFB800]">Saturday or Sunday</span>.
-              </p>
+
+              {/* Animated Roller Message */}
+              <div
+                key={currentAnnouncement.id}
+                className="flex items-center gap-2 animate-in fade-in slide-in-from-bottom-2 duration-300"
+              >
+                <span
+                  className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full ${currentAnnouncement.iconBg} flex items-center justify-center shrink-0 shadow-sm`}
+                >
+                  <CurrentIcon className="w-3 h-3 sm:w-3.5 sm:h-3.5 stroke-[2.4]" />
+                </span>
+                <p className="text-xs sm:text-sm font-medium text-white/95 tracking-tight">
+                  <span className="font-bold text-[#FFB800] mr-1">
+                    {currentAnnouncement.prefix}
+                  </span>
+                  {currentAnnouncement.text}{" "}
+                  <span className="font-bold text-[#FFB800]">{currentAnnouncement.highlight}</span>
+                </p>
+              </div>
             </div>
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1 sm:py-1.5 rounded-full bg-[#FFB800] hover:bg-[#FFA500] text-[#13254C] font-black text-[11px] sm:text-xs uppercase tracking-wider transition-all duration-200 shadow-sm hover:scale-105 active:scale-95 shrink-0"
-            >
-              <Calendar className="w-3.5 h-3.5 stroke-[2.5]" />
-              Claim a Free Slot
-            </a>
+
+            {/* Right: CTA Button + Step Indicator Dots */}
+            <div className="flex items-center gap-3 shrink-0">
+              {/* Pagination Dots */}
+              <div className="hidden md:flex items-center gap-1.5 px-1.5">
+                {announcements.map((item, idx) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setCurrentAnnouncementIndex(idx)}
+                    aria-label={`Go to announcement ${idx + 1}: ${item.tag}`}
+                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                      currentAnnouncementIndex === idx
+                        ? "w-4 bg-[#FFB800]"
+                        : "w-1.5 bg-white/30 hover:bg-white/60"
+                    }`}
+                  />
+                ))}
+              </div>
+
+              <a
+                href={currentAnnouncement.ctaHref}
+                onClick={
+                  currentAnnouncement.ctaHref === "#contact" ? handleScrollToBooking : undefined
+                }
+                className="inline-flex items-center gap-1.5 px-3.5 py-1 sm:py-1.5 rounded-full bg-[#FFB800] hover:bg-[#FFA500] text-[#13254C] font-black text-[11px] sm:text-xs uppercase tracking-wider transition-all duration-200 shadow-sm hover:scale-105 active:scale-95 shrink-0 cursor-pointer"
+              >
+                <Calendar className="w-3.5 h-3.5 stroke-[2.5]" />
+                {currentAnnouncement.ctaText}
+              </a>
+            </div>
           </div>
         </div>
 
