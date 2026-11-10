@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import {
-  Menu,
   X,
   Sparkles,
   Calendar,
@@ -361,14 +360,6 @@ export function Header() {
             >
               Book a Free Demo
             </a>
-
-            <button
-              aria-label="Toggle menu"
-              className="lg:hidden grid place-items-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-navy text-navy-foreground hover:scale-105 transition shadow-sm"
-              onClick={() => setMoreSheetOpen(!moreSheetOpen)}
-            >
-              <Menu className="w-5 h-5" />
-            </button>
           </div>
         </div>
       </header>
