@@ -89,10 +89,14 @@ const programs = [
 
 export function Programs() {
   const ref = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [visibleCount, setVisibleCount] = useState(4);
-  const touchStartX = useRef<number | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const dragStartX = useRef(0);
+  const scrollStartLeft = useRef(0);
+  const hasDragged = useRef(false);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -128,32 +132,67 @@ export function Programs() {
     }
   }, [currentIndex, maxIndex]);
 
+  const scrollToSlide = (index: number) => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const cardWidth = el.clientWidth / visibleCount;
+    el.scrollTo({
+      left: index * cardWidth,
+      behavior: "smooth",
+    });
+    setCurrentIndex(index);
+  };
+
   const handlePrev = () => {
-    setCurrentIndex((prev) => (prev <= 0 ? maxIndex : prev - 1));
+    const nextIdx = currentIndex <= 0 ? maxIndex : currentIndex - 1;
+    scrollToSlide(nextIdx);
   };
 
   const handleNext = () => {
-    setCurrentIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
+    const nextIdx = currentIndex >= maxIndex ? 0 : currentIndex + 1;
+    scrollToSlide(nextIdx);
   };
 
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX.current === null) return;
-    const diff = touchStartX.current - e.changedTouches[0].clientX;
-    if (Math.abs(diff) > 40) {
-      if (diff > 0) {
-        handleNext();
-      } else {
-        handlePrev();
-      }
+  const handleScroll = () => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const cardWidth = el.clientWidth / visibleCount;
+    if (cardWidth <= 0) return;
+    const idx = Math.round(el.scrollLeft / cardWidth);
+    const clamped = Math.max(0, Math.min(maxIndex, idx));
+    if (clamped !== currentIndex) {
+      setCurrentIndex(clamped);
     }
-    touchStartX.current = null;
+  };
+
+  const handleMouseDown = (e: React.MouseEvent) => {
+    const el = scrollRef.current;
+    if (!el) return;
+    setIsDragging(true);
+    hasDragged.current = false;
+    dragStartX.current = e.pageX;
+    scrollStartLeft.current = el.scrollLeft;
+  };
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!isDragging || !scrollRef.current) return;
+    e.preventDefault();
+    const dx = e.pageX - dragStartX.current;
+    if (Math.abs(dx) > 5) {
+      hasDragged.current = true;
+    }
+    scrollRef.current.scrollLeft = scrollStartLeft.current - dx * 1.2;
+  };
+
+  const stopDragging = () => {
+    setIsDragging(false);
   };
 
   const handleBookSlot = (e: React.MouseEvent, programTitle: string) => {
+    if (hasDragged.current) {
+      e.preventDefault();
+      return;
+    }
     e.preventDefault();
     const contactEl = document.getElementById("contact");
     if (contactEl) {
@@ -235,26 +274,30 @@ export function Programs() {
 
         {/* Program cards carousel */}
         <div ref={ref} className="mt-14 relative">
-          {/* Carousel viewport */}
+          {/* Carousel viewport with mouse drag & touch swipe */}
           <div
-            className="overflow-hidden py-4 -my-4 px-1 -mx-1"
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
+            ref={scrollRef}
+            onScroll={handleScroll}
+            onMouseDown={handleMouseDown}
+            onMouseMove={handleMouseMove}
+            onMouseUp={stopDragging}
+            onMouseLeave={stopDragging}
+            className={`overflow-x-auto overflow-y-hidden py-4 -my-4 px-1 -mx-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+              isDragging
+                ? "cursor-grabbing select-none"
+                : "cursor-grab scroll-smooth snap-x snap-mandatory"
+            }`}
           >
-            <div
-              className="flex transition-transform duration-500 ease-out"
-              style={{
-                transform: `translateX(-${(currentIndex * 100) / visibleCount}%)`,
-              }}
-            >
+            <div className="flex">
               {programs.map((p, i) => (
                 <div
                   key={p.title}
-                  className="shrink-0 px-2.5"
+                  className="shrink-0 px-2.5 snap-start"
                   style={{ width: `${100 / visibleCount}%` }}
                 >
                   <a
                     href="#contact"
+                    draggable={false}
                     onClick={(e) => handleBookSlot(e, p.title)}
                     title={`Book a demo slot for ${p.title}`}
                     className="group flex flex-col bg-white text-navy rounded-3xl overflow-hidden shadow-xl hover:-translate-y-3 transition-all duration-400 hover:shadow-2xl cursor-pointer h-[420px]"
@@ -333,7 +376,7 @@ export function Programs() {
                   role="tab"
                   aria-selected={currentIndex === idx}
                   aria-label={`Go to slide ${idx + 1}`}
-                  onClick={() => setCurrentIndex(idx)}
+                  onClick={() => scrollToSlide(idx)}
                   className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
                     currentIndex === idx
                       ? "w-8 bg-[#F05023]"
