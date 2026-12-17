@@ -6,6 +6,7 @@ import { Programs } from "@/components/site/Programs";
 import { SchoolAndEvents } from "@/components/site/SchoolAndEvents";
 import { Testimonials } from "@/components/site/Testimonials";
 import { Centres } from "@/components/site/Centres";
+import { Coaches } from "@/components/site/Coaches";
 import { Contact } from "@/components/site/Contact";
 import { FloatingWhatsAppWidget } from "@/components/site/FloatingWhatsAppWidget";
 
@@ -42,6 +43,7 @@ function Index() {
         <SchoolAndEvents />
         <Testimonials />
         <Centres />
+        <Coaches />
         <Contact />
       </main>
       <FloatingWhatsAppWidget />

@@ -68,11 +68,11 @@ const announcements = [
 ];
 
 const navItemsBefore = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
+  { label: "Why LS", href: "#about" },
   { label: "Programs", href: "#programs" },
   { label: "Events", href: "#events" },
   { label: "Centres", href: "#gallery" },
+  { label: "Coaches", href: "#coaches" },
 ];
 
 export function Header() {
