@@ -1,51 +1,99 @@
 import { useEffect, useRef, useState } from "react";
-import multi from "@/assets/prog-multisports.jpg";
-import yoga from "@/assets/prog-yoga.jpg";
-import gym from "@/assets/prog-gym.jpg";
-import judo from "@/assets/prog-judo.jpg";
-import { ArrowUpRight } from "lucide-react";
+import nurtureCircleImg from "@/assets/prog-nurture-circle.jpg";
+import littleGraspersImg from "@/assets/prog-little-graspers.jpg";
+import multiImg from "@/assets/prog-multisports.jpg";
+import gamersImg from "@/assets/prog-gamers.jpg";
+import teamersImg from "@/assets/prog-teamers.jpg";
+import playersImg from "@/assets/prog-players.jpg";
+import littleStrikersImg from "@/assets/prog-little-strikers.jpg";
+import mightyStrikersImg from "@/assets/prog-mighty-strikers.jpg";
+import gymImg from "@/assets/prog-gym.jpg";
+import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import propBasketball from "@/assets/prop-basketball.webp";
 import propCone from "@/assets/prop-cone.webp";
-import propSaucerOrange from "@/assets/prop-saucer-orange.svg";
 
 const programs = [
   {
-    title: "Little Spartans Multi-Sports",
-    age: "Ages 1.5 – 10",
-    desc: "A rotating buffet of sports and games that build all-round athletic ability.",
-    img: multi,
+    title: "The Nurture Circle",
+    age: "Ages 1–2 yrs",
+    desc: "Parent & Child Movement Program",
+    img: nurtureCircleImg,
     tint: "from-orange-500 to-red-500",
     badgeColor: "var(--color-primary)",
   },
   {
-    title: "Little Yogis",
-    age: "Ages 3.5+",
-    desc: "Playful yoga to build focus, flexibility and calm from the earliest years.",
-    img: yoga,
+    title: "Little Graspers",
+    age: "Ages 2–3 yrs",
+    desc: "Toddler Gymnastics Program",
+    img: littleGraspersImg,
     tint: "from-emerald-500 to-green-600",
     badgeColor: "var(--color-grass)",
   },
   {
-    title: "Little Flippers",
-    age: "Ages 5+",
-    desc: "Gymnastics fundamentals: tumbles, rolls, balance and body awareness.",
-    img: gym,
+    title: "Movers",
+    age: "Ages 3–4 yrs",
+    desc: "Little Spartans Gross Motor & Focus Sport Program",
+    img: multiImg,
     tint: "from-yellow-400 to-amber-500",
     badgeColor: "var(--color-sun)",
   },
   {
-    title: "The Art of Falling",
-    age: "Ages 5+",
-    desc: "Judo for kids — safe technique, discipline and quiet confidence.",
-    img: judo,
+    title: "Gamers",
+    age: "Ages 4–5 yrs",
+    desc: "Little Spartans Gross Motor & Focus Sport Program",
+    img: gamersImg,
     tint: "from-indigo-600 to-navy",
     badgeColor: "var(--color-navy)",
+  },
+  {
+    title: "Teamers",
+    age: "Ages 5–6 yrs",
+    desc: "Little Spartans Gross Motor & Focus Sport Program",
+    img: teamersImg,
+    tint: "from-orange-500 to-red-500",
+    badgeColor: "var(--color-primary)",
+  },
+  {
+    title: "Players",
+    age: "Ages 6–8 yrs",
+    desc: "Little Spartans Gross Motor & Focus Sport Program",
+    img: playersImg,
+    tint: "from-emerald-500 to-green-600",
+    badgeColor: "var(--color-grass)",
+  },
+  {
+    title: "Little Strikers",
+    age: "Ages 3–5 yrs",
+    desc: "Toddler Football Program",
+    img: littleStrikersImg,
+    tint: "from-yellow-400 to-amber-500",
+    badgeColor: "var(--color-sun)",
+  },
+  {
+    title: "Mighty Strikers",
+    age: "Ages 5–7 yrs",
+    desc: "Junior Football Program",
+    img: mightyStrikersImg,
+    tint: "from-indigo-600 to-navy",
+    badgeColor: "var(--color-navy)",
+  },
+  {
+    title: "Little Flippers",
+    age: "Ages 5+",
+    desc: "Gymnastics Program",
+    img: gymImg,
+    tint: "from-orange-500 to-red-500",
+    badgeColor: "var(--color-primary)",
   },
 ];
 
 export function Programs() {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [visibleCount, setVisibleCount] = useState(4);
+  const touchStartX = useRef<number | null>(null);
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([e]) => {
@@ -56,6 +104,54 @@ export function Programs() {
     if (ref.current) observer.observe(ref.current);
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    const updateVisibleCount = () => {
+      if (window.innerWidth >= 1024) {
+        setVisibleCount(4);
+      } else if (window.innerWidth >= 640) {
+        setVisibleCount(2);
+      } else {
+        setVisibleCount(1);
+      }
+    };
+    updateVisibleCount();
+    window.addEventListener("resize", updateVisibleCount);
+    return () => window.removeEventListener("resize", updateVisibleCount);
+  }, []);
+
+  const maxIndex = Math.max(0, programs.length - visibleCount);
+
+  useEffect(() => {
+    if (currentIndex > maxIndex) {
+      setCurrentIndex(maxIndex);
+    }
+  }, [currentIndex, maxIndex]);
+
+  const handlePrev = () => {
+    setCurrentIndex((prev) => (prev <= 0 ? maxIndex : prev - 1));
+  };
+
+  const handleNext = () => {
+    setCurrentIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
+  };
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const diff = touchStartX.current - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) {
+      if (diff > 0) {
+        handleNext();
+      } else {
+        handlePrev();
+      }
+    }
+    touchStartX.current = null;
+  };
 
   const handleBookSlot = (e: React.MouseEvent, programTitle: string) => {
     e.preventDefault();
@@ -132,69 +228,130 @@ export function Programs() {
             </h2>
           </div>
           <p className="max-w-md text-white/70 text-lg">
-            Four purpose-built programs for every stage — from wobbly first steps to confident young
+            Nine purpose-built programs for every stage — from wobbly first steps to confident young
             athletes.
           </p>
         </div>
 
-        {/* Program cards */}
-        <div ref={ref} className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {programs.map((p, i) => (
-            <a
-              href="#contact"
-              onClick={(e) => handleBookSlot(e, p.title)}
-              key={p.title}
-              title={`Book a demo slot for ${p.title}`}
-              className="group block bg-white text-navy rounded-3xl overflow-hidden shadow-xl hover:-translate-y-3 transition-all duration-400 hover:shadow-2xl cursor-pointer"
+        {/* Program cards carousel */}
+        <div ref={ref} className="mt-14 relative">
+          {/* Carousel viewport */}
+          <div
+            className="overflow-hidden py-4 -my-4 px-1 -mx-1"
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+          >
+            <div
+              className="flex transition-transform duration-500 ease-out"
               style={{
-                transform: `rotate(${i % 2 === 0 ? -0.5 : 0.5}deg)`,
-                opacity: visible ? 1 : 0,
-                transition: `opacity 0.6s ease ${i * 100}ms, transform 0.4s cubic-bezier(0.22,1,0.36,1) ${i * 100}ms, box-shadow 0.4s ease, translate 0.4s ease`,
+                transform: `translateX(-${(currentIndex * 100) / visibleCount}%)`,
               }}
             >
-              {/* Image with shimmer overlay on hover */}
-              <div className="relative overflow-hidden">
-                <img
-                  src={p.img}
-                  alt={p.title}
-                  width={900}
-                  height={900}
-                  loading="lazy"
-                  className="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                {/* Shimmer effect on hover */}
-                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-700" />
-                {/* Gradient overlay */}
+              {programs.map((p, i) => (
                 <div
-                  className={`absolute inset-0 bg-gradient-to-t ${p.tint} opacity-0 group-hover:opacity-25 transition-opacity duration-300`}
-                />
-                {/* Age badge */}
-                <span
-                  className="absolute top-3 left-3 px-3 py-1.5 rounded-full text-xs font-bold text-white shadow-lg"
-                  style={{
-                    background: `linear-gradient(135deg, ${p.badgeColor}, color-mix(in oklab, ${p.badgeColor} 70%, black))`,
-                  }}
+                  key={p.title}
+                  className="shrink-0 px-2.5"
+                  style={{ width: `${100 / visibleCount}%` }}
                 >
-                  {p.age}
-                </span>
-              </div>
-
-              <div className="p-5">
-                <div className="flex items-start justify-between gap-3">
-                  <h3 className="text-base font-bold leading-tight group-hover:text-primary transition-colors">
-                    {p.title}
-                  </h3>
-                  <span
-                    className="shrink-0 w-9 h-9 grid place-items-center rounded-full bg-primary/10 text-primary group-hover:bg-[#F05023] group-hover:text-white group-hover:rotate-45 group-hover:scale-110 active:scale-95 transition-all duration-300 shadow-sm"
-                    aria-label={`Book slot for ${p.title}`}
+                  <a
+                    href="#contact"
+                    onClick={(e) => handleBookSlot(e, p.title)}
+                    title={`Book a demo slot for ${p.title}`}
+                    className="group flex flex-col bg-white text-navy rounded-3xl overflow-hidden shadow-xl hover:-translate-y-3 transition-all duration-400 hover:shadow-2xl cursor-pointer h-[420px]"
+                    style={{
+                      transform: `rotate(${i % 2 === 0 ? -0.5 : 0.5}deg)`,
+                      opacity: visible ? 1 : 0,
+                      transition: `opacity 0.6s ease ${Math.min(i, 4) * 100}ms, transform 0.4s cubic-bezier(0.22,1,0.36,1), box-shadow 0.4s ease, translate 0.4s ease`,
+                    }}
                   >
-                    <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
-                  </span>
+                    {/* Image (~60% of card height) */}
+                    <div className="relative h-[60%] w-full overflow-hidden shrink-0">
+                      <img
+                        src={p.img}
+                        alt={p.title}
+                        width={900}
+                        height={900}
+                        loading="lazy"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      {/* Shimmer effect on hover */}
+                      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-700" />
+                      {/* Gradient overlay */}
+                      <div
+                        className={`absolute inset-0 bg-gradient-to-t ${p.tint} opacity-0 group-hover:opacity-25 transition-opacity duration-300`}
+                      />
+                      {/* Age badge */}
+                      <span
+                        className="absolute top-3 left-3 px-3 py-1.5 rounded-full text-xs font-bold text-white shadow-lg"
+                        style={{
+                          background: `linear-gradient(135deg, ${p.badgeColor}, color-mix(in oklab, ${p.badgeColor} 70%, black))`,
+                        }}
+                      >
+                        {p.age}
+                      </span>
+                    </div>
+
+                    {/* White content section (~40% of card height) */}
+                    <div className="h-[40%] p-5 flex flex-col justify-start">
+                      <div className="flex items-start justify-between gap-3">
+                        <h3 className="text-base font-bold leading-tight text-navy group-hover:text-primary transition-colors">
+                          {p.title}
+                        </h3>
+                        <span
+                          className="shrink-0 w-9 h-9 grid place-items-center rounded-full bg-primary/10 text-primary group-hover:bg-[#F05023] group-hover:text-white group-hover:rotate-45 group-hover:scale-110 active:scale-95 transition-all duration-300 shadow-sm"
+                          aria-label={`Book slot for ${p.title}`}
+                        >
+                          <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
+                        </span>
+                      </div>
+                      <p className="mt-2 text-sm text-muted-foreground leading-relaxed line-clamp-3">
+                        {p.desc}
+                      </p>
+                    </div>
+                  </a>
                 </div>
-                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{p.desc}</p>
-              </div>
-            </a>
-          ))}
+              ))}
+            </div>
+          </div>
+
+          {/* Carousel Controls: Left/Right Arrows & Pagination Dots */}
+          <div className="mt-10 flex items-center justify-center gap-4">
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label="Previous programs"
+              className="w-11 h-11 rounded-full bg-white/10 hover:bg-[#F05023] text-white border border-white/20 flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer backdrop-blur-sm"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+
+            <div className="flex items-center gap-2" role="tablist" aria-label="Program slides">
+              {Array.from({ length: maxIndex + 1 }).map((_, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  role="tab"
+                  aria-selected={currentIndex === idx}
+                  aria-label={`Go to slide ${idx + 1}`}
+                  onClick={() => setCurrentIndex(idx)}
+                  className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
+                    currentIndex === idx
+                      ? "w-8 bg-[#F05023]"
+                      : "w-2.5 bg-white/30 hover:bg-white/60"
+                  }`}
+                />
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label="Next programs"
+              className="w-11 h-11 rounded-full bg-white/10 hover:bg-[#F05023] text-white border border-white/20 flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer backdrop-blur-sm"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </div>
         </div>
       </div>
     </section>
