@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Target, Users, GraduationCap, ShieldCheck } from "lucide-react";
-import founderVimal from "@/assets/founder-vimal.jpg";
-import founderKapil from "@/assets/founder-kapil.jpg";
+import founderVimal from "@/assets/founder-kapil.jpg";
+import founderKapil from "@/assets/founder-vimal.jpg";
 import propSoccer from "@/assets/prop-soccer.webp";
 import propSaucerYellow from "@/assets/prop-saucer-yellow.svg";
 import propCone from "@/assets/prop-cone.webp";
