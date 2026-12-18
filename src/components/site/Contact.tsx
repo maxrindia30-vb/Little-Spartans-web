@@ -100,12 +100,10 @@ const programsList = [
 ];
 
 const centresList = [
-  "Anna Nagar",
-  "Alwarpet",
-  "Velachery",
-  "OMR / Thoraipakkam",
+  "KK Nagar",
   "Kilpauk",
-  "Nungambakkam",
+  "Arumbakkam (Anna Nagar)",
+  "Mahalingapuram",
 ];
 
 const socials = [
