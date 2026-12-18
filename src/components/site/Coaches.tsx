@@ -21,7 +21,7 @@ export interface CoachProfile {
 }
 
 const coaches: CoachProfile[] = [
-  { name: "Teja", sport: "Athletics", image: coachTeja },
+  { name: "Teja", sport: "Parkour, Volleyball", image: coachTeja },
   { name: "Mohammad Hanif", sport: "Silambam", image: coachHanif },
   { name: "Venkat Bala", sport: "Football", image: coachVenkat },
   { name: "Sivali", sport: "Basketball", image: coachSivali },
@@ -30,9 +30,13 @@ const coaches: CoachProfile[] = [
   { name: "Bhuvanesh", sport: "Multisports", image: coachBhuvanesh },
   { name: "Jayasri", sport: "Frisbee", image: coachJayasri },
   { name: "Dhvya", sport: "Gymnastics", image: coachDhvya },
-  { name: "Lochana", sport: "Multisports", image: coachLochana },
-  { name: "Ponvanna Kumar", sport: "Multisports", image: coachPonvanna },
-  { name: "Dibi", sport: "Multisports", image: coachDibi },
+  { name: "Lochana", sport: "Kho Kho", image: coachLochana },
+  { name: "Ponvanna Kumar", sport: "Swimming, Skating", image: coachPonvanna },
+  {
+    name: "Dibi",
+    sport: "Hockey (National), Kho Kho (University), Volleyball (University)",
+    image: coachDibi,
+  },
   { name: "Varoon", sport: "Kho Kho", image: coachVaroon },
 ];
 
