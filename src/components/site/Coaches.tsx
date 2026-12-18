@@ -13,6 +13,7 @@ import coachLochana from "@/assets/coach-lochana.jpg";
 import coachPonvanna from "@/assets/coach-ponvanna.jpg";
 import coachDibi from "@/assets/coach-dibi.jpg";
 import coachVaroon from "@/assets/coach-varoon.jpg";
+import coachAjay from "@/assets/coach-ajay.jpg";
 
 export interface CoachProfile {
   name: string;
@@ -38,6 +39,7 @@ const coaches: CoachProfile[] = [
     image: coachDibi,
   },
   { name: "Varoon", sport: "Kho Kho", image: coachVaroon },
+  { name: "Ajay", sport: "Gymnastics", image: coachAjay },
 ];
 
 const lanyardColors = [
