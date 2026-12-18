@@ -6,6 +6,9 @@ import coachSivali from "@/assets/coach-sivali.jpg";
 import coachPugazh from "@/assets/coach-pugazh.jpg";
 import coachSuriya from "@/assets/coach-suriya.jpg";
 import coachBhuvanesh from "@/assets/coach-bhuvanesh.jpg";
+import coachJayasri from "@/assets/coach-jayasri.jpg";
+import coachDhvya from "@/assets/coach-dhvya.jpg";
+import coachLochana from "@/assets/coach-lochana.jpg";
 
 export interface CoachProfile {
   name: string;
@@ -48,6 +51,21 @@ const coaches: CoachProfile[] = [
     name: "Bhuvanesh",
     sport: "Multisports",
     image: coachBhuvanesh,
+  },
+  {
+    name: "Jayasri",
+    sport: "Frisbee",
+    image: coachJayasri,
+  },
+  {
+    name: "Dhvya",
+    sport: "Gymnastics",
+    image: coachDhvya,
+  },
+  {
+    name: "Lochana",
+    sport: "Multisports",
+    image: coachLochana,
   },
 ];
 
