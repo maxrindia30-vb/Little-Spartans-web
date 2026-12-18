@@ -9,6 +9,7 @@ import coachBhuvanesh from "@/assets/coach-bhuvanesh.jpg";
 import coachJayasri from "@/assets/coach-jayasri.jpg";
 import coachDhvya from "@/assets/coach-dhvya.jpg";
 import coachLochana from "@/assets/coach-lochana.jpg";
+import coachPonvanna from "@/assets/coach-ponvanna.jpg";
 
 export interface CoachProfile {
   name: string;
@@ -66,6 +67,11 @@ const coaches: CoachProfile[] = [
     name: "Lochana",
     sport: "Multisports",
     image: coachLochana,
+  },
+  {
+    name: "Ponvanna Kumar",
+    sport: "Multisports",
+    image: coachPonvanna,
   },
 ];
 
