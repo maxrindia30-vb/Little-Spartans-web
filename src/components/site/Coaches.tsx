@@ -12,6 +12,7 @@ import coachDhvya from "@/assets/coach-dhvya.jpg";
 import coachLochana from "@/assets/coach-lochana.jpg";
 import coachPonvanna from "@/assets/coach-ponvanna.jpg";
 import coachDibi from "@/assets/coach-dibi.jpg";
+import coachVaroon from "@/assets/coach-varoon.jpg";
 
 export interface CoachProfile {
   name: string;
@@ -32,6 +33,7 @@ const coaches: CoachProfile[] = [
   { name: "Lochana", sport: "Multisports", image: coachLochana },
   { name: "Ponvanna Kumar", sport: "Multisports", image: coachPonvanna },
   { name: "Dibi", sport: "Multisports", image: coachDibi },
+  { name: "Varoon", sport: "Kho Kho", image: coachVaroon },
 ];
 
 const headerColors = ["bg-[#F05023]", "bg-[#13254C]", "bg-[#1EAA5D]", "bg-[#FFB800]"];
@@ -60,8 +62,8 @@ export function Coaches() {
     setFlippedMap((prev) => ({ ...prev, [name]: !prev[name] }));
   };
 
-  // Split 12 coaches into 2 hanging rails of 6 on desktop
-  const rows = [coaches.slice(0, 6), coaches.slice(6, 12)];
+  // Split coaches into 2 hanging rails
+  const rows = [coaches.slice(0, 6), coaches.slice(6)];
 
   return (
     <section
