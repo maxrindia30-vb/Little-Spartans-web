@@ -1,5 +1,18 @@
 import { useEffect, useRef, useState } from "react";
-import { Award, ChevronLeft, ChevronRight, RotateCw, ShieldCheck } from "lucide-react";
+import {
+  Activity,
+  Award,
+  ChevronLeft,
+  ChevronRight,
+  Dumbbell,
+  Flame,
+  Leaf,
+  Medal,
+  RotateCw,
+  ShieldCheck,
+  Trophy,
+  Waves,
+} from "lucide-react";
 import coachTeja from "@/assets/coach-teja.jpg";
 import coachHanif from "@/assets/coach-hanif.jpg";
 import coachVenkat from "@/assets/coach-venkat.jpg";
@@ -42,12 +55,43 @@ const coaches: CoachProfile[] = [
   { name: "Ajay", sport: "Gymnastics", image: coachAjay },
 ];
 
-const lanyardColors = [
-  "from-[#F05023] to-[#d43d14]",
-  "from-[#13254C] to-[#0b1733]",
-  "from-[#1EAA5D] to-[#158547]",
-  "from-[#FFB800] to-[#d99b00]",
-];
+function getSportLanyardStyle(sport: string) {
+  const s = sport.toLowerCase();
+  if (s.includes("athletics") || s.includes("parkour") || s.includes("volleyball")) {
+    return {
+      gradient: "from-[#F05023] to-[#d43d14]",
+      Icon: Flame,
+    };
+  }
+  if (s.includes("silambam") || s.includes("kho")) {
+    return {
+      gradient: "from-[#13254C] to-[#0b1733]",
+      Icon: Award,
+    };
+  }
+  if (s.includes("football") || s.includes("frisbee")) {
+    return {
+      gradient: "from-[#1EAA5D] to-[#158547]",
+      Icon: Trophy,
+    };
+  }
+  if (s.includes("basketball") || s.includes("swimming") || s.includes("skating")) {
+    return {
+      gradient: "from-[#FFB800] to-[#d99b00]",
+      Icon: Waves,
+    };
+  }
+  if (s.includes("hockey") || s.includes("gymnastics")) {
+    return {
+      gradient: "from-[#DC2626] to-[#991B1B]",
+      Icon: Dumbbell,
+    };
+  }
+  return {
+    gradient: "from-[#DC2626] to-[#991B1B]",
+    Icon: Activity,
+  };
+}
 
 const pendulumConfigs = [
   { duration: 3.6, delay: -0.4, angle: 2.0 },
@@ -243,12 +287,66 @@ export function Coaches() {
       </div>
 
       {/* Hanging Display Area */}
-      <div className="relative mt-12">
-        {/* Fixed Horizontal Metallic Hanging Rod */}
+      <div className="relative mt-16">
+        {/* Fixed Horizontal Wooden Sports-Themed Hanging Rod */}
         <div className="relative mx-auto max-w-[1440px] px-4 sm:px-8">
-          <div className="relative h-3.5 w-full rounded-full bg-gradient-to-b from-slate-300 via-slate-100 to-slate-400 shadow-md border border-slate-400/60 z-20">
-            <div className="absolute left-0 top-1/2 -translate-y-1/2 w-3 h-5 rounded-sm bg-slate-500 border border-slate-600 shadow" />
-            <div className="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-5 rounded-sm bg-slate-500 border border-slate-600 shadow" />
+          {/* Subtle Sports-Themed Decorations Along the Rod */}
+          <div className="relative h-5 w-full rounded-full bg-gradient-to-b from-[#D49A5A] via-[#A96A30] to-[#744218] shadow-[0_6px_14px_rgba(116,66,24,0.35)] border border-[#653712]/70 z-20 flex items-center justify-between">
+            {/* Left Leaf & Rope Wrapping */}
+            <div className="flex items-center gap-2 pl-2">
+              <Leaf className="w-5 h-5 text-[#1EAA5D] fill-[#1EAA5D]/80 -rotate-45 -mt-4 drop-shadow-sm" />
+              <div className="w-3 h-6 rounded-xs bg-gradient-to-r from-[#E5C99B] via-[#D2AE74] to-[#B68E52] border border-[#9E7840]/60 shadow-sm" />
+            </div>
+
+            {/* Left Sports Accents: Football & Cone */}
+            <div className="hidden sm:flex items-center gap-5 -mt-7">
+              <span
+                aria-hidden="true"
+                className="text-2xl drop-shadow-md select-none"
+                title="Football"
+              >
+                ⚽
+              </span>
+              <span
+                aria-hidden="true"
+                className="w-5 h-6 bg-gradient-to-b from-[#F05023] to-[#d43d14] clip-triangle rounded-b-xs border-b-4 border-white/90 shadow-md inline-block"
+                style={{ clipPath: "polygon(50% 0%, 0% 100%, 100% 100%)" }}
+              />
+            </div>
+
+            {/* Center Rope Wrap & Whistle / Medal */}
+            <div className="hidden md:flex items-center gap-4 -mt-5">
+              <div className="w-3 h-6 rounded-xs bg-gradient-to-r from-[#E5C99B] via-[#D2AE74] to-[#B68E52] border border-[#9E7840]/60 shadow-sm mt-5" />
+              <div className="flex items-center gap-1.5 bg-[#FFB800] text-[#13254C] px-2.5 py-1 rounded-full shadow-md border border-amber-300 text-[11px] font-extrabold">
+                <Medal className="w-3.5 h-3.5" />
+                <span>LITTLE SPARTANS</span>
+              </div>
+              <div className="w-3 h-6 rounded-xs bg-gradient-to-r from-[#E5C99B] via-[#D2AE74] to-[#B68E52] border border-[#9E7840]/60 shadow-sm mt-5" />
+            </div>
+
+            {/* Right Sports Accents: Basketball & Tennis Ball */}
+            <div className="hidden sm:flex items-center gap-5 -mt-7">
+              <span
+                aria-hidden="true"
+                className="text-2xl drop-shadow-md select-none"
+                title="Basketball"
+              >
+                🏀
+              </span>
+              <span
+                aria-hidden="true"
+                className="text-xl drop-shadow-md select-none"
+                title="Tennis"
+              >
+                🎾
+              </span>
+            </div>
+
+            {/* Right Rope Wrapping & Leaf */}
+            <div className="flex items-center gap-2 pr-2">
+              <div className="w-3 h-6 rounded-xs bg-gradient-to-r from-[#E5C99B] via-[#D2AE74] to-[#B68E52] border border-[#9E7840]/60 shadow-sm" />
+              <Leaf className="w-5 h-5 text-[#1EAA5D] fill-[#1EAA5D]/80 rotate-45 -mt-4 drop-shadow-sm" />
+            </div>
           </div>
         </div>
 
@@ -285,7 +383,9 @@ export function Coaches() {
         >
           <div ref={trackRef} className="flex w-max will-change-transform">
             {duplicatedCoaches.map((coach, idx) => {
-              const lanyardGradient = lanyardColors[idx % lanyardColors.length];
+              const { gradient: lanyardGradient, Icon: SportIcon } = getSportLanyardStyle(
+                coach.sport,
+              );
               const cfg = pendulumConfigs[idx % pendulumConfigs.length];
               const isFlipped = !!flippedMap[coach.name];
 
@@ -295,13 +395,15 @@ export function Coaches() {
                   className="shrink-0 px-3 sm:px-4 flex flex-col items-center origin-top transition-transform duration-300 ease-out"
                   style={{ transform: `rotate(${dragTiltDeg}deg)` }}
                 >
-                  {/* Fixed Hanging Attachment: Hook + Lanyard + Metal Clip */}
-                  <div className="w-4 h-3 rounded-t-full border-2 border-slate-500 bg-slate-200 shadow-sm z-20" />
+                  {/* Fixed Hanging Attachment: Brushed Metal Hook + Sport Lanyard + Silver Clip */}
+                  <div className="w-4 h-3.5 rounded-t-full border-2 border-slate-400 bg-gradient-to-b from-slate-100 to-slate-300 shadow-sm z-20" />
                   <div
-                    className={`w-4 h-10 bg-gradient-to-b ${lanyardGradient} shadow-inner border-x border-black/10`}
-                  />
-                  <div className="w-6 h-3.5 bg-gradient-to-b from-slate-200 to-slate-400 border border-slate-500 rounded-xs shadow-sm z-10 flex items-center justify-center">
-                    <div className="w-2.5 h-1 bg-slate-600 rounded-full" />
+                    className={`w-6 h-12 bg-gradient-to-b ${lanyardGradient} shadow-inner border-x border-black/15 flex items-center justify-center rounded-b-xs`}
+                  >
+                    <SportIcon className="w-3.5 h-3.5 text-white/95 drop-shadow-xs" />
+                  </div>
+                  <div className="w-7 h-4 bg-gradient-to-b from-slate-100 via-slate-200 to-slate-400 border border-slate-400 rounded-xs shadow-sm z-10 flex items-center justify-center">
+                    <div className="w-3 h-1 bg-slate-500 rounded-full" />
                   </div>
 
                   {/* Independent Swinging Card Wrapper (separated from 3D flip) */}
