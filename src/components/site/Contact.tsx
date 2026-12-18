@@ -534,20 +534,20 @@ export function Contact() {
           </div>
 
           {/* Right Column: White Form Card with Peeking Kids */}
-          <div className="lg:col-span-7 relative pt-10 sm:pt-14">
-            {/* Seamlessly Feathered Kids Image Peeking Over the Card */}
-            <div className="absolute -top-7 sm:-top-11 right-6 sm:right-16 z-20 pointer-events-none transition-all duration-700 ease-out animate-[float_5s_ease-in-out_infinite]">
+          <div className="lg:col-span-7 relative pt-16 sm:pt-24 md:pt-28">
+            {/* Seamlessly Feathered Kids Image Leaning Over the Top Edge of the Card */}
+            <div className="absolute top-0 sm:top-2 left-1/2 -translate-x-1/2 z-30 pointer-events-none transition-all duration-700 ease-out animate-[float_5s_ease-in-out_infinite]">
               <img
                 src={kidsPeeking}
                 alt="Kids Playing"
-                className="h-20 sm:h-24 md:h-28 w-auto object-contain select-none drop-shadow-sm"
+                className="h-28 sm:h-36 md:h-44 w-auto object-contain select-none drop-shadow-xl"
               />
             </div>
 
             {/* White Card Frame with Soft Pill Edges */}
-            <div className="bg-white rounded-[28px] sm:rounded-[36px] p-6 sm:p-8 lg:p-9 shadow-2xl text-slate-800 relative z-10 border border-slate-100">
+            <div className="bg-white rounded-[28px] sm:rounded-[36px] p-6 sm:p-8 lg:p-9 pt-10 sm:pt-12 shadow-2xl text-slate-800 relative z-10 border border-slate-100">
               {/* Card Title & Subtitle */}
-              <div className="mb-5 pr-14 sm:pr-24">
+              <div className="mb-5">
                 <h3 className="text-2xl sm:text-[1.75rem] font-black text-[#13254C] tracking-tight font-display flex items-center gap-1.5">
                   Book Your Free Demo{" "}
                   <span className="relative inline-block">
