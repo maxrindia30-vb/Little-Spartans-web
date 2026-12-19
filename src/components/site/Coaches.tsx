@@ -270,10 +270,7 @@ export function Coaches() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-12">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto">
-          <span className="chip !bg-[#E5F7EE] !text-[#1EAA5D] !border-[#1EAA5D]/20">
-            Our Coaches
-          </span>
-          <h2 className="mt-4 text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#13254C] leading-tight">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#13254C] leading-tight">
             Our <span className="text-[#F05023]">Coaches</span>
           </h2>
           <p className="mt-3 text-slate-600 text-base sm:text-lg">
