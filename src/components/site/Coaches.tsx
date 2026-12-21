@@ -39,7 +39,7 @@ const coaches: CoachProfile[] = [
   { name: "Mohammad Hanif", sport: "Silambam", image: coachHanif },
   { name: "Venkat Bala", sport: "Football", image: coachVenkat },
   { name: "Sivali", sport: "Basketball", image: coachSivali },
-  { name: "Pugazh", sport: "Hockey", image: coachPugazh },
+  { name: "Pugazh", sport: "Football", image: coachPugazh },
   { name: "Suriya", sport: "Athletics", image: coachSuriya },
   { name: "Bhuvanesh", sport: "Multisports", image: coachBhuvanesh },
   { name: "Jayasri", sport: "Frisbee", image: coachJayasri },
@@ -512,21 +512,21 @@ export function Coaches() {
                                   <span className="font-bold text-[#13254C] block">
                                     Key Coaching Skills
                                   </span>
-                                  {coach.sport} fundamentals, teamwork &amp; age-appropriate drills.
+                                  {coach.sport} fundamentals, teamwork &amp; fun-based drills.
                                 </div>
                                 <div>
                                   <span className="font-bold text-[#13254C] block">
                                     Coaching Philosophy
                                   </span>
-                                  Making learning fun, building confidence and encouraging
-                                  participation.
+                                  Making learning fun, building confidence and helping every child
+                                  enjoy sports.
                                 </div>
                                 <div>
                                   <span className="font-bold text-[#13254C] block">
-                                    Personal Approach
+                                    Coaching Style
                                   </span>
-                                  Friendly, energetic and passionate about helping children grow
-                                  through sports.
+                                  Fun, friendly and energetic, encouraging every child to
+                                  participate and give their best.
                                 </div>
                               </div>
                             </div>
