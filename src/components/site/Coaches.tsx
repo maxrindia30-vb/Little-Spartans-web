@@ -454,13 +454,10 @@ export function Coaches() {
                           {/* Front Card Body */}
                           <div className="p-4 sm:p-5 flex flex-col flex-1 justify-between">
                             <div>
-                              <span className="inline-block px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider bg-[#E5F7EE] text-[#1EAA5D] rounded-xs">
-                                Qualified Mentor
-                              </span>
-                              <h3 className="mt-2 text-lg sm:text-xl font-extrabold text-[#13254C] leading-snug truncate">
+                              <h3 className="text-lg sm:text-xl font-extrabold text-[#13254C] leading-snug truncate">
                                 {coach.name}
                               </h3>
-                              <p className="mt-0.5 text-xs font-bold uppercase tracking-widest text-[#F05023]">
+                              <p className="mt-1 text-xs font-bold uppercase tracking-widest text-[#F05023]">
                                 {coach.sport}
                               </p>
                             </div>
@@ -504,7 +501,7 @@ export function Coaches() {
                                 {coach.sport}
                               </p>
 
-                              <div className="mt-4 pt-3 border-t border-slate-200 space-y-2.5 text-xs text-slate-600 leading-relaxed">
+                              <div className="mt-3 pt-2.5 border-t border-slate-200 space-y-2 text-[11px] text-slate-600 leading-snug">
                                 <div>
                                   <span className="font-bold text-[#13254C] block">
                                     Specialization
@@ -515,15 +512,21 @@ export function Coaches() {
                                   <span className="font-bold text-[#13254C] block">
                                     Key Coaching Skills
                                   </span>
-                                  {coach.sport} fundamentals, gross motor coordination &amp;
-                                  age-appropriate drills
+                                  {coach.sport} fundamentals, teamwork &amp; age-appropriate drills.
                                 </div>
                                 <div>
                                   <span className="font-bold text-[#13254C] block">
                                     Coaching Philosophy
                                   </span>
-                                  Building confidence, discipline, and a lifelong love for movement
-                                  in every child.
+                                  Making learning fun, building confidence and encouraging
+                                  participation.
+                                </div>
+                                <div>
+                                  <span className="font-bold text-[#13254C] block">
+                                    Personal Approach
+                                  </span>
+                                  Friendly, energetic and passionate about helping children grow
+                                  through sports.
                                 </div>
                               </div>
                             </div>
