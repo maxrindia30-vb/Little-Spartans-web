@@ -1,9 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Blob } from "./Blob";
 import { ArrowRight, MessageCircle, Star } from "lucide-react";
-import propBasketball from "@/assets/prop-basketball.webp";
-import propCone from "@/assets/prop-cone.webp";
-import propSaucerOrange from "@/assets/prop-saucer-orange.svg";
 import heroPoster from "@/assets/hero-kids.jpg";
 
 const HERO_VIDEO =
@@ -133,30 +130,6 @@ export function Hero() {
               </a>
             </div>
           </div>
-        </div>
-        {/* Floating 3D Sports Props */}
-        <div className="absolute -bottom-6 -right-6 sm:bottom-4 sm:right-8 md:right-14 z-20 pointer-events-none select-none">
-          <img
-            src={propBasketball}
-            alt="3D Basketball"
-            className="w-24 sm:w-32 md:w-40 h-auto drop-shadow-2xl animate-[float_6s_ease-in-out_infinite]"
-          />
-        </div>
-
-        <div className="absolute top-16 right-8 sm:top-20 sm:right-24 hidden lg:block z-20 pointer-events-none select-none">
-          <img
-            src={propCone}
-            alt="3D Training Cone"
-            className="w-16 sm:w-20 h-auto drop-shadow-2xl rotate-12 animate-[float-reverse_8s_ease-in-out_infinite]"
-          />
-        </div>
-
-        <div className="absolute bottom-5 left-10 hidden xl:block z-20 pointer-events-none select-none opacity-90">
-          <img
-            src={propSaucerOrange}
-            alt="3D Saucer Cone"
-            className="w-16 h-auto drop-shadow-xl animate-[float-slow_5s_ease-in-out_infinite]"
-          />
         </div>
       </div>
     </section>

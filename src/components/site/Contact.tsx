@@ -99,12 +99,7 @@ const programsList = [
   { label: "School Physical Education", tag: "Partner Schools" },
 ];
 
-const centresList = [
-  "KK Nagar",
-  "Kilpauk",
-  "Arumbakkam (Anna Nagar)",
-  "Mahalingapuram",
-];
+const centresList = ["KK Nagar", "Kilpauk", "Arumbakkam (Anna Nagar)", "Mahalingapuram"];
 
 const socials = [
   {
@@ -365,31 +360,6 @@ export function Contact() {
       {/* Subtle Background Glows */}
       <div className="absolute top-1/4 left-10 w-96 h-96 rounded-full bg-[#008F85]/10 blur-3xl pointer-events-none" />
       <div className="absolute bottom-1/3 right-10 w-96 h-96 rounded-full bg-[#F05023]/10 blur-3xl pointer-events-none" />
-
-      {/* Floating 3D Sports Elements */}
-      <div className="absolute top-12 left-6 lg:left-12 pointer-events-none select-none hidden lg:block opacity-90 z-20">
-        <img
-          src={propCone}
-          alt="3D Agility Cone"
-          className="w-16 lg:w-20 h-auto drop-shadow-2xl -rotate-12 animate-[float_6s_ease-in-out_infinite]"
-        />
-      </div>
-
-      <div className="absolute top-1/3 right-6 lg:right-10 pointer-events-none select-none hidden xl:block opacity-90 z-20">
-        <img
-          src={propSoccer}
-          alt="3D Soccer Ball"
-          className="w-24 lg:w-28 h-auto drop-shadow-2xl animate-[float-reverse_7s_ease-in-out_infinite]"
-        />
-      </div>
-
-      <div className="absolute bottom-40 left-8 pointer-events-none select-none hidden 2xl:block opacity-80 z-20">
-        <img
-          src={propSaucerOrange}
-          alt="3D Saucer Cone"
-          className="w-16 h-auto drop-shadow-xl animate-[float-slow_5s_ease-in-out_infinite]"
-        />
-      </div>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
         {/* ════════════════ PART 1: BOOK FREE DEMO SHOWCASE ════════════════ */}

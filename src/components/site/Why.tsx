@@ -2,15 +2,12 @@ import { useEffect, useRef, useState } from "react";
 import { Target, Users, GraduationCap, ShieldCheck } from "lucide-react";
 import founderVimal from "@/assets/founder-kapil.jpg";
 import founderKapil from "@/assets/founder-vimal.jpg";
-import propSoccer from "@/assets/prop-soccer.webp";
-import propSaucerYellow from "@/assets/prop-saucer-yellow.svg";
-import propCone from "@/assets/prop-cone.webp";
 
 const pillars = [
   {
     icon: Target,
     title: "Our Vision",
-    text: "To engage children in meaningful, physical, scientific and innovative activities at every stage of their growth.",
+    text: "To engage children in meaningful physical, scientific and innovative activities at every stage of their growth.",
     gradient: "from-orange-400/20 to-red-400/10",
     iconBg: "from-orange-400 to-amber-500",
     accentColor: "#F05023",
@@ -19,7 +16,7 @@ const pillars = [
   {
     icon: Users,
     title: "Our Approach",
-    text: "Age-appropriate programs designed to improve physical, emotional and social skills including cooperation and leadership.",
+    text: "Age-appropriate program designed to improve physical, social, emotional, cognitive, and communication skills",
     gradient: "from-green-400/20 to-emerald-400/10",
     iconBg: "from-emerald-400 to-green-500",
     accentColor: "#10B981",
@@ -47,20 +44,22 @@ const pillars = [
 
 const founders = [
   {
-    name: "Vimal Menon",
-    role: "CEO of VADR Active Learning",
+    name: "Vimal",
+    role: "CEO",
     bio: "Brings over 15+ years of experience in fitness & management. NASM-PES, CPT and PN1 certified. Founder of EDIT Hybrid Fitness, a strength and conditioning centre.",
     img: founderVimal,
+    objectPos: "50% 20%",
     cardBg: "from-[#EBF8F2] via-white to-[#DEF3EA]/70",
     borderColor: "border-emerald-200/60",
     roleColor: "text-[#F05023]",
     ringColor: "ring-emerald-200",
   },
   {
-    name: "Kapildev Srinivasan",
-    role: "Head of Coaching & Content Development",
+    name: "Kapil",
+    role: "Montessori Sports Practitioner, from AMI",
     bio: "A certified gross motor skills coach from Motor Skills Institute, Switzerland with a degree in Child Psychology. 10+ years of experience in children's motor skills development.",
     img: founderKapil,
+    objectPos: "50% 15%",
     cardBg: "from-[#FDF2E9] via-white to-[#FCE5DC]/70",
     borderColor: "border-orange-200/60",
     roleColor: "text-[#F05023]",
@@ -92,14 +91,6 @@ export function Why() {
       id="about"
       className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 py-16 md:py-28 overflow-hidden"
     >
-      {/* 3D Floating Soccer Ball Header Accent */}
-      <div className="absolute top-10 right-4 sm:right-10 md:right-16 z-20 pointer-events-none select-none hidden md:block">
-        <img
-          src={propSoccer}
-          alt="3D Soccer Ball"
-          className="w-20 sm:w-28 md:w-36 h-auto drop-shadow-2xl animate-[float_7s_ease-in-out_infinite]"
-        />
-      </div>
       {/* Header */}
       <div
         style={{
@@ -112,7 +103,7 @@ export function Why() {
           About Little Spartans
         </span>
         <h2 className="mt-4 text-4xl sm:text-5xl md:text-6xl font-extrabold text-navy leading-[1.02]">
-          A Playful Academy for <br className="hidden sm:inline" />
+          Holistic Child-Development Program for <br className="hidden sm:inline" />
           Active, Confident{" "}
           <span className="relative inline-block">
             <span className="gradient-text italic">Kids.</span>
@@ -174,20 +165,6 @@ export function Why() {
               Meet Our <span className="gradient-text italic">Founders</span>
             </h3>
           </div>
-
-          {/* 3D Saucer & Cone Prop near Founders */}
-          <div className="hidden sm:flex items-center gap-3 pointer-events-none select-none">
-            <img
-              src={propSaucerYellow}
-              alt="3D Saucer Cone"
-              className="w-16 lg:w-20 h-auto drop-shadow-lg animate-[float-slow_6s_ease-in-out_infinite]"
-            />
-            <img
-              src={propCone}
-              alt="3D Agility Cone"
-              className="w-12 lg:w-16 h-auto drop-shadow-xl rotate-6 animate-[float_5s_ease-in-out_infinite]"
-            />
-          </div>
         </div>
 
         {/* 2 Founder Cards */}
@@ -210,7 +187,8 @@ export function Why() {
                   <img
                     src={f.img}
                     alt={f.name}
-                    className="w-full h-full object-cover object-center"
+                    className="w-full h-full object-cover scale-110"
+                    style={{ objectPosition: f.objectPos }}
                     loading="lazy"
                   />
                 </div>

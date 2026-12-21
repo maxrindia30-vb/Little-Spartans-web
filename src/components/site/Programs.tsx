@@ -2,101 +2,106 @@ import { useEffect, useRef, useState } from "react";
 import nurtureCircleImg from "@/assets/prog-nurture-circle.jpg";
 import littleGraspersImg from "@/assets/prog-little-graspers.jpg";
 import multiImg from "@/assets/prog-multisports.jpg";
-import gamersImg from "@/assets/prog-gamers.jpg";
-import teamersImg from "@/assets/prog-teamers.jpg";
-import playersImg from "@/assets/prog-players.jpg";
 import littleStrikersImg from "@/assets/prog-little-strikers.jpg";
-import mightyStrikersImg from "@/assets/prog-mighty-strikers.jpg";
-import gymImg from "@/assets/prog-gym.jpg";
-import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
-import propBasketball from "@/assets/prop-basketball.webp";
-import propCone from "@/assets/prop-cone.webp";
+import { ArrowRight, ArrowUpRight, CheckCircle2, X } from "lucide-react";
 
-const programs = [
+interface AgeGroup {
+  name: string;
+  age: string;
+  desc: string;
+}
+
+interface ProgramItem {
+  title: string;
+  age: string;
+  desc: string;
+  intro: string;
+  img: string;
+  tint: string;
+  badgeColor: string;
+  benefits: string[];
+  ageGroups?: AgeGroup[];
+}
+
+const programs: ProgramItem[] = [
   {
     title: "The Nurture Circle",
-    age: "Ages 1–2 yrs",
+    age: "1–2 years",
     desc: "Parent & Child Movement Program",
+    intro:
+      "A warm, guided parent-and-child movement program designed to help toddlers explore balance, coordination, and sensory play in a safe indoor environment.",
     img: nurtureCircleImg,
     tint: "from-orange-500 to-red-500",
     badgeColor: "var(--color-primary)",
+    benefits: [
+      "Early gross motor & balance development",
+      "Parent-child bonding through guided movement",
+      "Sensory exploration in a safe, cushioned space",
+    ],
   },
   {
     title: "Little Graspers",
-    age: "Ages 2–3 yrs",
+    age: "2–4 years",
     desc: "Toddler Gymnastics Program",
+    intro:
+      "Playful toddler gymnastics focused on building body awareness, coordination, and early confidence through fun obstacle courses and movement games.",
     img: littleGraspersImg,
     tint: "from-emerald-500 to-green-600",
     badgeColor: "var(--color-grass)",
+    benefits: [
+      "Coordination, agility & spatial awareness",
+      "Confidence through age-appropriate gymnastics",
+      "Listening skills & joyful group participation",
+    ],
   },
   {
-    title: "Movers",
-    age: "Ages 3–4 yrs",
-    desc: "Little Spartans Gross Motor & Focus Sport Program",
+    title: "Little Spartans Movement Program",
+    age: "3–8 years",
+    desc: "Gross Motor & Focus Sport Program",
+    intro:
+      "Our signature multi-sport and gross motor development program that builds athletic fundamentals, focus, teamwork, and a lifelong love for physical activity.",
     img: multiImg,
     tint: "from-yellow-400 to-amber-500",
     badgeColor: "var(--color-sun)",
-  },
-  {
-    title: "Gamers",
-    age: "Ages 4–5 yrs",
-    desc: "Little Spartans Gross Motor & Focus Sport Program",
-    img: gamersImg,
-    tint: "from-indigo-600 to-navy",
-    badgeColor: "var(--color-navy)",
-  },
-  {
-    title: "Teamers",
-    age: "Ages 5–6 yrs",
-    desc: "Little Spartans Gross Motor & Focus Sport Program",
-    img: teamersImg,
-    tint: "from-orange-500 to-red-500",
-    badgeColor: "var(--color-primary)",
-  },
-  {
-    title: "Players",
-    age: "Ages 6–8 yrs",
-    desc: "Little Spartans Gross Motor & Focus Sport Program",
-    img: playersImg,
-    tint: "from-emerald-500 to-green-600",
-    badgeColor: "var(--color-grass)",
+    benefits: [
+      "All-round athletic & gross motor fundamentals",
+      "Focus, discipline & social teamwork",
+      "Structured progression across age stages",
+    ],
   },
   {
     title: "Little Strikers",
-    age: "Ages 3–5 yrs",
-    desc: "Toddler Football Program",
+    age: "3–7 years",
+    desc: "Structured Football Program",
+    intro:
+      "An engaging football program tailored to young players, developing ball control, footwork, teamwork, and confidence on the pitch.",
     img: littleStrikersImg,
-    tint: "from-yellow-400 to-amber-500",
-    badgeColor: "var(--color-sun)",
-  },
-  {
-    title: "Mighty Strikers",
-    age: "Ages 5–7 yrs",
-    desc: "Junior Football Program",
-    img: mightyStrikersImg,
     tint: "from-indigo-600 to-navy",
     badgeColor: "var(--color-navy)",
-  },
-  {
-    title: "Little Flippers",
-    age: "Ages 5+",
-    desc: "Gymnastics Program",
-    img: gymImg,
-    tint: "from-orange-500 to-red-500",
-    badgeColor: "var(--color-primary)",
+    benefits: [
+      "Ball control, dribbling & passing fundamentals",
+      "Agility, balance & spatial awareness",
+      "Team spirit & sportsmanship in small groups",
+    ],
+    ageGroups: [
+      {
+        name: "Juniors",
+        age: "3–5 years",
+        desc: "Toddler Football Program focused on fun ball skills, balance, and coordination.",
+      },
+      {
+        name: "Mighties",
+        age: "5–7 years",
+        desc: "Junior Football Program building dribbling, passing, teamwork, and game awareness.",
+      },
+    ],
   },
 ];
 
 export function Programs() {
   const ref = useRef<HTMLDivElement>(null);
-  const scrollRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [visibleCount, setVisibleCount] = useState(4);
-  const [isDragging, setIsDragging] = useState(false);
-  const dragStartX = useRef(0);
-  const scrollStartLeft = useRef(0);
-  const hasDragged = useRef(false);
+  const [selectedProgram, setSelectedProgram] = useState<ProgramItem | null>(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -109,91 +114,8 @@ export function Programs() {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    const updateVisibleCount = () => {
-      if (window.innerWidth >= 1024) {
-        setVisibleCount(4);
-      } else if (window.innerWidth >= 640) {
-        setVisibleCount(2);
-      } else {
-        setVisibleCount(1);
-      }
-    };
-    updateVisibleCount();
-    window.addEventListener("resize", updateVisibleCount);
-    return () => window.removeEventListener("resize", updateVisibleCount);
-  }, []);
-
-  const maxIndex = Math.max(0, programs.length - visibleCount);
-
-  useEffect(() => {
-    if (currentIndex > maxIndex) {
-      setCurrentIndex(maxIndex);
-    }
-  }, [currentIndex, maxIndex]);
-
-  const scrollToSlide = (index: number) => {
-    const el = scrollRef.current;
-    if (!el) return;
-    const cardWidth = el.clientWidth / visibleCount;
-    el.scrollTo({
-      left: index * cardWidth,
-      behavior: "smooth",
-    });
-    setCurrentIndex(index);
-  };
-
-  const handlePrev = () => {
-    const nextIdx = currentIndex <= 0 ? maxIndex : currentIndex - 1;
-    scrollToSlide(nextIdx);
-  };
-
-  const handleNext = () => {
-    const nextIdx = currentIndex >= maxIndex ? 0 : currentIndex + 1;
-    scrollToSlide(nextIdx);
-  };
-
-  const handleScroll = () => {
-    const el = scrollRef.current;
-    if (!el) return;
-    const cardWidth = el.clientWidth / visibleCount;
-    if (cardWidth <= 0) return;
-    const idx = Math.round(el.scrollLeft / cardWidth);
-    const clamped = Math.max(0, Math.min(maxIndex, idx));
-    if (clamped !== currentIndex) {
-      setCurrentIndex(clamped);
-    }
-  };
-
-  const handleMouseDown = (e: React.MouseEvent) => {
-    const el = scrollRef.current;
-    if (!el) return;
-    setIsDragging(true);
-    hasDragged.current = false;
-    dragStartX.current = e.pageX;
-    scrollStartLeft.current = el.scrollLeft;
-  };
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!isDragging || !scrollRef.current) return;
-    e.preventDefault();
-    const dx = e.pageX - dragStartX.current;
-    if (Math.abs(dx) > 5) {
-      hasDragged.current = true;
-    }
-    scrollRef.current.scrollLeft = scrollStartLeft.current - dx * 1.2;
-  };
-
-  const stopDragging = () => {
-    setIsDragging(false);
-  };
-
-  const handleBookSlot = (e: React.MouseEvent, programTitle: string) => {
-    if (hasDragged.current) {
-      e.preventDefault();
-      return;
-    }
-    e.preventDefault();
+  const handleBookDemo = (programTitle: string) => {
+    setSelectedProgram(null);
     const contactEl = document.getElementById("contact");
     if (contactEl) {
       contactEl.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -230,23 +152,6 @@ export function Programs() {
       <div className="absolute top-0 right-1/4 w-96 h-96 rounded-full bg-primary/20 blur-3xl" />
       <div className="absolute bottom-0 left-1/4 w-96 h-96 rounded-full bg-indigo-500/10 blur-3xl" />
 
-      {/* Decorative 3D Sports Elements */}
-      <div className="absolute top-12 right-6 md:right-16 z-20 pointer-events-none select-none hidden lg:block">
-        <img
-          src={propCone}
-          alt="3D Agility Cone"
-          className="w-16 md:w-20 h-auto drop-shadow-2xl -rotate-12 animate-[float_6s_ease-in-out_infinite]"
-        />
-      </div>
-
-      <div className="absolute -bottom-8 -left-6 z-20 pointer-events-none select-none hidden md:block opacity-90">
-        <img
-          src={propBasketball}
-          alt="3D Basketball"
-          className="w-24 md:w-32 h-auto drop-shadow-2xl animate-[float-reverse_8s_ease-in-out_infinite]"
-        />
-      </div>
-
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         {/* Section header */}
         <div
@@ -267,136 +172,176 @@ export function Programs() {
             </h2>
           </div>
           <p className="max-w-md text-white/70 text-lg">
-            Nine purpose-built programs for every stage — from wobbly first steps to confident young
+            Four purpose-built programs for every stage — from wobbly first steps to confident young
             athletes.
           </p>
         </div>
 
-        {/* Program cards carousel */}
-        <div ref={ref} className="mt-14 relative">
-          {/* Carousel viewport with mouse drag & touch swipe */}
-          <div
-            ref={scrollRef}
-            onScroll={handleScroll}
-            onMouseDown={handleMouseDown}
-            onMouseMove={handleMouseMove}
-            onMouseUp={stopDragging}
-            onMouseLeave={stopDragging}
-            className={`overflow-x-auto overflow-y-hidden py-4 -my-4 px-1 -mx-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
-              isDragging
-                ? "cursor-grabbing select-none"
-                : "cursor-grab scroll-smooth snap-x snap-mandatory"
-            }`}
-          >
-            <div className="flex">
-              {programs.map((p, i) => (
-                <div
-                  key={p.title}
-                  className="shrink-0 px-2.5 snap-start"
-                  style={{ width: `${100 / visibleCount}%` }}
-                >
-                  <a
-                    href="#contact"
-                    draggable={false}
-                    onClick={(e) => handleBookSlot(e, p.title)}
-                    title={`Book a demo slot for ${p.title}`}
-                    className="group flex flex-col bg-white text-navy rounded-3xl overflow-hidden shadow-xl hover:-translate-y-3 transition-all duration-400 hover:shadow-2xl cursor-pointer h-[420px]"
-                    style={{
-                      transform: `rotate(${i % 2 === 0 ? -0.5 : 0.5}deg)`,
-                      opacity: visible ? 1 : 0,
-                      transition: `opacity 0.6s ease ${Math.min(i, 4) * 100}ms, transform 0.4s cubic-bezier(0.22,1,0.36,1), box-shadow 0.4s ease, translate 0.4s ease`,
-                    }}
-                  >
-                    {/* Image (~60% of card height) */}
-                    <div className="relative h-[60%] w-full overflow-hidden shrink-0">
-                      <img
-                        src={p.img}
-                        alt={p.title}
-                        width={900}
-                        height={900}
-                        loading="lazy"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                      {/* Shimmer effect on hover */}
-                      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-700" />
-                      {/* Gradient overlay */}
-                      <div
-                        className={`absolute inset-0 bg-gradient-to-t ${p.tint} opacity-0 group-hover:opacity-25 transition-opacity duration-300`}
-                      />
-                      {/* Age badge */}
-                      <span
-                        className="absolute top-3 left-3 px-3 py-1.5 rounded-full text-xs font-bold text-white shadow-lg"
-                        style={{
-                          background: `linear-gradient(135deg, ${p.badgeColor}, color-mix(in oklab, ${p.badgeColor} 70%, black))`,
-                        }}
-                      >
-                        {p.age}
-                      </span>
-                    </div>
-
-                    {/* White content section (~40% of card height) */}
-                    <div className="h-[40%] p-5 flex flex-col justify-start">
-                      <div className="flex items-start justify-between gap-3">
-                        <h3 className="text-base font-bold leading-tight text-navy group-hover:text-primary transition-colors">
-                          {p.title}
-                        </h3>
-                        <span
-                          className="shrink-0 w-9 h-9 grid place-items-center rounded-full bg-primary/10 text-primary group-hover:bg-[#F05023] group-hover:text-white group-hover:rotate-45 group-hover:scale-110 active:scale-95 transition-all duration-300 shadow-sm"
-                          aria-label={`Book slot for ${p.title}`}
-                        >
-                          <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
-                        </span>
-                      </div>
-                      <p className="mt-2 text-sm text-muted-foreground leading-relaxed line-clamp-3">
-                        {p.desc}
-                      </p>
-                    </div>
-                  </a>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Carousel Controls: Left/Right Arrows & Pagination Dots */}
-          <div className="mt-10 flex items-center justify-center gap-4">
+        {/* 4 Main Program Cards */}
+        <div ref={ref} className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {programs.map((p, i) => (
             <button
               type="button"
-              onClick={handlePrev}
-              aria-label="Previous programs"
-              className="w-11 h-11 rounded-full bg-white/10 hover:bg-[#F05023] text-white border border-white/20 flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer backdrop-blur-sm"
+              onClick={() => setSelectedProgram(p)}
+              key={p.title}
+              title={`View details for ${p.title}`}
+              className="group flex flex-col text-left bg-white text-navy rounded-3xl overflow-hidden shadow-xl hover:-translate-y-3 transition-all duration-400 hover:shadow-2xl cursor-pointer h-[420px]"
+              style={{
+                transform: `rotate(${i % 2 === 0 ? -0.5 : 0.5}deg)`,
+                opacity: visible ? 1 : 0,
+                transition: `opacity 0.6s ease ${i * 100}ms, transform 0.4s cubic-bezier(0.22,1,0.36,1), box-shadow 0.4s ease, translate 0.4s ease`,
+              }}
             >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-
-            <div className="flex items-center gap-2" role="tablist" aria-label="Program slides">
-              {Array.from({ length: maxIndex + 1 }).map((_, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  role="tab"
-                  aria-selected={currentIndex === idx}
-                  aria-label={`Go to slide ${idx + 1}`}
-                  onClick={() => scrollToSlide(idx)}
-                  className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
-                    currentIndex === idx
-                      ? "w-8 bg-[#F05023]"
-                      : "w-2.5 bg-white/30 hover:bg-white/60"
-                  }`}
+              {/* Image (~60% of card height) */}
+              <div className="relative h-[60%] w-full overflow-hidden shrink-0">
+                <img
+                  src={p.img}
+                  alt={p.title}
+                  width={900}
+                  height={900}
+                  loading="lazy"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-              ))}
-            </div>
+                {/* Shimmer effect on hover */}
+                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-700" />
+                {/* Gradient overlay */}
+                <div
+                  className={`absolute inset-0 bg-gradient-to-t ${p.tint} opacity-0 group-hover:opacity-25 transition-opacity duration-300`}
+                />
+                {/* Age badge */}
+                <span
+                  className="absolute top-3 left-3 px-3 py-1.5 rounded-full text-xs font-bold text-white shadow-lg"
+                  style={{
+                    background: `linear-gradient(135deg, ${p.badgeColor}, color-mix(in oklab, ${p.badgeColor} 70%, black))`,
+                  }}
+                >
+                  {p.age}
+                </span>
+              </div>
 
-            <button
-              type="button"
-              onClick={handleNext}
-              aria-label="Next programs"
-              className="w-11 h-11 rounded-full bg-white/10 hover:bg-[#F05023] text-white border border-white/20 flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer backdrop-blur-sm"
-            >
-              <ChevronRight className="w-5 h-5" />
+              {/* White content section (~40% of card height) */}
+              <div className="h-[40%] w-full p-5 flex flex-col justify-start">
+                <div className="flex items-start justify-between gap-3">
+                  <h3 className="text-base font-bold leading-tight text-navy group-hover:text-primary transition-colors">
+                    {p.title}
+                  </h3>
+                  <span
+                    className="shrink-0 w-9 h-9 grid place-items-center rounded-full bg-primary/10 text-primary group-hover:bg-[#F05023] group-hover:text-white group-hover:rotate-45 group-hover:scale-110 active:scale-95 transition-all duration-300 shadow-sm"
+                    aria-hidden="true"
+                  >
+                    <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
+                  </span>
+                </div>
+                <p className="mt-2 text-sm text-muted-foreground leading-relaxed line-clamp-3">
+                  {p.desc}
+                </p>
+              </div>
             </button>
-          </div>
+          ))}
         </div>
       </div>
+
+      {/* Program Details Modal */}
+      {selectedProgram && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+          onClick={() => setSelectedProgram(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="program-modal-title"
+        >
+          <div
+            className="relative w-full max-w-xl bg-white text-navy rounded-3xl overflow-hidden shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setSelectedProgram(null)}
+              aria-label="Close program details"
+              className="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 text-navy hover:bg-slate-100 flex items-center justify-center shadow-md cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className="h-52 sm:h-60 w-full overflow-hidden relative">
+              <img
+                src={selectedProgram.img}
+                alt={selectedProgram.title}
+                className="w-full h-full object-cover"
+              />
+              <span
+                className="absolute bottom-4 left-5 px-3.5 py-1.5 rounded-full text-xs font-bold text-white shadow-lg"
+                style={{
+                  background: `linear-gradient(135deg, ${selectedProgram.badgeColor}, color-mix(in oklab, ${selectedProgram.badgeColor} 70%, black))`,
+                }}
+              >
+                {selectedProgram.age}
+              </span>
+            </div>
+
+            <div className="p-6 sm:p-8 space-y-5">
+              <div>
+                <h3
+                  id="program-modal-title"
+                  className="text-2xl sm:text-3xl font-extrabold text-navy"
+                >
+                  {selectedProgram.title}
+                </h3>
+                <p className="mt-2 text-slate-600 text-sm sm:text-base leading-relaxed">
+                  {selectedProgram.intro}
+                </p>
+              </div>
+
+              {selectedProgram.ageGroups && (
+                <div className="space-y-2.5">
+                  <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#F05023]">
+                    Age Groups
+                  </h4>
+                  <div className="grid sm:grid-cols-2 gap-3">
+                    {selectedProgram.ageGroups.map((group) => (
+                      <div
+                        key={group.name}
+                        className="p-3.5 rounded-2xl bg-[#FFF4E8] border border-orange-200/70"
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="font-extrabold text-navy">{group.name}</span>
+                          <span className="text-xs font-bold text-[#F05023]">{group.age}</span>
+                        </div>
+                        <p className="mt-1 text-xs text-slate-600 leading-relaxed">{group.desc}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div className="space-y-2.5">
+                <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#1EAA5D]">
+                  Program Benefits
+                </h4>
+                <ul className="space-y-2">
+                  {selectedProgram.benefits.map((benefit) => (
+                    <li key={benefit} className="flex items-start gap-2.5 text-sm text-slate-700">
+                      <CheckCircle2 className="w-4 h-4 text-[#1EAA5D] shrink-0 mt-0.5" />
+                      <span>{benefit}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="pt-2">
+                <button
+                  type="button"
+                  onClick={() => handleBookDemo(selectedProgram.title)}
+                  className="w-full btn-primary py-3.5 px-6 text-sm sm:text-base font-bold flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <span>Book a Free Demo</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
