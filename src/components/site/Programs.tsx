@@ -17,6 +17,7 @@ interface ProgramItem {
   desc: string;
   intro: string;
   img: string;
+  objectPosition: string;
   tint: string;
   badgeColor: string;
   benefits: string[];
@@ -31,6 +32,7 @@ const programs: ProgramItem[] = [
     intro:
       "A warm, guided parent-and-child movement program designed to help toddlers explore balance, coordination, and sensory play in a safe indoor environment.",
     img: nurtureCircleImg,
+    objectPosition: "50% 25%",
     tint: "from-orange-500 to-red-500",
     badgeColor: "var(--color-primary)",
     benefits: [
@@ -46,6 +48,7 @@ const programs: ProgramItem[] = [
     intro:
       "Playful toddler gymnastics focused on building body awareness, coordination, and early confidence through fun obstacle courses and movement games.",
     img: littleGraspersImg,
+    objectPosition: "50% 22%",
     tint: "from-emerald-500 to-green-600",
     badgeColor: "var(--color-grass)",
     benefits: [
@@ -61,6 +64,7 @@ const programs: ProgramItem[] = [
     intro:
       "Our signature multi-sport and gross motor development program that builds athletic fundamentals, focus, teamwork, and a lifelong love for physical activity.",
     img: multiImg,
+    objectPosition: "50% 20%",
     tint: "from-yellow-400 to-amber-500",
     badgeColor: "var(--color-sun)",
     benefits: [
@@ -76,6 +80,7 @@ const programs: ProgramItem[] = [
     intro:
       "An engaging football program tailored to young players, developing ball control, footwork, teamwork, and confidence on the pitch.",
     img: littleStrikersImg,
+    objectPosition: "50% 30%",
     tint: "from-indigo-600 to-navy",
     badgeColor: "var(--color-navy)",
     benefits: [
@@ -201,6 +206,7 @@ export function Programs() {
                   height={900}
                   loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  style={{ objectPosition: p.objectPosition }}
                 />
                 {/* Shimmer effect on hover */}
                 <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-700" />
@@ -268,6 +274,7 @@ export function Programs() {
                 src={selectedProgram.img}
                 alt={selectedProgram.title}
                 className="w-full h-full object-cover"
+                style={{ objectPosition: selectedProgram.objectPosition }}
               />
               <span
                 className="absolute bottom-4 left-5 px-3.5 py-1.5 rounded-full text-xs font-bold text-white shadow-lg"
