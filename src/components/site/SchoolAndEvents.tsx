@@ -65,7 +65,7 @@ export function SchoolAndEvents() {
           </div>
 
           {/* Content */}
-          <div className="p-6 sm:p-8 flex flex-col flex-1 justify-between">
+          <div className="p-6 sm:p-8 flex flex-col justify-start">
             <div>
               <h3 className="text-3xl sm:text-4xl font-extrabold text-[#172B50] leading-tight">
                 Summer Camp
@@ -95,7 +95,7 @@ export function SchoolAndEvents() {
               </div>
             </div>
 
-            <div className="mt-7">
+            <div className="mt-8">
               <button
                 type="button"
                 onClick={() => handleCampEnquiry("Summer Camp")}
@@ -111,8 +111,8 @@ export function SchoolAndEvents() {
         {/* RIGHT COLUMN: WINTER CAMP + BIRTHDAY PARTY */}
         <div className="lg:col-span-6 flex flex-col gap-6">
           {/* 2. TOP-RIGHT: WINTER CAMP (Cool Blue Theme) */}
-          <div className="flex-1 rounded-[2rem] overflow-hidden bg-gradient-to-br from-sky-50 via-white to-blue-50/70 border border-sky-100 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 grid sm:grid-cols-12">
-            <div className="sm:col-span-7 p-6 sm:p-7 flex flex-col justify-between order-2 sm:order-1">
+          <div className="rounded-[2rem] overflow-hidden bg-gradient-to-br from-sky-50 via-white to-blue-50/70 border border-sky-100 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 grid sm:grid-cols-12">
+            <div className="sm:col-span-7 p-6 sm:p-7 flex flex-col justify-start order-2 sm:order-1">
               <div>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-100 text-sky-700 text-[11px] font-extrabold uppercase tracking-wider">
                   <Snowflake className="w-3.5 h-3.5" />
@@ -168,8 +168,8 @@ export function SchoolAndEvents() {
           </div>
 
           {/* 3. BOTTOM-RIGHT: BIRTHDAY PARTY (Playful Purple Theme) */}
-          <div className="flex-1 rounded-[2rem] overflow-hidden bg-gradient-to-br from-purple-50 via-white to-fuchsia-50/70 border border-purple-100 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 grid sm:grid-cols-12">
-            <div className="sm:col-span-7 p-6 sm:p-7 flex flex-col justify-between order-2 sm:order-1">
+          <div className="rounded-[2rem] overflow-hidden bg-gradient-to-br from-purple-50 via-white to-fuchsia-50/70 border border-purple-100 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 grid sm:grid-cols-12">
+            <div className="sm:col-span-7 p-6 sm:p-7 flex flex-col justify-start order-2 sm:order-1">
               <div>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-100 text-purple-700 text-[11px] font-extrabold uppercase tracking-wider">
                   <Gift className="w-3.5 h-3.5" />
