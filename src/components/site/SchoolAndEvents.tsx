@@ -4,9 +4,11 @@ import party from "@/assets/party.jpg";
 import { Burst } from "./Blob";
 import { PartyPopper, School, ArrowRight, Sparkles } from "lucide-react";
 import { BirthdayPartyModal } from "./BirthdayPartyModal";
+import { SchoolPartnershipModal } from "./SchoolPartnershipModal";
 
 export function SchoolAndEvents() {
   const [isPartyModalOpen, setIsPartyModalOpen] = useState(false);
+  const [isSchoolPartnerOpen, setIsSchoolPartnerOpen] = useState(false);
 
   useEffect(() => {
     function handleOpen() {
@@ -37,9 +39,13 @@ export function SchoolAndEvents() {
             Our school program partners with pre-schools across Chennai to deliver a fun,
             structured, coach-led physical education curriculum right on your campus.
           </p>
-          <a href="#contact" className="btn-navy mt-6 inline-flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setIsSchoolPartnerOpen(true)}
+            className="btn-navy mt-6 inline-flex items-center gap-2 cursor-pointer"
+          >
             Partner With Us <ArrowRight className="w-4 h-4" />
-          </a>
+          </button>
 
           <div className="relative mt-6">
             <img
@@ -114,6 +120,10 @@ export function SchoolAndEvents() {
 
       {/* Birthday Party Booking Modal Dialog */}
       <BirthdayPartyModal isOpen={isPartyModalOpen} onClose={() => setIsPartyModalOpen(false)} />
+      <SchoolPartnershipModal
+        isOpen={isSchoolPartnerOpen}
+        onClose={() => setIsSchoolPartnerOpen(false)}
+      />
     </section>
   );
 }
