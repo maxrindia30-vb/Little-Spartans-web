@@ -309,6 +309,20 @@ export function Header() {
 
                   <button
                     type="button"
+                    onClick={() => {
+                      setPartnerDropdownOpen(false);
+                      window.dispatchEvent(new CustomEvent("open-school-partner-modal"));
+                    }}
+                    className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left text-sm font-bold text-[#13254C] hover:text-[#F05023] hover:bg-orange-50/70 transition-all duration-150 cursor-pointer group/item"
+                  >
+                    <span className="w-8 h-8 rounded-lg bg-orange-50 border border-orange-100 text-[#F05023] flex items-center justify-center shrink-0 group-hover/item:scale-110 group-hover/item:bg-[#F05023] group-hover/item:text-white transition-all">
+                      <Building2 className="w-4 h-4 stroke-[2.3]" />
+                    </span>
+                    <span>For Pre-Schools</span>
+                  </button>
+
+                  <button
+                    type="button"
                     onClick={() => openPartnerModal("space")}
                     className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left text-sm font-bold text-[#13254C] hover:text-[#F05023] hover:bg-orange-50/70 transition-all duration-150 cursor-pointer group/item"
                   >
@@ -550,6 +564,26 @@ export function Header() {
                   <div className="text-sm font-bold">Franchise Enquiry</div>
                   <div className="text-[11px] text-slate-500">
                     Partner & start a Little Spartans academy
+                  </div>
+                </div>
+              </button>
+
+              {/* For Pre-Schools */}
+              <button
+                type="button"
+                onClick={() => {
+                  setMoreSheetOpen(false);
+                  window.dispatchEvent(new CustomEvent("open-school-partner-modal"));
+                }}
+                className="flex items-center gap-3.5 p-3 rounded-2xl bg-slate-50 hover:bg-orange-50/70 border border-slate-100 transition text-[#13254C] hover:text-[#F05023] text-left cursor-pointer"
+              >
+                <span className="w-10 h-10 rounded-xl bg-orange-100/70 text-[#F05023] flex items-center justify-center shrink-0">
+                  <Building2 className="w-5 h-5 stroke-[2.2]" />
+                </span>
+                <div>
+                  <div className="text-sm font-bold">For Pre-Schools</div>
+                  <div className="text-[11px] text-slate-500">
+                    Bring our PE curriculum to your school
                   </div>
                 </div>
               </button>
