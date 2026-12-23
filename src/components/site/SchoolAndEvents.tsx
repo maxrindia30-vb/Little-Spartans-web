@@ -47,70 +47,68 @@ export function SchoolAndEvents() {
 
   return (
     <section id="events" className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 py-16 md:py-24">
-      <div className="grid lg:grid-cols-12 gap-6 items-stretch">
-        {/* 1. LEFT: SUMMER CAMP (Full height, ~50% width on desktop) */}
-        <div className="lg:col-span-6 flex flex-col rounded-[2rem] overflow-hidden bg-gradient-to-br from-[#FFF4E8] via-white to-orange-50/70 border border-orange-100 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
+      <div className="grid lg:grid-cols-12 gap-6 items-start">
+        {/* 1. LEFT: BIRTHDAY EVENT (Large Vertical Card, Purple/Lavender Theme) */}
+        <div className="lg:col-span-6 flex flex-col rounded-[2rem] overflow-hidden bg-gradient-to-br from-purple-50 via-white to-fuchsia-50/70 border border-purple-100 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
           {/* Top Image */}
           <div className="relative h-64 sm:h-80 lg:h-[340px] w-full overflow-hidden shrink-0">
             <img
-              src={summerImg}
-              alt="Summer Camp kids playing sports"
+              src={partyImg}
+              alt="Little Spartans Birthday Event celebration"
               loading="lazy"
               className="w-full h-full object-cover"
             />
-            <span className="absolute top-4 right-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FFF4E8]/95 text-[#F4510B] text-xs font-extrabold uppercase tracking-wider shadow-md">
-              <Sun className="w-3.5 h-3.5" />
-              Summer Camp
+            <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-purple-100/95 text-purple-700 text-xs font-extrabold uppercase tracking-wider shadow-md">
+              <Gift className="w-3.5 h-3.5" />
+              Birthday Event
             </span>
           </div>
 
           {/* Content */}
           <div className="p-6 sm:p-8 flex flex-col justify-start">
-            <div>
-              <h3 className="text-3xl sm:text-4xl font-extrabold text-[#172B50] leading-tight">
-                Summer Camp
-              </h3>
-              <p className="mt-1 text-base sm:text-lg font-extrabold italic text-[#F4510B]">
-                Play. Learn. Grow.
-              </p>
-              <p className="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
-                An action-packed summer filled with sports, games, and fun activities to keep your
-                child active and happy.
-              </p>
+            <h3 className="text-3xl sm:text-4xl font-extrabold text-[#172B50] leading-tight">
+              Birthday Event
+            </h3>
+            <p className="mt-1 text-base sm:text-lg font-extrabold italic text-[#F4510B]">
+              Celebrate. Play. Be Active!
+            </p>
+            <p className="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
+              A fun, active and memorable birthday party with exciting games, coach-led activities
+              and lots of positive energy.
+            </p>
 
-              {/* Activity Tags */}
-              <div className="mt-5 flex flex-wrap gap-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFF4E8] text-[#172B50] text-xs font-bold border border-orange-200/70">
-                  <Trophy className="w-3.5 h-3.5 text-[#F4510B]" /> Sports
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFF4E8] text-[#172B50] text-xs font-bold border border-orange-200/70">
-                  <Gamepad2 className="w-3.5 h-3.5 text-[#F4510B]" /> Fun Games
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFF4E8] text-[#172B50] text-xs font-bold border border-orange-200/70">
-                  <Award className="w-3.5 h-3.5 text-[#F4510B]" /> Skill Building
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFF4E8] text-[#172B50] text-xs font-bold border border-orange-200/70">
-                  <Users className="w-3.5 h-3.5 text-[#F4510B]" /> Team Activities
-                </span>
-              </div>
+            {/* Feature Tags */}
+            <div className="mt-5 flex flex-wrap gap-2">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-purple-100/80 text-[#172B50] text-xs font-bold border border-purple-200/70">
+                <PartyPopper className="w-3.5 h-3.5 text-purple-600" /> Fun Games
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-purple-100/80 text-[#172B50] text-xs font-bold border border-purple-200/70">
+                <Users className="w-3.5 h-3.5 text-purple-600" /> Team Activities
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-purple-100/80 text-[#172B50] text-xs font-bold border border-purple-200/70">
+                <Sparkles className="w-3.5 h-3.5 text-purple-600" /> Active Play
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-purple-100/80 text-[#172B50] text-xs font-bold border border-purple-200/70">
+                Custom Themes
+              </span>
             </div>
 
             <div className="mt-8">
               <button
                 type="button"
-                onClick={() => handleCampEnquiry("Summer Camp")}
+                onClick={() => setIsPartyModalOpen(true)}
                 className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-[#172B50] hover:bg-[#0f1d38] text-white font-bold text-sm inline-flex items-center justify-center gap-2 shadow-md cursor-pointer transition-colors"
               >
-                <span>Explore Summer Camp</span>
+                <span>Plan a Birthday Event</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
           </div>
         </div>
 
-        {/* RIGHT COLUMN: WINTER CAMP + BIRTHDAY PARTY */}
+        {/* RIGHT COLUMN: WINTER CAMP (Top) + SUMMER CAMP (Bottom) */}
         <div className="lg:col-span-6 flex flex-col gap-6">
-          {/* 2. TOP-RIGHT: WINTER CAMP (Cool Blue Theme) */}
+          {/* 2. TOP-RIGHT: WINTER CAMP (Light Blue Theme) */}
           <div className="rounded-[2rem] overflow-hidden bg-gradient-to-br from-sky-50 via-white to-blue-50/70 border border-sky-100 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 grid sm:grid-cols-12">
             <div className="sm:col-span-7 p-6 sm:p-7 flex flex-col justify-start order-2 sm:order-1">
               <div>
@@ -145,7 +143,7 @@ export function SchoolAndEvents() {
                 </div>
               </div>
 
-              <div className="mt-5">
+              <div className="mt-6">
                 <button
                   type="button"
                   onClick={() => handleCampEnquiry("Winter Camp")}
@@ -167,48 +165,48 @@ export function SchoolAndEvents() {
             </div>
           </div>
 
-          {/* 3. BOTTOM-RIGHT: BIRTHDAY PARTY (Playful Purple Theme) */}
-          <div className="rounded-[2rem] overflow-hidden bg-gradient-to-br from-purple-50 via-white to-fuchsia-50/70 border border-purple-100 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 grid sm:grid-cols-12">
+          {/* 3. BOTTOM-RIGHT: SUMMER CAMP (Warm Orange/Cream Theme) */}
+          <div className="rounded-[2rem] overflow-hidden bg-gradient-to-br from-[#FFF4E8] via-white to-orange-50/70 border border-orange-100 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 grid sm:grid-cols-12">
             <div className="sm:col-span-7 p-6 sm:p-7 flex flex-col justify-start order-2 sm:order-1">
               <div>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-100 text-purple-700 text-[11px] font-extrabold uppercase tracking-wider">
-                  <Gift className="w-3.5 h-3.5" />
-                  Birthday Party
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF4E8] text-[#F4510B] text-[11px] font-extrabold uppercase tracking-wider border border-orange-200/70">
+                  <Sun className="w-3.5 h-3.5" />
+                  Summer Camp
                 </span>
                 <h3 className="mt-3 text-2xl sm:text-3xl font-extrabold text-[#172B50] leading-tight">
-                  Birthday Party
+                  Summer Camp
                 </h3>
                 <p className="mt-0.5 text-sm sm:text-base font-extrabold italic text-[#F4510B]">
-                  Celebrate. Play. Be Active!
+                  Play. Learn. Grow.
                 </p>
                 <p className="mt-2.5 text-slate-600 text-xs sm:text-sm leading-relaxed">
-                  A fun, active and memorable birthday party with exciting games, coach-led
-                  activities and lots of positive energy.
+                  An action-packed summer filled with sports, games, and fun activities to keep your
+                  child active and happy.
                 </p>
 
                 <div className="mt-4 flex flex-wrap gap-1.5">
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-purple-100/80 text-[#172B50] text-[11px] font-bold">
-                    <PartyPopper className="w-3 h-3 text-purple-600" /> Fun Games
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF4E8] text-[#172B50] text-[11px] font-bold">
+                    <Trophy className="w-3 h-3 text-[#F4510B]" /> Sports
                   </span>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-purple-100/80 text-[#172B50] text-[11px] font-bold">
-                    <Users className="w-3 h-3 text-purple-600" /> Team Activities
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF4E8] text-[#172B50] text-[11px] font-bold">
+                    <Gamepad2 className="w-3 h-3 text-[#F4510B]" /> Fun Games
                   </span>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-purple-100/80 text-[#172B50] text-[11px] font-bold">
-                    <Sparkles className="w-3 h-3 text-purple-600" /> Active Play
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF4E8] text-[#172B50] text-[11px] font-bold">
+                    <Award className="w-3 h-3 text-[#F4510B]" /> Skill Building
                   </span>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-purple-100/80 text-[#172B50] text-[11px] font-bold">
-                    Custom Themes
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF4E8] text-[#172B50] text-[11px] font-bold">
+                    <Users className="w-3 h-3 text-[#F4510B]" /> Team Activities
                   </span>
                 </div>
               </div>
 
-              <div className="mt-5">
+              <div className="mt-6">
                 <button
                   type="button"
-                  onClick={() => setIsPartyModalOpen(true)}
+                  onClick={() => handleCampEnquiry("Summer Camp")}
                   className="w-full sm:w-auto px-6 py-3 rounded-full bg-[#172B50] hover:bg-[#0f1d38] text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-md cursor-pointer transition-colors"
                 >
-                  <span>Plan a Birthday Party</span>
+                  <span>Explore Summer Camp</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
@@ -216,8 +214,8 @@ export function SchoolAndEvents() {
 
             <div className="sm:col-span-5 h-52 sm:h-auto overflow-hidden order-1 sm:order-2">
               <img
-                src={partyImg}
-                alt="Little Spartans Birthday Party"
+                src={summerImg}
+                alt="Summer Camp kids playing sports"
                 loading="lazy"
                 className="w-full h-full object-cover"
               />
