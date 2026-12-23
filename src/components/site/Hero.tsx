@@ -45,11 +45,11 @@ export function Hero() {
 
         {/* Decorative blobs */}
         <Blob
-          className="absolute -top-16 -left-16 w-72 opacity-25 z-[1]"
+          className="absolute -top-10 -left-10 sm:-top-16 sm:-left-16 w-40 sm:w-56 md:w-72 opacity-20 sm:opacity-25 z-[1] pointer-events-none"
           color="var(--color-sun)"
         />
         <Blob
-          className="absolute -bottom-16 -right-16 w-96 opacity-15 z-[1]"
+          className="absolute -bottom-10 -right-10 sm:-bottom-16 sm:-right-16 w-44 sm:w-72 md:w-96 opacity-10 sm:opacity-15 z-[1] pointer-events-none"
           color="oklch(1 0 0)"
         />
 
