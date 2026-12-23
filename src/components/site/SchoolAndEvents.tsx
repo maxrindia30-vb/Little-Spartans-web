@@ -47,9 +47,9 @@ export function SchoolAndEvents() {
 
   return (
     <section id="events" className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 py-16 md:py-24">
-      <div className="grid lg:grid-cols-12 gap-6 items-start">
+      <div className="grid lg:grid-cols-12 gap-6 items-stretch">
         {/* 1. LEFT: BIRTHDAY EVENT (Large Vertical Card, Purple/Lavender Theme) */}
-        <div className="lg:col-span-6 flex flex-col rounded-[2rem] overflow-hidden bg-gradient-to-br from-purple-50 via-white to-fuchsia-50/70 border border-purple-100 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
+        <div className="lg:col-span-6 flex flex-col h-full rounded-[2rem] overflow-hidden bg-gradient-to-br from-purple-50 via-white to-fuchsia-50/70 border border-purple-100 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
           {/* Top Image */}
           <div className="relative h-64 sm:h-80 lg:h-[340px] w-full overflow-hidden shrink-0">
             <img
@@ -107,9 +107,9 @@ export function SchoolAndEvents() {
         </div>
 
         {/* RIGHT COLUMN: WINTER CAMP (Top) + SUMMER CAMP (Bottom) */}
-        <div className="lg:col-span-6 flex flex-col gap-6">
+        <div className="lg:col-span-6 flex flex-col gap-6 h-full">
           {/* 2. TOP-RIGHT: WINTER CAMP (Light Blue Theme) */}
-          <div className="rounded-[2rem] overflow-hidden bg-gradient-to-br from-sky-50 via-white to-blue-50/70 border border-sky-100 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 grid sm:grid-cols-12">
+          <div className="flex-1 rounded-[2rem] overflow-hidden bg-gradient-to-br from-sky-50 via-white to-blue-50/70 border border-sky-100 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 grid sm:grid-cols-12">
             <div className="sm:col-span-7 p-6 sm:p-7 flex flex-col justify-start order-2 sm:order-1">
               <div>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-100 text-sky-700 text-[11px] font-extrabold uppercase tracking-wider">
@@ -166,7 +166,7 @@ export function SchoolAndEvents() {
           </div>
 
           {/* 3. BOTTOM-RIGHT: SUMMER CAMP (Warm Orange/Cream Theme) */}
-          <div className="rounded-[2rem] overflow-hidden bg-gradient-to-br from-[#FFF4E8] via-white to-orange-50/70 border border-orange-100 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 grid sm:grid-cols-12">
+          <div className="flex-1 rounded-[2rem] overflow-hidden bg-gradient-to-br from-[#FFF4E8] via-white to-orange-50/70 border border-orange-100 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 grid sm:grid-cols-12">
             <div className="sm:col-span-7 p-6 sm:p-7 flex flex-col justify-start order-2 sm:order-1">
               <div>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF4E8] text-[#F4510B] text-[11px] font-extrabold uppercase tracking-wider border border-orange-200/70">
