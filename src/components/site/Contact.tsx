@@ -125,6 +125,8 @@ const socials = [
 export function Contact() {
   const [parentName, setParentName] = useState("");
   const [childName, setChildName] = useState("");
+  const [gender, setGender] = useState("Prefer not to say");
+  const [childDob, setChildDob] = useState("");
   const [childAge, setChildAge] = useState("5 Years Old (Build Phase)");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
@@ -515,28 +517,16 @@ export function Contact() {
             <div className="bg-white rounded-[28px] sm:rounded-[36px] p-6 sm:p-8 lg:p-9 pt-10 sm:pt-12 shadow-2xl text-slate-800 relative z-10 border border-slate-100">
               {/* Card Title & Subtitle */}
               <div className="mb-5">
-                <h3 className="text-2xl sm:text-[1.75rem] font-black text-[#13254C] tracking-tight font-display flex items-center gap-1.5">
-                  Book Your Free Demo{" "}
+                <h3 className="text-2xl sm:text-[1.75rem] font-black text-[#13254C] tracking-tight font-display inline-block">
+                  Book a{" "}
                   <span className="relative inline-block">
-                    Class
-                    <span className="absolute -top-2.5 -right-5 text-[#FFB800] select-none">
-                      <svg
-                        className="w-5 h-5"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="3.2"
-                        strokeLinecap="round"
-                      >
-                        <line x1="6" y1="3" x2="9" y2="8" />
-                        <line x1="14" y1="2" x2="13" y2="8" />
-                      </svg>
-                    </span>
-                  </span>
+                    Free Demo
+                    <span className="block h-1 w-full bg-[#F05023] rounded-full mt-0.5" />
+                  </span>{" "}
+                  Class
                 </h3>
-                <p className="text-slate-500 text-xs sm:text-[13px] font-medium mt-1 leading-normal">
-                  Select your preferred date (Saturdays and Sundays, 10:00 AM – 11:00 AM) and fill
-                  in your details below.
+                <p className="text-slate-500 text-xs sm:text-[13px] font-medium mt-2 leading-normal">
+                  Tell us about your child and our team will call you to fix a demo class.
                 </p>
                 {selectedProgram && (
                   <div className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-50 border border-orange-200 text-[#F05023] text-xs font-bold animate-in fade-in slide-in-from-top-1">
@@ -562,7 +552,7 @@ export function Contact() {
                 <div className="grid sm:grid-cols-2 gap-3.5">
                   <div>
                     <label className="block text-[10px] font-black uppercase tracking-wider text-[#13254C] mb-1.5">
-                      PARENT&apos;S NAME <span className="text-red-500">*</span>
+                      YOUR NAME <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="text"
@@ -596,6 +586,38 @@ export function Contact() {
                         {errors.childName}
                       </p>
                     )}
+                  </div>
+                </div>
+
+                {/* Row 2: Gender & Child's Date of Birth */}
+                <div className="grid sm:grid-cols-2 gap-3.5">
+                  <div>
+                    <label className="block text-[10px] font-black uppercase tracking-wider text-[#13254C] mb-1.5">
+                      GENDER <span className="text-red-500">*</span>
+                    </label>
+                    <select
+                      value={gender}
+                      onChange={(e) => setGender(e.target.value)}
+                      className="w-full h-12 rounded-2xl bg-[#FDF7F2] border border-[#EFE3D8] px-4 text-xs sm:text-sm text-slate-800 font-medium focus:bg-white focus:outline-none focus:border-[#00A896] focus:ring-2 focus:ring-[#00A896]/15 transition-all"
+                    >
+                      <option value="Prefer not to say">Prefer not to say</option>
+                      <option value="Male">Male</option>
+                      <option value="Female">Female</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-black uppercase tracking-wider text-[#13254C] mb-1.5">
+                      CHILD&apos;S DATE OF BIRTH <span className="text-red-500">*</span>
+                    </label>
+                    <div className="relative">
+                      <input
+                        type="date"
+                        value={childDob}
+                        onChange={(e) => setChildDob(e.target.value)}
+                        className="w-full h-12 rounded-2xl bg-[#FDF7F2] border border-[#EFE3D8] px-4 text-xs sm:text-sm text-slate-800 font-medium focus:bg-white focus:outline-none focus:border-[#00A896] focus:ring-2 focus:ring-[#00A896]/15 transition-all"
+                      />
+                    </div>
                   </div>
                 </div>
 
