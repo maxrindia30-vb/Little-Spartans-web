@@ -182,8 +182,8 @@ export function Programs() {
           </p>
         </div>
 
-        {/* 4 Main Program Cards */}
-        <div ref={ref} className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {/* 4 Main Program Cards — Desktop Grid */}
+        <div ref={ref} className="mt-14 hidden lg:grid lg:grid-cols-4 gap-5">
           {programs.map((p, i) => (
             <button
               type="button"
@@ -244,6 +244,74 @@ export function Programs() {
               </div>
             </button>
           ))}
+        </div>
+
+        {/* Mobile & Tablet Live Auto-Scrolling Program Cards */}
+        <div className="mt-10 lg:hidden overflow-hidden -mx-5 px-5">
+          <style>{`
+            @keyframes programs-marquee {
+              0% { transform: translate3d(0, 0, 0); }
+              100% { transform: translate3d(-50%, 0, 0); }
+            }
+            .programs-marquee-track {
+              animation: programs-marquee 22s linear infinite;
+            }
+            .programs-marquee-track:hover,
+            .programs-marquee-track:active {
+              animation-play-state: paused;
+            }
+            @media (prefers-reduced-motion: reduce) {
+              .programs-marquee-track {
+                animation: none !important;
+              }
+            }
+          `}</style>
+          <div className="programs-marquee-track flex w-max gap-4 py-2">
+            {[...programs, ...programs].map((p, idx) => (
+              <button
+                type="button"
+                onClick={() => setSelectedProgram(p)}
+                key={`${p.title}-${idx}`}
+                title={`View details for ${p.title}`}
+                className="group shrink-0 w-[260px] sm:w-[280px] flex flex-col text-left bg-white text-navy rounded-3xl overflow-hidden shadow-xl cursor-pointer h-[390px]"
+              >
+                <div className="relative h-[60%] w-full overflow-hidden shrink-0">
+                  <img
+                    src={p.img}
+                    alt={p.title}
+                    width={900}
+                    height={900}
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                    style={{ objectPosition: p.objectPosition }}
+                  />
+                  <span
+                    className="absolute top-3 left-3 px-3 py-1.5 rounded-full text-xs font-bold text-white shadow-lg"
+                    style={{
+                      background: `linear-gradient(135deg, ${p.badgeColor}, color-mix(in oklab, ${p.badgeColor} 70%, black))`,
+                    }}
+                  >
+                    {p.age}
+                  </span>
+                </div>
+
+                <div className="h-[40%] w-full p-4 flex flex-col justify-start">
+                  <div className="flex items-start justify-between gap-2">
+                    <h3 className="text-base font-bold leading-tight text-navy">{p.title}</h3>
+                    <span
+                      className="shrink-0 w-8 h-8 grid place-items-center rounded-full bg-primary/10 text-primary"
+                      aria-hidden="true"
+                    >
+                      <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed line-clamp-3">
+                    {p.desc}
+                  </p>
+                </div>
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
