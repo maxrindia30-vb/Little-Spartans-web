@@ -47,20 +47,18 @@ export function Centres() {
 
       {/* Header */}
       <div
-        className="flex flex-col md:flex-row md:items-end justify-between gap-4 relative z-10"
+        className="text-center max-w-2xl mx-auto relative z-10"
         style={{
           opacity: visible ? 1 : 0,
           transform: visible ? "none" : "translateY(24px)",
           transition: "all 0.7s ease",
         }}
       >
-        <div>
-          <span className="chip">Our Centres</span>
-          <h2 className="mt-4 text-4xl sm:text-5xl md:text-6xl font-extrabold text-navy leading-[1.02]">
-            Six places to <span className="gradient-text italic">play</span> across Chennai.
-          </h2>
-        </div>
-        <p className="max-w-sm text-muted-foreground">
+        <span className="chip">Our Centres</span>
+        <h2 className="mt-4 text-4xl sm:text-5xl md:text-6xl font-extrabold text-navy leading-[1.02]">
+          Six places to <span className="gradient-text italic">play</span> across Chennai.
+        </h2>
+        <p className="mt-4 max-w-md mx-auto text-muted-foreground">
           Find your nearest Little Spartans playground and drop in for a free demo class.
         </p>
       </div>
