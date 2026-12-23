@@ -464,37 +464,36 @@ export function Contact() {
             <div className="pt-2 grid sm:grid-cols-2 gap-3.5 max-w-lg">
               <a
                 href="tel:+919176902919"
-                className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-[#007F6D] hover:bg-[#007060] text-white transition-all duration-200 shadow-md hover:scale-[1.02] group"
+                className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-[#00876C] hover:bg-[#00755D] text-white transition-all duration-200 shadow-md hover:scale-[1.02] group"
               >
                 <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
                   <Phone className="w-5 h-5 fill-white text-white" />
                 </div>
-                <div className="leading-tight">
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-emerald-200 block">
-                    CALL / WHATSAPP
+                <div className="leading-tight border-l border-white/25 pl-3">
+                  <span className="text-[10px] uppercase font-bold tracking-wider text-emerald-100 block">
+                    CALL / CONTACT
                   </span>
-                  <span className="text-xs sm:text-[13px] font-extrabold block mt-0.5 tracking-tight">
+                  <span className="text-sm font-extrabold block mt-0.5 tracking-tight">
                     +91 91769 02919
-                  </span>
-                  <span className="text-[11px] font-bold text-emerald-100 block">
-                    +91 91769 02918
                   </span>
                 </div>
               </a>
 
               <a
-                href="mailto:hello@littlespartans.co.in"
-                className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-[#132B59] border border-white/10 hover:border-white/25 text-white transition-all duration-200 shadow-md hover:scale-[1.02] group"
+                href="https://wa.me/919176902918"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-[#0FA942] hover:bg-[#0C9238] text-white transition-all duration-200 shadow-md hover:scale-[1.02] group"
               >
-                <div className="w-10 h-10 rounded-full bg-[#FFB800] text-[#13254C] flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform shadow-sm">
-                  <Mail className="w-5 h-5 fill-[#13254C]" />
+                <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                  <WhatsAppIcon className="w-5 h-5 fill-white text-white" />
                 </div>
-                <div className="leading-tight truncate">
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-white/60 block">
-                    EMAIL US
+                <div className="leading-tight border-l border-white/25 pl-3">
+                  <span className="text-[10px] uppercase font-bold tracking-wider text-emerald-100 block">
+                    WHATSAPP
                   </span>
-                  <span className="text-xs sm:text-[13px] font-extrabold block mt-0.5 text-white truncate">
-                    hello@littlespartans.co.in
+                  <span className="text-sm font-extrabold block mt-0.5 tracking-tight">
+                    +91 91769 02918
                   </span>
                 </div>
               </a>
