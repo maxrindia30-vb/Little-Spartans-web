@@ -355,18 +355,6 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2.5">
-            {/* Authentic WhatsApp Icon Circle Button */}
-            <a
-              href="https://wa.me/919176902919"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Chat on WhatsApp"
-              title="Chat with Little Spartans on WhatsApp"
-              className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#E5F7EE] border-2 border-[#1EAA5D]/30 text-[#1EAA5D] flex items-center justify-center shadow-md hover:shadow-lg hover:scale-110 active:scale-95 transition-all duration-200 cursor-pointer group shrink-0"
-            >
-              <WhatsAppIcon className="w-5 h-5 sm:w-5.5 sm:h-5.5 fill-[#1EAA5D] group-hover:scale-110 transition-transform" />
-            </a>
-
             <a
               href="#contact"
               onClick={handleScrollToBooking}
