@@ -22,7 +22,7 @@ export function Hero() {
       <div className="relative bg-primary text-primary-foreground rounded-b-[2rem] sm:rounded-b-[2.5rem] md:mx-4 md:mt-3 md:rounded-[2.5rem] overflow-hidden min-h-[70vh] sm:min-h-[78vh] md:min-h-[82vh] flex flex-col justify-start">
         {/* Background video - adjusted for mobile view */}
         <video
-          className="absolute inset-0 w-full h-full object-cover object-[center_20%] sm:object-center"
+          className="absolute inset-0 w-full h-full object-cover object-[center_30%] sm:object-center"
           src={HERO_VIDEO}
           poster={heroPoster}
           autoPlay
@@ -35,7 +35,7 @@ export function Hero() {
 
         {/* Overlays - tuned so kids sports action is clearly visible on mobile */}
         <div
-          className="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/55 to-navy/35 sm:bg-gradient-to-br sm:from-navy/85 sm:via-primary/55 sm:to-navy/40"
+          className="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/40 to-navy/25 sm:bg-gradient-to-br sm:from-navy/85 sm:via-primary/55 sm:to-navy/40"
           aria-hidden="true"
         />
         <div
