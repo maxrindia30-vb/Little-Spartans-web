@@ -4,7 +4,6 @@ import { Hero } from "@/components/site/Hero";
 import { Why } from "@/components/site/Why";
 import { Programs } from "@/components/site/Programs";
 import { SchoolAndEvents } from "@/components/site/SchoolAndEvents";
-import { Testimonials } from "@/components/site/Testimonials";
 import { Centres } from "@/components/site/Centres";
 import { Coaches } from "@/components/site/Coaches";
 import { Contact } from "@/components/site/Contact";
@@ -41,7 +40,6 @@ function Index() {
         <Why />
         <Programs />
         <SchoolAndEvents />
-        <Testimonials />
         <Centres />
         <Coaches />
         <Contact />
