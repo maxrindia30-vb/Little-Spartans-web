@@ -26,16 +26,6 @@ export function FloatingWhatsAppWidget() {
       >
         <WhatsAppIcon className="w-6 h-6 fill-[#1EAA5D] group-hover:scale-105 transition-transform" />
       </a>
-
-      {/* Green Pill Button: BOOK A FREE TRIAL → */}
-      <a
-        href="#contact"
-        onClick={handleScrollToBooking}
-        className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#1EAA5D] hover:bg-[#168E4C] text-white font-black text-xs sm:text-sm tracking-wider uppercase shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer"
-      >
-        <span>BOOK A FREE TRIAL</span>
-        <ArrowRight className="w-4 h-4 stroke-[3]" />
-      </a>
     </aside>
   );
 }
