@@ -596,7 +596,107 @@ export function Contact() {
                   </div>
                 </div>
 
-C:\Users\balav\Downloads\liittle-spartans-main\liittle-spartans-main\src\components\site\Contact.tsx                {/* Consent Checkbox */}
+                {/* Row 3: Mobile Number & Email */}
+                <div className="grid sm:grid-cols-2 gap-3.5">
+                  <div>
+                    <label className="block text-[10px] font-black uppercase tracking-wider text-[#13254C] mb-1.5">
+                      MOBILE NUMBER <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="tel"
+                      required
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="e.g. 98765 43210"
+                      className="w-full h-12 rounded-full bg-[#FDF7F2] border border-[#EFE3D8] px-4 text-xs sm:text-sm text-slate-800 placeholder-slate-400 font-medium focus:bg-white focus:outline-none focus:border-[#F05023] focus:ring-2 focus:ring-[#F05023]/15 transition-all"
+                    />
+                    {errors.phone && (
+                      <p className="mt-1 text-[11px] text-red-500 font-semibold">{errors.phone}</p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-black uppercase tracking-wider text-[#13254C] mb-1.5">
+                      EMAIL <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="e.g. ananya@email.com"
+                      className="w-full h-12 rounded-full bg-[#FDF7F2] border border-[#EFE3D8] px-4 text-xs sm:text-sm text-slate-800 placeholder-slate-400 font-medium focus:bg-white focus:outline-none focus:border-[#F05023] focus:ring-2 focus:ring-[#F05023]/15 transition-all"
+                    />
+                    {errors.email && (
+                      <p className="mt-1 text-[11px] text-red-500 font-semibold">{errors.email}</p>
+                    )}
+                  </div>
+                </div>
+
+                {/* Row 4: Preferred Centre & Program */}
+                <div className="grid sm:grid-cols-2 gap-3.5">
+                  <div>
+                    <label className="block text-[10px] font-black uppercase tracking-wider text-[#13254C] mb-1.5">
+                      PREFERRED CENTRE <span className="text-red-500">*</span>
+                    </label>
+                    <div className="relative">
+                      <select
+                        value={selectedLocation}
+                        onChange={(e) => setSelectedLocation(e.target.value)}
+                        className="w-full h-12 rounded-full bg-[#FDF7F2] border border-[#EFE3D8] px-4 pr-10 text-xs sm:text-sm text-slate-800 font-medium focus:bg-white focus:outline-none focus:border-[#F05023] focus:ring-2 focus:ring-[#F05023]/15 transition-all cursor-pointer appearance-none"
+                      >
+                        <option value="Not sure yet">Not sure yet</option>
+                        <option value="KK Nagar (Head Office)">KK Nagar (Head Office)</option>
+                        <option value="Anna Nagar Centre">Anna Nagar Centre</option>
+                        <option value="Kilpauk Centre">Kilpauk Centre</option>
+                        <option value="Mahalingapuram Centre">Mahalingapuram Centre</option>
+                      </select>
+                      <ChevronDown className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-black uppercase tracking-wider text-[#13254C] mb-1.5">
+                      PROGRAM <span className="text-red-500">*</span>
+                    </label>
+                    <div className="relative">
+                      <select
+                        value={selectedProgram || "Not sure yet"}
+                        onChange={(e) =>
+                          setSelectedProgram(e.target.value === "Not sure yet" ? "" : e.target.value)
+                        }
+                        className="w-full h-12 rounded-full bg-[#FDF7F2] border border-[#EFE3D8] px-4 pr-10 text-xs sm:text-sm text-slate-800 font-medium focus:bg-white focus:outline-none focus:border-[#F05023] focus:ring-2 focus:ring-[#F05023]/15 transition-all cursor-pointer appearance-none"
+                      >
+                        <option value="Not sure yet">Not sure yet</option>
+                        <option value="The Nurture Circle">The Nurture Circle (1–2 years)</option>
+                        <option value="Little Graspers">Little Graspers (2–4 years)</option>
+                        <option value="Little Spartans Movement Program">
+                          Little Spartans Movement Program (3–8 years)
+                        </option>
+                        <option value="Little Strikers">Little Strikers (3–7 years)</option>
+                        <option value="Summer Camp">Summer Camp</option>
+                        <option value="Winter Camp">Winter Camp</option>
+                      </select>
+                      <ChevronDown className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Row 5: Anything We Should Know? */}
+                <div>
+                  <label className="block text-[10px] font-black uppercase tracking-wider text-[#13254C] mb-1.5">
+                    ANYTHING WE SHOULD KNOW?
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    placeholder="Any specific questions for our coaches or information about your child..."
+                    className="w-full rounded-2xl bg-[#FDF7F2] border border-[#EFE3D8] p-3.5 text-xs sm:text-sm text-slate-800 placeholder-slate-400 font-medium focus:bg-white focus:outline-none focus:border-[#F05023] focus:ring-2 focus:ring-[#F05023]/15 transition-all resize-y"
+                  />
+                </div>
+
+                {/* Consent Checkbox */}
                 <div className="pt-0.5">
                   <label className="flex items-start gap-2 cursor-pointer text-[11px] sm:text-xs text-slate-600 font-medium select-none">
                     <input
