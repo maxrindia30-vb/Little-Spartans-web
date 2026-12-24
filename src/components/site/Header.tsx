@@ -161,67 +161,6 @@ export function Header() {
           scrolled ? "bg-transparent backdrop-blur-md" : "bg-transparent"
         }`}
       >
-        {/* Top Live Roller Announcement Bar */}
-        <div
-          className="bg-[#13254C] text-white py-2 px-3 sm:px-6 border-b border-white/10 shadow-sm relative z-50 select-none"
-          onMouseEnter={() => setIsRollerPaused(true)}
-          onMouseLeave={() => setIsRollerPaused(false)}
-        >
-          <div className="mx-auto max-w-7xl flex flex-wrap items-center justify-center sm:justify-between gap-2.5 text-center sm:text-left">
-            {/* Left: Rolling Announcement Content */}
-            <div className="flex items-center gap-2 sm:gap-3 overflow-hidden min-h-[26px]">
-              {/* Animated Roller Message */}
-              <div
-                key={currentAnnouncement.id}
-                className="flex items-center gap-2 animate-in fade-in slide-in-from-bottom-2 duration-300"
-              >
-                <span
-                  className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full ${currentAnnouncement.iconBg} flex items-center justify-center shrink-0 shadow-sm`}
-                >
-                  <CurrentIcon className="w-3 h-3 sm:w-3.5 sm:h-3.5 stroke-[2.4]" />
-                </span>
-                <p className="text-xs sm:text-sm font-medium text-white/95 tracking-tight">
-                  <span className="font-bold text-[#FFB800] mr-1">
-                    {currentAnnouncement.prefix}
-                  </span>
-                  {currentAnnouncement.text}{" "}
-                  <span className="font-bold text-[#FFB800]">{currentAnnouncement.highlight}</span>
-                </p>
-              </div>
-            </div>
-
-            {/* Right: CTA Button + Step Indicator Dots */}
-            <div className="flex items-center gap-3 shrink-0">
-              {/* Pagination Dots */}
-              <div className="hidden md:flex items-center gap-1.5 px-1.5">
-                {announcements.map((item, idx) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setCurrentAnnouncementIndex(idx)}
-                    aria-label={`Go to announcement ${idx + 1}: ${item.tag}`}
-                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                      currentAnnouncementIndex === idx
-                        ? "w-4 bg-[#FFB800]"
-                        : "w-1.5 bg-white/30 hover:bg-white/60"
-                    }`}
-                  />
-                ))}
-              </div>
-
-              <a
-                href={currentAnnouncement.ctaHref}
-                onClick={
-                  currentAnnouncement.ctaHref === "#contact" ? handleScrollToBooking : undefined
-                }
-                className="inline-flex items-center gap-1.5 px-3.5 py-1 sm:py-1.5 rounded-full bg-[#FFB800] hover:bg-[#FFA500] text-[#13254C] font-black text-[11px] sm:text-xs uppercase tracking-wider transition-all duration-200 shadow-sm hover:scale-105 active:scale-95 shrink-0 cursor-pointer"
-              >
-                <Calendar className="w-3.5 h-3.5 stroke-[2.5]" />
-                {currentAnnouncement.ctaText}
-              </a>
-            </div>
-          </div>
-        </div>
 
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16 md:h-20">
           {/* Brand Logo */}
