@@ -6,8 +6,6 @@ const centres = [
   { name: "Anna Nagar", num: "02" },
   { name: "Kilpauk", num: "03" },
   { name: "Mahalingapuram", num: "04" },
-  { name: "Kolathur", num: "05" },
-  { name: "T Nagar", num: "06" },
 ];
 
 export function Centres() {
@@ -56,7 +54,7 @@ export function Centres() {
       >
         <span className="chip">Our Centres</span>
         <h2 className="mt-4 text-4xl sm:text-5xl md:text-6xl font-extrabold text-navy leading-[1.02]">
-          Six places to <span className="gradient-text italic">play</span> across Chennai.
+          Four places to <span className="gradient-text italic">play</span> across Chennai.
         </h2>
         <p className="mt-4 max-w-md mx-auto text-muted-foreground">
           Find your nearest Little Spartans playground and drop in for a free demo class.
@@ -64,7 +62,7 @@ export function Centres() {
       </div>
 
       {/* Centres grid */}
-      <div ref={ref} className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 relative z-10">
+      <div ref={ref} className="mt-12 grid sm:grid-cols-2 max-w-4xl mx-auto gap-4 relative z-10">
         {centres.map((c, i) => (
           <div
             key={c.name}
