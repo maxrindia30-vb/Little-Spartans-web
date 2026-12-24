@@ -132,6 +132,7 @@ export function Programs() {
   return (
     <section
       id="programs"
+      ref={ref}
       className="relative overflow-hidden py-14 md:py-20 mx-3 sm:mx-4 rounded-[28px] md:rounded-[30px]"
     >
       {/* Animated gradient mesh background */}
@@ -183,7 +184,7 @@ export function Programs() {
         </div>
 
         {/* 4 Main Program Cards — Desktop Grid */}
-        <div ref={ref} className="mt-14 hidden lg:grid lg:grid-cols-4 gap-5">
+        <div className="mt-14 hidden lg:grid lg:grid-cols-4 gap-5">
           {programs.map((p, i) => (
             <button
               type="button"
