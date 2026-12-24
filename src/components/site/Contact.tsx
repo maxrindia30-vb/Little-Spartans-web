@@ -993,15 +993,6 @@ export function Contact() {
           </div>
         </div>
 
-        {/* ════════════════ UI/UX GLOWING SECTION CONNECTOR ════════════════ */}
-        <div className="relative my-12 lg:my-16 flex items-center justify-center">
-          <div className="w-full h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-          <div className="absolute px-4 py-1 rounded-full bg-[#132A54] border border-white/10 text-[11px] font-bold text-white/80 tracking-widest uppercase flex items-center gap-2 shadow-sm">
-            <Sparkles className="w-3.5 h-3.5 text-[#FFB800]" />
-            <span>Little Spartans Sports Academy · Chennai</span>
-          </div>
-        </div>
-
         {/* ════════════════ PART 2: ELEVATED FOOTER & HUB ════════════════ */}
         <div className="pt-4 pb-6">
           {/* Top Centered Logo inside Horizontal Line */}
