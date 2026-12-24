@@ -41,7 +41,7 @@ const announcements = [
     text: "Multi-Sport, Agility & Athletic Games for Kids (Ages 3–10) –",
     highlight: "Early Bird Enrolment Open!",
     ctaText: "Join Summer Camp",
-    ctaHref: "#contact",
+    ctaHref: "#events",
   },
   {
     id: "winter",
@@ -52,7 +52,7 @@ const announcements = [
     text: "Fun holiday fitness, ball skills & obstacle challenges for little champions –",
     highlight: "Limited Batch Seats",
     ctaText: "Register for Camp",
-    ctaHref: "#contact",
+    ctaHref: "#events",
   },
   {
     id: "weekend",
