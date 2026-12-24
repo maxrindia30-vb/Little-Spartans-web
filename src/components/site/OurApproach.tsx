@@ -39,7 +39,7 @@ export function OurApproach() {
   return (
     <section
       id="our-approach"
-      className="pt-20 pb-16 md:pt-28 md:pb-24 bg-[color:var(--color-cream)] relative z-10"
+      className="pt-6 pb-16 md:pt-10 md:pb-24 bg-[color:var(--color-cream)] relative z-10"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         {/* Header */}
