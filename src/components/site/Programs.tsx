@@ -132,7 +132,7 @@ export function Programs() {
   return (
     <section
       id="programs"
-      className="relative overflow-hidden py-20 md:py-28 md:mx-4 md:rounded-[2.5rem]"
+      className="relative overflow-hidden py-14 md:py-20 mx-3 sm:mx-4 rounded-[28px] md:rounded-[30px]"
     >
       {/* Animated gradient mesh background */}
       <div
