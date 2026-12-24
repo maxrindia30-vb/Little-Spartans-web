@@ -40,7 +40,7 @@ export function PartnerModal({ isOpen, onClose, defaultType = "franchise" }: Par
   const [spaceName, setSpaceName] = useState("");
   const [spacePhone, setSpacePhone] = useState("");
   const [spaceLocation, setSpaceLocation] = useState("");
-  const [spaceType, setSpaceType] = useState("Indoor Turf / Multi-Sport");
+  const [spaceType, setSpaceType] = useState("Turf");
   const [spaceSize, setSpaceSize] = useState("2,000 - 4,000 sq.ft");
   const [spaceTiming, setSpaceTiming] = useState("Weekends & Evening Hours");
   const [spaceMessage, setSpaceMessage] = useState("");
@@ -510,17 +510,10 @@ export function PartnerModal({ isOpen, onClose, defaultType = "franchise" }: Par
                     onChange={(e) => setSpaceType(e.target.value)}
                     className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-[#F05023]"
                   >
-                    <option value="Indoor Turf / Box Cricket">Indoor Turf / Box Cricket</option>
-                    <option value="Badminton / Basketball Court">
-                      Badminton / Basketball Court
-                    </option>
-                    <option value="School Ground / Campus">School Ground / Campus</option>
-                    <option value="Apartment / Villa Clubhouse">Apartment / Villa Clubhouse</option>
-                    <option value="Dance Studio / Activity Hall">
-                      Dance Studio / Activity Hall
-                    </option>
-                    <option value="Rooftop / Covered Terrace">Rooftop / Covered Terrace</option>
-                    <option value="Other">Other Space</option>
+                    <option value="Turf">Turf</option>
+                    <option value="Play Area 1">Play Area 1</option>
+                    <option value="MPR Room">MPR Room</option>
+                    <option value="Play Area 2">Play Area 2</option>
                   </select>
                 </div>
 
