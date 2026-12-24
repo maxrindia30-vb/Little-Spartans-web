@@ -502,19 +502,10 @@ export function Contact() {
             </div>
           </div>
 
-          {/* Right Column: White Form Card with Peeking Kids */}
-          <div className="lg:col-span-7 relative pt-16 sm:pt-24 md:pt-28">
-            {/* Seamlessly Feathered Kids Image Leaning Over the Top Edge of the Card */}
-            <div className="absolute top-0 sm:top-2 left-1/2 -translate-x-1/2 z-30 pointer-events-none transition-all duration-700 ease-out animate-[float_5s_ease-in-out_infinite]">
-              <img
-                src={kidsPeeking}
-                alt="Kids Playing"
-                className="h-28 sm:h-36 md:h-44 w-auto object-contain select-none drop-shadow-xl"
-              />
-            </div>
-
+          {/* Right Column: White Form Card */}
+          <div className="lg:col-span-7 relative">
             {/* White Card Frame with Soft Pill Edges */}
-            <div className="bg-white rounded-[28px] sm:rounded-[36px] p-6 sm:p-8 lg:p-9 pt-10 sm:pt-12 shadow-2xl text-slate-800 relative z-10 border border-slate-100">
+            <div className="bg-white rounded-[28px] sm:rounded-[36px] p-6 sm:p-8 lg:p-9 shadow-2xl text-slate-800 relative z-10 border border-slate-100">
               {/* Card Title & Subtitle */}
               <div className="mb-5">
                 <h3 className="text-2xl sm:text-[1.75rem] font-black text-[#13254C] tracking-tight font-display inline-block">
@@ -528,22 +519,6 @@ export function Contact() {
                 <p className="text-slate-500 text-xs sm:text-[13px] font-medium mt-2 leading-normal">
                   Tell us about your child and our team will call you to fix a demo class.
                 </p>
-                {selectedProgram && (
-                  <div className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-50 border border-orange-200 text-[#F05023] text-xs font-bold animate-in fade-in slide-in-from-top-1">
-                    <span>🎯 Selected Program: {selectedProgram}</span>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSelectedProgram("");
-                        setMessage("");
-                      }}
-                      className="ml-1 w-4 h-4 rounded-full hover:bg-orange-200/60 flex items-center justify-center text-slate-500 hover:text-slate-800 cursor-pointer"
-                      title="Clear program selection"
-                    >
-                      ×
-                    </button>
-                  </div>
-                )}
               </div>
 
               {/* Form Inputs */}
