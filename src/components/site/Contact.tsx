@@ -441,22 +441,22 @@ export function Contact() {
             </p>
 
             {/* Feature Checkmark Badges */}
-            <div className="flex flex-nowrap items-center gap-2 sm:gap-4 pt-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              <div className="inline-flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-sm font-bold text-white bg-white/5 border border-white/10 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full whitespace-nowrap shrink-0">
-                <span className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#00A896] text-white flex items-center justify-center shrink-0 shadow-sm">
-                  <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5 stroke-[3]" />
+            <div className="flex flex-wrap lg:flex-nowrap items-center gap-2 pt-1">
+              <div className="inline-flex items-center gap-1.5 text-[11px] xl:text-xs font-bold text-white bg-white/5 border border-white/10 px-2.5 py-1 rounded-full whitespace-nowrap">
+                <span className="w-4 h-4 rounded-full bg-[#00A896] text-white flex items-center justify-center shrink-0 shadow-sm">
+                  <Check className="w-3 h-3 stroke-[3]" />
                 </span>
                 Zero Pressure
               </div>
-              <div className="inline-flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-sm font-bold text-white bg-white/5 border border-white/10 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full whitespace-nowrap shrink-0">
-                <span className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#00A896] text-white flex items-center justify-center shrink-0 shadow-sm">
-                  <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5 stroke-[3]" />
+              <div className="inline-flex items-center gap-1.5 text-[11px] xl:text-xs font-bold text-white bg-white/5 border border-white/10 px-2.5 py-1 rounded-full whitespace-nowrap">
+                <span className="w-4 h-4 rounded-full bg-[#00A896] text-white flex items-center justify-center shrink-0 shadow-sm">
+                  <Check className="w-3 h-3 stroke-[3]" />
                 </span>
                 Small Groups
               </div>
-              <div className="inline-flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-sm font-bold text-white bg-white/5 border border-white/10 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full whitespace-nowrap shrink-0">
-                <span className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#00A896] text-white flex items-center justify-center shrink-0 shadow-sm">
-                  <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5 stroke-[3]" />
+              <div className="inline-flex items-center gap-1.5 text-[11px] xl:text-xs font-bold text-white bg-white/5 border border-white/10 px-2.5 py-1 rounded-full whitespace-nowrap">
+                <span className="w-4 h-4 rounded-full bg-[#00A896] text-white flex items-center justify-center shrink-0 shadow-sm">
+                  <Check className="w-3 h-3 stroke-[3]" />
                 </span>
                 Qualified Coaches
               </div>
