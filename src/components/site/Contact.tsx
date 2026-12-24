@@ -1003,30 +1003,43 @@ export function Contact() {
         </div>
 
         {/* ════════════════ PART 2: ELEVATED FOOTER & HUB ════════════════ */}
-        <div className="pt-2 pb-6">
-          <div className="grid md:grid-cols-12 gap-8 lg:gap-12">
-            {/* Column 1: Brand & Live Academy Badge (5 cols) */}
-            <div className="md:col-span-5 space-y-4">
-              <div className="inline-flex items-center bg-white/95 rounded-2xl p-2.5 sm:p-3 shadow-lg shadow-black/10">
-                <img
-                  src={logoImg}
-                  alt="Little Spartans Sports Academy"
-                  className="h-9 sm:h-10 w-auto object-contain"
-                />
-              </div>
+        <div className="pt-4 pb-6">
+          {/* Top Centered Logo inside Horizontal Line */}
+          <div className="relative flex items-center justify-center mb-10">
+            <div className="w-full border-t border-white/20" />
+            <div className="absolute bg-white rounded-full px-5 py-2 shadow-lg">
+              <img
+                src={logoImg}
+                alt="Little Spartans Sports Academy"
+                className="h-8 sm:h-9 w-auto object-contain"
+              />
+            </div>
+          </div>
 
-              <p className="text-white/75 max-w-sm leading-relaxed text-sm">
-                Big adventures for little people. Chennai&apos;s playful sports and physical
-                development academy for ages 1.5 – 10.
+          <div className="grid md:grid-cols-12 gap-8 lg:gap-10">
+            {/* Column 1: Holistic Sports & Child-Development Academy */}
+            <div className="md:col-span-4 space-y-4">
+              <h3 className="text-xl sm:text-2xl font-extrabold text-white leading-snug">
+                Holistic Sports &amp;{" "}
+                <span className="text-[#F05023] block">Child-Development Academy</span>
+              </h3>
+
+              <p className="text-white/75 leading-relaxed text-sm">
+                A fun and structured program to build active, confident and well-rounded kids aged
+                1.5 – 10 years.
               </p>
 
-              {/* Live Admissions Status Badge */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs font-semibold">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-                <span>Admissions & Demo Slots Active for Weekends</span>
-              </div>
+              <a
+                href="#contact"
+                onClick={handleScrollToBooking}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#14B8A6] hover:bg-[#0D9488] text-[#0C2448] font-extrabold text-xs sm:text-sm shadow-md transition-all duration-200 cursor-pointer"
+              >
+                <CalendarIcon className="w-4 h-4 shrink-0" />
+                <span>Book a Free Demo Class This Weekend</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
+              </a>
 
-              {/* Social icons with vibrant hover glow */}
+              {/* Social icons: Instagram, Facebook, WhatsApp only */}
               <div className="flex gap-2.5 pt-2">
                 {socials.map(({ Icon, href, label, color }) => (
                   <a
@@ -1035,7 +1048,7 @@ export function Contact() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={label}
-                    className={`w-10 h-10 rounded-full bg-white/10 border border-white/10 hover:border-transparent hover:-translate-y-1 grid place-items-center transition-all duration-200 hover:shadow-lg ${color}`}
+                    className={`w-10 h-10 rounded-full bg-white/10 border border-white/15 hover:border-transparent hover:-translate-y-1 grid place-items-center transition-all duration-200 hover:shadow-lg ${color}`}
                   >
                     <Icon className="w-4 h-4 text-white" />
                   </a>
@@ -1043,39 +1056,49 @@ export function Contact() {
               </div>
             </div>
 
-            {/* Column 2: Quick Links (2 cols) */}
+            {/* Column 2: EXPLORE */}
             <div className="md:col-span-2">
-              <p className="text-xs uppercase tracking-widest text-[#FFB800] font-black mb-3">
-                Quick Links
+              <p className="text-xs uppercase tracking-widest text-[#FFB800] font-black mb-4">
+                EXPLORE
               </p>
-              <ul className="space-y-2 text-sm text-white/70">
-                {quickLinks.map((l) => (
-                  <li key={l.label}>
+              <ul className="space-y-2.5 text-sm text-white/80">
+                {[
+                  { label: "Why Little Spartans?", href: "#about" },
+                  { label: "Programs", href: "#programs" },
+                  { label: "School Partnerships", href: "#events" },
+                  { label: "Events & Birthdays", href: "#events" },
+                  { label: "Our Chennai Centres", href: "#centres" },
+                ].map((item) => (
+                  <li key={item.label} className="border-b border-white/10 pb-2">
                     <a
-                      href={l.href}
+                      href={item.href}
                       onClick={(e) => {
-                        if (l.label === "Birthday Parties") {
+                        if (item.label === "School Partnerships") {
                           e.preventDefault();
-                          window.dispatchEvent(new CustomEvent("open-party-modal"));
+                          window.dispatchEvent(new CustomEvent("open-school-partner-modal"));
                         }
                       }}
-                      className="hover:text-[#F05023] hover:translate-x-1 inline-flex items-center gap-1.5 transition-all duration-150 font-medium cursor-pointer"
+                      className="hover:text-[#F05023] flex items-center justify-between transition-colors font-medium cursor-pointer"
                     >
-                      {l.label}
+                      <span>{item.label}</span>
+                      <span className="text-white/40 text-xs">&rsaquo;</span>
                     </a>
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* Column 3: Active Centres in Chennai (2 cols) */}
-            <div className="md:col-span-2">
-              <p className="text-xs uppercase tracking-widest text-[#00A896] font-black mb-3">
-                Centres in Chennai
+            {/* Column 3: OUR CENTRES IN CHENNAI */}
+            <div className="md:col-span-3">
+              <p className="text-xs uppercase tracking-widest text-[#00A896] font-black mb-4">
+                OUR CENTRES IN CHENNAI
               </p>
-              <ul className="space-y-2 text-sm text-white/70">
+              <ul className="space-y-2.5 text-sm text-white/85">
                 {centresList.map((centre) => (
-                  <li key={centre} className="flex items-center gap-1.5">
+                  <li
+                    key={centre}
+                    className="flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/5 border border-white/15"
+                  >
                     <MapPin className="w-3.5 h-3.5 text-[#00A896] shrink-0" />
                     <span>{centre}</span>
                   </li>
@@ -1083,43 +1106,45 @@ export function Contact() {
               </ul>
             </div>
 
-            {/* Column 4: Reach Us & Working Hours (3 cols) */}
+            {/* Column 4: GET IN TOUCH & CENTRE TIMINGS */}
             <div className="md:col-span-3">
-              <p className="text-xs uppercase tracking-widest text-[#FFB800] font-black mb-3">
-                Reach Us
+              <p className="text-xs uppercase tracking-widest text-[#FFB800] font-black mb-4">
+                GET IN TOUCH
               </p>
-              <div className="space-y-3 text-sm text-white/75">
+              <div className="space-y-3 text-sm text-white/85">
                 <a
                   href="tel:+919176902919"
-                  className="flex items-center gap-2 hover:text-[#F05023] transition-colors font-bold text-white/95"
+                  className="flex items-center gap-2.5 hover:text-[#F05023] transition-colors font-bold text-white"
                 >
                   <Phone className="w-4 h-4 text-[#F05023] shrink-0" />
                   <span>+91 91769 02919</span>
                 </a>
                 <a
-                  href="tel:+919176902918"
-                  className="flex items-center gap-2 hover:text-[#F05023] transition-colors text-white/80"
+                  href="https://wa.me/919176902918"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2.5 hover:text-[#1EAA5D] transition-colors font-bold text-white"
                 >
-                  <Phone className="w-4 h-4 text-[#F05023] shrink-0 opacity-60" />
+                  <WhatsAppIcon className="w-4 h-4 fill-[#1EAA5D] shrink-0" />
                   <span>+91 91769 02918</span>
                 </a>
                 <a
                   href="mailto:hello@littlespartans.co.in"
-                  className="flex items-center gap-2 hover:text-[#00A896] transition-colors break-all"
+                  className="flex items-center gap-2.5 hover:text-[#FFB800] transition-colors break-all"
                 >
-                  <Mail className="w-4 h-4 text-[#00A896] shrink-0" />
+                  <Mail className="w-4 h-4 text-[#FFB800] shrink-0" />
                   <span>hello@littlespartans.co.in</span>
                 </a>
 
-                {/* Working Hours Card */}
+                {/* Centre Timings Card */}
                 <div className="pt-2">
-                  <div className="p-3 rounded-xl bg-white/5 border border-white/10 text-xs space-y-1">
-                    <div className="flex items-center gap-1.5 text-white/60 font-bold uppercase tracking-wide">
-                      <Clock className="w-3.5 h-3.5 text-[#FFB800]" />
-                      <span>Academy Hours</span>
+                  <div className="p-3.5 rounded-2xl bg-white/5 border border-[#FFB800]/50 text-xs space-y-1.5">
+                    <div className="flex items-center gap-1.5 text-[#FFB800] font-black uppercase tracking-wide">
+                      <Clock className="w-3.5 h-3.5" />
+                      <span>CENTRE TIMINGS</span>
                     </div>
-                    <p className="font-semibold text-white/90">Mon–Sat · 9:00 AM – 8:00 PM</p>
-                    <p className="text-white/70">Sun · 9:00 AM – 12:00 PM</p>
+                    <p className="font-semibold text-white/95">Mon – Sat : 9:00 AM – 8:00 PM</p>
+                    <p className="text-white/80">Sun : 9:00 AM – 12:00 PM</p>
                   </div>
                 </div>
               </div>
@@ -1127,28 +1152,14 @@ export function Contact() {
           </div>
 
           {/* Bottom Copyright Strip & Back To Top */}
-          <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
-            <p>© {new Date().getFullYear()} Little Spartans Academy. All rights reserved.</p>
-
-            <p className="flex items-center gap-1.5 text-white/70">
-              Head Office · KK Nagar, Chennai
-              <span className="text-white/30">·</span>
-              Made with{" "}
-              <a
-                href="https://revateai.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-white hover:text-[#F05023] transition-colors font-medium"
-              >
-                Revate AI
-              </a>
-            </p>
+          <div className="mt-12 pt-6 border-t border-white/15 relative flex flex-col sm:flex-row items-center justify-center gap-4 text-xs text-white/75">
+            <p className="text-center">© 2026 Little Spartans. All Rights Reserved.</p>
 
             {/* Back to top button */}
             <button
               type="button"
               onClick={scrollToTop}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-[#F05023] text-white/80 hover:text-white transition-all duration-200 cursor-pointer shadow-sm hover:scale-105"
+              className="sm:absolute sm:right-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-[#F05023] text-white/85 hover:text-white border border-white/15 transition-all duration-200 cursor-pointer shadow-sm"
             >
               <ArrowUp className="w-3.5 h-3.5" />
               <span>Back to Top</span>
