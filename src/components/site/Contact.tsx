@@ -104,7 +104,7 @@ const centresList = ["KK Nagar", "Kilpauk", "Arumbakkam (Anna Nagar)", "Mahaling
 const socials = [
   {
     Icon: Instagram,
-    href: "https://www.instagram.com/littlespartans_india/",
+    href: "https://www.instagram.com/littlespartans?utm_source=ig_web_button_share_sheet&hvrq=ZDNlZDc0MzIxNw==",
     label: "Instagram",
     color: "hover:bg-gradient-to-tr hover:from-amber-500 hover:via-pink-500 hover:to-purple-600",
   },
