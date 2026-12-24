@@ -116,7 +116,7 @@ const socials = [
   },
   {
     Icon: WhatsAppIcon,
-    href: "https://wa.me/919176902919?text=Hello%20Little%20Spartans!%20I'd%20like%20to%20know%20more%20about%20your%20sports%20academy.",
+    href: "https://wa.me/919176902918?text=Hello%20Little%20Spartans!%20I'd%20like%20to%20know%20more%20about%20your%20sports%20academy.",
     label: "WhatsApp",
     color: "hover:bg-[#25D366]",
   },
@@ -257,7 +257,7 @@ export function Contact() {
         (message ? `• *Notes:* ${message}\n` : ``) +
         `\n_Sent via Little Spartans Website_`,
     );
-    const waUrl = `https://wa.me/919176902919?text=${waText}`;
+    const waUrl = `https://wa.me/919176902918?text=${waText}`;
     setSubmittedWaUrl(waUrl);
 
     setTimeout(() => {

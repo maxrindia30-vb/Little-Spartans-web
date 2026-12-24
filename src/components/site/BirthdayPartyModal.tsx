@@ -175,7 +175,7 @@ export function BirthdayPartyModal({ isOpen, onClose }: BirthdayPartyModalProps)
         (message ? `• *Special Requests:* ${message}\n` : ``) +
         `\n_Sent via Little Spartans Website (Plan a Party)_`,
     );
-    const waUrl = `https://wa.me/919176902919?text=${waText}`;
+    const waUrl = `https://wa.me/919176902918?text=${waText}`;
     setPartyWaUrl(waUrl);
 
     setSubmitted(true);

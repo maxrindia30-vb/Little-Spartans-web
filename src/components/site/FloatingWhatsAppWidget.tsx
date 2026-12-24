@@ -18,7 +18,7 @@ export function FloatingWhatsAppWidget() {
     >
       {/* Authentic WhatsApp Icon Circle Button */}
       <a
-        href="https://wa.me/919176902919"
+        href="https://wa.me/919176902918"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"

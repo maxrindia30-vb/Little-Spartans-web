@@ -145,7 +145,7 @@ export function SchoolPartnershipModal({ isOpen, onClose }: SchoolPartnershipMod
       .join("\n");
 
     window.open(
-      `https://wa.me/919176902919?text=${encodeURIComponent(message)}`,
+      `https://wa.me/919176902918?text=${encodeURIComponent(message)}`,
       "_blank",
       "noopener,noreferrer",
     );

@@ -121,7 +121,7 @@ export function PartnerModal({ isOpen, onClose, defaultType = "franchise" }: Par
         `\n_Sent via Little Spartans Website (Partner With Us)_`,
     );
 
-    window.open(`https://wa.me/919176902919?text=${whatsappMessage}`, "_blank");
+    window.open(`https://wa.me/919176902918?text=${whatsappMessage}`, "_blank");
     setSubmitted(true);
   };
 
@@ -175,7 +175,7 @@ export function PartnerModal({ isOpen, onClose, defaultType = "franchise" }: Par
         `\n_Sent via Little Spartans Website (Partner With Us)_`,
     );
 
-    window.open(`https://wa.me/919176902919?text=${whatsappMessage}`, "_blank");
+    window.open(`https://wa.me/919176902918?text=${whatsappMessage}`, "_blank");
     setSubmitted(true);
   };
 
@@ -266,7 +266,7 @@ export function PartnerModal({ isOpen, onClose, defaultType = "franchise" }: Par
 
               <div className="mt-6 flex flex-wrap gap-3 justify-center">
                 <a
-                  href="https://wa.me/919176902919"
+                  href="https://wa.me/919176902918"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#1EAA5D] hover:bg-[#178f4e] text-white font-bold text-sm shadow-md transition-all duration-200 hover:scale-105"
