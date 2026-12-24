@@ -1031,12 +1031,11 @@ export function Contact() {
 
               <a
                 href="#contact"
-                onClick={handleScrollToBooking}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#14B8A6] hover:bg-[#0D9488] text-[#0C2448] font-extrabold text-xs sm:text-sm shadow-md transition-all duration-200 cursor-pointer"
               >
                 <CalendarIcon className="w-4 h-4 shrink-0" />
                 <span>Book a Free Demo Class This Weekend</span>
-                <ArrowRight className="w-4 h-4 shrink-0" />
+                <span aria-hidden="true">→</span>
               </a>
 
               {/* Social icons: Instagram, Facebook, WhatsApp only */}
