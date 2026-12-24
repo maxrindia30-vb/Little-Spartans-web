@@ -844,42 +844,16 @@ export function Contact() {
                   </div>
                 </div>
 
-                {/* Terms & Policies Checkbox */}
+                {/* Consent Checkbox */}
                 <div className="pt-0.5">
                   <label className="flex items-start gap-2 cursor-pointer text-[11px] sm:text-xs text-slate-600 font-medium select-none">
                     <input
                       type="checkbox"
                       checked={agreeTerms}
                       onChange={(e) => setAgreeTerms(e.target.checked)}
-                      className="mt-0.5 w-4 h-4 rounded text-[#00A896] border-slate-300 focus:ring-[#00A896] accent-[#00A896] cursor-pointer shrink-0"
+                      className="mt-0.5 w-4 h-4 rounded text-[#F05023] border-slate-300 focus:ring-[#F05023] accent-[#F05023] cursor-pointer shrink-0"
                     />
-                    <span>
-                      I accept the{" "}
-                      <button
-                        type="button"
-                        onClick={() => setActivePolicy("privacy")}
-                        className="text-[#008F85] font-semibold underline decoration-[#008F85] hover:opacity-80 cursor-pointer"
-                      >
-                        Privacy Policy
-                      </button>
-                      ,{" "}
-                      <button
-                        type="button"
-                        onClick={() => setActivePolicy("terms")}
-                        className="text-[#008F85] font-semibold underline decoration-[#008F85] hover:opacity-80 cursor-pointer"
-                      >
-                        Terms & Conditions
-                      </button>
-                      , and{" "}
-                      <button
-                        type="button"
-                        onClick={() => setActivePolicy("safety")}
-                        className="text-[#008F85] font-semibold underline decoration-[#008F85] hover:opacity-80 cursor-pointer"
-                      >
-                        Child Safety Policy
-                      </button>
-                      .
-                    </span>
+                    <span>I agree that Little Spartans may call or message me about this enquiry.</span>
                   </label>
                   {errors.agreeTerms && (
                     <p className="mt-1 text-[11px] text-red-500 font-semibold">
