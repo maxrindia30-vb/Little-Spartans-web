@@ -213,39 +213,6 @@ export function PartnerModal({ isOpen, onClose, defaultType = "franchise" }: Par
               : "Monetize your indoor turf, school campus, or club space. Guaranteed revenue with zero overhead."}
           </p>
 
-          {/* Tab Switcher */}
-          <div className="mt-5 grid grid-cols-2 p-1 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15">
-            <button
-              type="button"
-              onClick={() => {
-                setActiveTab("franchise");
-                setSubmitted(false);
-              }}
-              className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 ${
-                activeTab === "franchise"
-                  ? "bg-[#F05023] text-white shadow-md"
-                  : "text-white/80 hover:text-white hover:bg-white/5"
-              }`}
-            >
-              <Handshake className="w-4 h-4" />
-              Franchise Enquiry
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setActiveTab("space");
-                setSubmitted(false);
-              }}
-              className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 ${
-                activeTab === "space"
-                  ? "bg-[#F05023] text-white shadow-md"
-                  : "text-white/80 hover:text-white hover:bg-white/5"
-              }`}
-            >
-              <MapPin className="w-4 h-4" />
-              Offer Your Space
-            </button>
-          </div>
         </div>
 
         {/* Modal Body */}
