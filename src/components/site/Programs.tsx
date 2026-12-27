@@ -3,12 +3,18 @@ import nurtureCircleImg from "@/assets/prog-nurture-circle.jpg";
 import littleGraspersImg from "@/assets/prog-little-graspers.jpg";
 import multiImg from "@/assets/prog-multisports.jpg";
 import littleStrikersImg from "@/assets/prog-little-strikers.jpg";
+import gymImg from "@/assets/prog-gym.jpg";
 import { ArrowRight, ArrowUpRight, CheckCircle2, X } from "lucide-react";
 
 interface AgeGroup {
   name: string;
   age: string;
   desc: string;
+}
+
+interface TrainingStage {
+  stage: string;
+  points: string[];
 }
 
 interface ProgramItem {
@@ -22,6 +28,9 @@ interface ProgramItem {
   badgeColor: string;
   benefits: string[];
   ageGroups?: AgeGroup[];
+  focusAreas?: { title: string; desc: string }[];
+  framework?: string[];
+  stages?: TrainingStage[];
 }
 
 const programs: ProgramItem[] = [
@@ -98,6 +107,79 @@ const programs: ProgramItem[] = [
         name: "Mighties",
         age: "5–7 years",
         desc: "Junior Football Program building dribbling, passing, teamwork, and game awareness.",
+      },
+    ],
+  },
+  {
+    title: "Little Flippers",
+    age: "Artistic Gymnastics",
+    desc: "A structured gymnastics program focused on physical preparation, progressive skill development, apparatus training, routine preparation and competitive performance.",
+    intro:
+      "A structured Artistic Gymnastics program focused on physical preparation, progressive skill development, apparatus training, routine preparation and competitive performance.",
+    img: gymImg,
+    objectPosition: "50% 25%",
+    tint: "from-rose-500 to-orange-500",
+    badgeColor: "var(--color-primary)",
+    benefits: [],
+    focusAreas: [
+      {
+        title: "Physical Preparation",
+        desc: "Warm-up, flexibility, strength and conditioning.",
+      },
+      {
+        title: "Technical Development",
+        desc: "Progressive skill training and execution.",
+      },
+      {
+        title: "Routine Preparation",
+        desc: "Learning, refining and performing competitive routines.",
+      },
+      {
+        title: "Apparatus Training",
+        desc: "Girls: Beam and Floor | Boys: Vault and Floor.",
+      },
+      {
+        title: "Performance Development",
+        desc: "Balance, coordination, agility, power and body control.",
+      },
+      {
+        title: "Competition Preparation",
+        desc: "Routine consistency, technical accuracy and performance evaluation.",
+      },
+    ],
+    framework: [
+      "Based on the Gymnastics Federation of India (GFI) National Competition Programme.",
+      "Progressive training according to the gymnast's ability and competition level.",
+      "Regular assessment of technical development and performance.",
+      "Preparation for participation in gymnastics competitions.",
+    ],
+    stages: [
+      {
+        stage: "Stage 1 – Foundation",
+        points: [
+          "Basic strength and flexibility.",
+          "Fundamental gymnastics movements.",
+          "Introduction to apparatus-specific skills.",
+          "Balance, coordination and body control.",
+        ],
+      },
+      {
+        stage: "Stage 2 – Intermediate",
+        points: [
+          "Progressive skill development.",
+          "Strength and flexibility enhancement.",
+          "Skill combinations and routine preparation.",
+          "Technical execution and consistency.",
+        ],
+      },
+      {
+        stage: "Stage 3 – Advanced",
+        points: [
+          "Advanced skill development and refinement.",
+          "Competitive routine preparation.",
+          "Execution, precision and performance improvement.",
+          "Preparation for gymnastics competitions.",
+        ],
       },
     ],
   },
@@ -183,8 +265,8 @@ export function Programs() {
           </p>
         </div>
 
-        {/* 4 Main Program Cards — Desktop Grid */}
-        <div className="mt-14 hidden lg:grid lg:grid-cols-4 gap-5">
+        {/* 5 Main Program Cards — Desktop Grid */}
+        <div className="mt-14 hidden lg:grid lg:grid-cols-5 gap-4">
           {programs.map((p, i) => (
             <button
               type="button"
@@ -390,19 +472,84 @@ export function Programs() {
                 </div>
               )}
 
-              <div className="space-y-2.5">
-                <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#1EAA5D]">
-                  Program Benefits
-                </h4>
-                <ul className="space-y-2">
-                  {selectedProgram.benefits.map((benefit) => (
-                    <li key={benefit} className="flex items-start gap-2.5 text-sm text-slate-700">
-                      <CheckCircle2 className="w-4 h-4 text-[#1EAA5D] shrink-0 mt-0.5" />
-                      <span>{benefit}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              {selectedProgram.benefits.length > 0 && (
+                <div className="space-y-2.5">
+                  <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#1EAA5D]">
+                    Program Benefits
+                  </h4>
+                  <ul className="space-y-2">
+                    {selectedProgram.benefits.map((benefit) => (
+                      <li key={benefit} className="flex items-start gap-2.5 text-sm text-slate-700">
+                        <CheckCircle2 className="w-4 h-4 text-[#1EAA5D] shrink-0 mt-0.5" />
+                        <span>{benefit}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {selectedProgram.focusAreas && (
+                <div className="space-y-2.5">
+                  <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#F05023]">
+                    Focus Areas
+                  </h4>
+                  <div className="grid sm:grid-cols-2 gap-2.5">
+                    {selectedProgram.focusAreas.map((fa) => (
+                      <div
+                        key={fa.title}
+                        className="p-3 rounded-2xl bg-[#FFF4E8] border border-orange-200/60"
+                      >
+                        <div className="text-xs font-extrabold text-navy">{fa.title}</div>
+                        <p className="mt-0.5 text-xs text-slate-600 leading-relaxed">{fa.desc}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {selectedProgram.framework && (
+                <div className="space-y-2">
+                  <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#1EAA5D]">
+                    Training Framework
+                  </h4>
+                  <ul className="space-y-1.5">
+                    {selectedProgram.framework.map((item) => (
+                      <li key={item} className="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
+                        <CheckCircle2 className="w-4 h-4 text-[#1EAA5D] shrink-0 mt-0.5" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {selectedProgram.stages && (
+                <div className="space-y-2.5">
+                  <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#13254C]">
+                    Training Stages
+                  </h4>
+                  <div className="space-y-2.5">
+                    {selectedProgram.stages.map((st) => (
+                      <div
+                        key={st.stage}
+                        className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80"
+                      >
+                        <div className="text-xs font-extrabold text-[#F05023] mb-1.5">
+                          {st.stage}
+                        </div>
+                        <ul className="space-y-1">
+                          {st.points.map((pt) => (
+                            <li key={pt} className="text-xs text-slate-600 flex items-start gap-2">
+                              <span className="text-[#1EAA5D] font-bold">•</span>
+                              <span>{pt}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               <div className="pt-2">
                 <button

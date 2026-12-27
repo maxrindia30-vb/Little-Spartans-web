@@ -31,7 +31,10 @@ import coachAjay from "@/assets/coach-ajay.jpg";
 export interface CoachProfile {
   name: string;
   sport: string;
-  image: string;
+  image?: string;
+  education?: string[];
+  professionalQualifications?: string[];
+  achievements?: string[];
 }
 
 const coaches: CoachProfile[] = [
@@ -53,6 +56,25 @@ const coaches: CoachProfile[] = [
   },
   { name: "Varoon", sport: "Kho Kho", image: coachVaroon },
   { name: "Ajay", sport: "Gymnastics", image: coachAjay },
+  {
+    name: "Monika",
+    sport: "Gymnastics",
+    education: [
+      "HSSLC & HSLC (2018, 2020) – Padma Seshadri Bala Bhavan Senior Secondary School",
+      "Bachelor of Sports and Exercise Sciences (2020–2024) – Sri Ramachandra Institute of Higher Education & Research",
+      "Masters in Fitness and Exercise Rehabilitation (Pursuing) – YMCA College of Physical Education",
+    ],
+    professionalQualifications: [
+      "Completed 6-week NIS Gymnastics Coaching Course (2025)",
+      "Completed FIG International Judges Course – DMT (2025)",
+      "Completed GFI Trampoline National Judges Course (2025)",
+    ],
+    achievements: [
+      "Gold Medal – CBSE National Gymnastics Championship (Under-19), Allahabad",
+      "4× Gold Medal – State Games Chief Minister's Trophy Gymnastics (2017, 2019, 2024, 2025)",
+      "Represented Tamil Nadu in 20 National Gymnastics Championships",
+    ],
+  },
 ];
 
 function getSportLanyardStyle(sport: string) {
@@ -442,13 +464,24 @@ export function Coaches() {
 
                           {/* Coach Profile Photo */}
                           <div className="w-full h-60 sm:h-64 overflow-hidden bg-slate-100 shrink-0">
-                            <img
-                              src={coach.image}
-                              alt={`${coach.name} - ${coach.sport} Coach`}
-                              loading="lazy"
-                              draggable={false}
-                              className="w-full h-full object-cover object-top pointer-events-none"
-                            />
+                            {coach.image ? (
+                              <img
+                                src={coach.image}
+                                alt={`${coach.name} - ${coach.sport} Coach`}
+                                loading="lazy"
+                                draggable={false}
+                                className="w-full h-full object-cover object-top pointer-events-none"
+                              />
+                            ) : (
+                              <div className="w-full h-full bg-gradient-to-br from-[#FFF4E8] to-orange-100/70 flex flex-col items-center justify-center text-[#13254C]">
+                                <div className="w-20 h-20 rounded-full bg-[#13254C] text-white flex items-center justify-center text-2xl font-black shadow-md">
+                                  {coach.name.slice(0, 2).toUpperCase()}
+                                </div>
+                                <span className="mt-2 text-[11px] font-bold uppercase tracking-wider text-[#F05023]">
+                                  {coach.sport}
+                                </span>
+                              </div>
+                            )}
                           </div>
 
                           {/* Front Card Body */}
@@ -501,34 +534,77 @@ export function Coaches() {
                                 {coach.sport}
                               </p>
 
-                              <div className="mt-3 pt-2.5 border-t border-slate-200 space-y-2 text-[11px] text-slate-600 leading-snug">
-                                <div>
-                                  <span className="font-bold text-[#13254C] block">
-                                    Specialization
-                                  </span>
-                                  {coach.sport}
+                              {coach.education ||
+                              coach.professionalQualifications ||
+                              coach.achievements ? (
+                                <div className="mt-2.5 pt-2 border-t border-slate-200 space-y-1.5 text-[10px] text-slate-600 leading-snug overflow-y-auto max-h-[245px] pr-1">
+                                  {coach.education && (
+                                    <div>
+                                      <span className="font-bold text-[#13254C] block">
+                                        Education
+                                      </span>
+                                      <ul className="list-disc pl-3.5 space-y-0.5">
+                                        {coach.education.map((ed) => (
+                                          <li key={ed}>{ed}</li>
+                                        ))}
+                                      </ul>
+                                    </div>
+                                  )}
+                                  {coach.professionalQualifications && (
+                                    <div>
+                                      <span className="font-bold text-[#13254C] block">
+                                        Professional Qualifications
+                                      </span>
+                                      <ul className="list-disc pl-3.5 space-y-0.5">
+                                        {coach.professionalQualifications.map((pq) => (
+                                          <li key={pq}>{pq}</li>
+                                        ))}
+                                      </ul>
+                                    </div>
+                                  )}
+                                  {coach.achievements && (
+                                    <div>
+                                      <span className="font-bold text-[#13254C] block">
+                                        Sports Achievements
+                                      </span>
+                                      <ul className="list-disc pl-3.5 space-y-0.5">
+                                        {coach.achievements.map((ach) => (
+                                          <li key={ach}>{ach}</li>
+                                        ))}
+                                      </ul>
+                                    </div>
+                                  )}
                                 </div>
-                                <div>
-                                  <span className="font-bold text-[#13254C] block">
-                                    Key Coaching Skills
-                                  </span>
-                                  {coach.sport} fundamentals, teamwork &amp; fun-based drills.
+                              ) : (
+                                <div className="mt-3 pt-2.5 border-t border-slate-200 space-y-2 text-[11px] text-slate-600 leading-snug">
+                                  <div>
+                                    <span className="font-bold text-[#13254C] block">
+                                      Specialization
+                                    </span>
+                                    {coach.sport}
+                                  </div>
+                                  <div>
+                                    <span className="font-bold text-[#13254C] block">
+                                      Key Coaching Skills
+                                    </span>
+                                    {coach.sport} fundamentals, teamwork &amp; fun-based drills.
+                                  </div>
+                                  <div>
+                                    <span className="font-bold text-[#13254C] block">
+                                      Coaching Philosophy
+                                    </span>
+                                    Making learning fun, building confidence and helping every child
+                                    enjoy sports.
+                                  </div>
+                                  <div>
+                                    <span className="font-bold text-[#13254C] block">
+                                      Coaching Style
+                                    </span>
+                                    Fun, friendly and energetic, encouraging every child to
+                                    participate and give their best.
+                                  </div>
                                 </div>
-                                <div>
-                                  <span className="font-bold text-[#13254C] block">
-                                    Coaching Philosophy
-                                  </span>
-                                  Making learning fun, building confidence and helping every child
-                                  enjoy sports.
-                                </div>
-                                <div>
-                                  <span className="font-bold text-[#13254C] block">
-                                    Coaching Style
-                                  </span>
-                                  Fun, friendly and energetic, encouraging every child to
-                                  participate and give their best.
-                                </div>
-                              </div>
+                              )}
                             </div>
 
                             <div className="pt-3 border-t border-slate-200 flex items-center justify-between text-[11px] font-medium text-slate-600">
