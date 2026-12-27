@@ -56,8 +56,8 @@ const founders = [
   },
   {
     name: "Kapil",
-    role: "Montessori Sports Practitioner, from AMI",
-    bio: "A certified gross motor skills coach from Motor Skills Institute, Switzerland with a degree in Child Psychology. 10+ years of experience in children's motor skills development.",
+    role: "HEAD OF COACHING & CONTENT DEVELOPMENT",
+    bio: "A certified Gross Motor Skills Coach from the Motor Skills Institute, Switzerland, with a degree in Child Psychology. Also a certified Montessori Sports Practitioner from AMI, USA, with 10+ years of experience in children's motor skills development.",
     img: founderKapil,
     objectPos: "50% 15%",
     cardBg: "from-[#FDF2E9] via-white to-[#FCE5DC]/70",
