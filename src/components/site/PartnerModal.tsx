@@ -191,23 +191,23 @@ export function PartnerModal({ isOpen, onClose, defaultType = "franchise" }: Par
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Bar */}
-        <div className="relative bg-gradient-to-r from-[#13254C] via-[#1a3266] to-[#13254C] text-white p-5 sm:p-7">
+        <div className="relative bg-gradient-to-r from-[#E5F7EE] via-[#D8F3E5] to-[#E5F7EE] text-[#13254C] p-5 sm:p-7 border-b border-emerald-200/70">
           <button
             onClick={onClose}
             aria-label="Close modal"
-            className="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-all duration-200"
+            className="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/80 hover:bg-white text-[#13254C] flex items-center justify-center transition-all duration-200 shadow-xs"
           >
             <X className="w-5 h-5" />
           </button>
 
-          <div className="flex items-center gap-2 text-[#FFB800] text-xs sm:text-sm font-bold tracking-wider uppercase">
+          <div className="flex items-center gap-2 text-[#15803D] text-xs sm:text-sm font-bold tracking-wider uppercase">
             <Sparkles className="w-4 h-4 fill-current" />
             Partner With Little Spartans
           </div>
-          <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold text-white">
+          <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold text-[#13254C]">
             {activeTab === "franchise" ? "Franchise Opportunities" : "Offer Your Space"}
           </h2>
-          <p className="mt-1 text-xs sm:text-sm text-white/80 max-w-lg">
+          <p className="mt-1 text-xs sm:text-sm text-slate-600 max-w-lg">
             {activeTab === "franchise"
               ? "Join India's favorite child fitness & multi-sport academy. Deliver high-impact physical education in your community."
               : "Monetize your indoor turf, school campus, or club space. Guaranteed revenue with zero overhead."}
