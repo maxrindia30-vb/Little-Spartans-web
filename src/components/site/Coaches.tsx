@@ -465,7 +465,7 @@ export function Coaches() {
                             <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] font-medium text-slate-500">
                               <span className="flex items-center gap-1.5">
                                 <ShieldCheck className="w-4 h-4 text-[#1EAA5D] shrink-0" />
-                                Little Spartans
+                                Coaches
                               </span>
                               <RotateCw className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                             </div>
